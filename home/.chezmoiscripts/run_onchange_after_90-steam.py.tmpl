@@ -59,6 +59,9 @@ def steam_update_config(root: Path, library_id: str) -> None:
         config["system"]["InGameOverlayScreenshotHotKey"] = "KEY_NONE"
         config["system"]["InGameOverlayShortcutKey"] = "Ctrl\tShift\tKEY_TAB"
 
+        # Disable "Notify me about additions or changes to my games, new releases, and upcoming releases".
+        config["news"]["NotifyAvailableGames"] = "0"
+
         apps = config["Software"]["Valve"]["Steam"]["apps"]
         CS2 = "730"
 
