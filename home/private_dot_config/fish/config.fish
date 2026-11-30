@@ -6,8 +6,11 @@ fish_add_path --global \
     $HOME/.local/bin \
     /var/lib/flatpak/exports/bin
 
-# Source configs for interactive sessions.
-if status is-interactive
-    env starship init fish 2>/dev/null | source
-    env zoxide init fish 2>/dev/null | source
+# Source configs only for interactive sessions.
+if not status is-interactive
+    return
 end
+
+fzf --fish | source
+starship init fish | source
+zoxide init fish | source
