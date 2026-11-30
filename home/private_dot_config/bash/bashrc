@@ -1,3 +1,8 @@
+# Only configure interactive shells.
+if [[ $- != *i* ]]; then
+    return
+fi
+
 # Source `./functions`, which fish autoloads instead.
 for file in ~/.config/bash/functions/*.bash; do
     # shellcheck source=/dev/null
