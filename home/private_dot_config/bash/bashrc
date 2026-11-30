@@ -20,6 +20,14 @@ unset file
 # ignoredups, ignorespace, erasedups.
 export HISTCONTROL=ignoreboth:erasedups
 
+# Initialize `fzf`.
+if [ -v BLE_VERSION ]; then
+    ble-import -d integration/fzf-completion
+    ble-import -d integration/fzf-key-bindings
+else
+    eval -- "$(fzf --bash)"
+fi
+
 # Initialize `starship.rs`.
 eval -- "$(starship init bash --print-full-init)"
 
