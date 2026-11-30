@@ -201,6 +201,20 @@ return {
                -- `bufferline.nvim` sets a title on the winbar.
                title = "",
             },
+            select = {
+               win = {
+                  input = {
+                     keys = {
+                        ["<C-y>"] = { "confirm", mode = { "n", "i" } },
+                     },
+                  },
+                  list = {
+                     keys = {
+                        ["<C-y>"] = "confirm",
+                     },
+                  },
+               },
+            },
          },
       },
       quickfile = {},
