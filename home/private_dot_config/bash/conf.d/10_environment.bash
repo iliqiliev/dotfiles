@@ -1,4 +1,4 @@
-if test -v ENVIRONMENT_D_SOURCED; then
+if [ -v ENVIRONMENT_D_SOURCED ]; then
     # Skip if `environment.d` was already loaded.
     return
 fi
