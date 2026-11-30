@@ -16,10 +16,10 @@ unset file
 export HISTCONTROL=ignoreboth:erasedups
 
 # Initialize `starship.rs`.
-eval -- "$(starship init bash --print-full-init 2>/dev/null || true)"
+eval -- "$(starship init bash --print-full-init)"
 
 # Initialize `zoxide`.
-eval -- "$(zoxide init bash || true)" 2>/dev/null
+eval -- "$(zoxide init bash)"
 # Fix `zoxide` trying to use `cygpath` on native Windows.
 if test "$OSTYPE" == "windows"; then
     function __zoxide_pwd() {
