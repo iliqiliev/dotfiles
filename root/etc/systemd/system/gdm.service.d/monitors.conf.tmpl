@@ -1,0 +1,9 @@
+{{ if not .manageGnome -}}
+{{   abortEmpty -}}
+{{ end -}}
+
+{{ $monitorsXmlPath := joinPath .chezmoi.homeDir ".config/monitors.xml" -}}
+
+# Make the GDM login screen use the same display settings as GNOME.
+[Service]
+ExecStartPre=-/usr/bin/install -m 644 {{ $monitorsXmlPath }} /etc/xdg/monitors.xml
