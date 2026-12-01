@@ -20,6 +20,7 @@ Input is a dict:
           "no-work" (not .data.isWork)
      "oracle-guest" (and (not (env "container")) (eq .data.productName "VirtualBox"))
          "personal" (.data.isPersonal)
+             "sudo" (ne .data.sudo "false")
           "windows" (eq .data.os "windows")
 -}}
 

@@ -42,7 +42,7 @@ packages:
     __tags__: ["linux"]
   vcredist-aio:
     # Visual C++ Redistributable Runtimes are needed by many packages.
-    __tags__: ["windows"]
+    __tags__: ["sudo", "windows"]
 
   # GUI.
   altsnap:
@@ -84,7 +84,7 @@ packages:
 
   # Virtual machine guest.
   spice-vdagent:
-    __tags__: ["kvm-guest"]
+    __tags__: ["kvm-guest", "sudo"]
     scoop: "virtio-guest-tools"
   virtualbox-guest-utils:
     __tags__: ["linux", "oracle-guest"]

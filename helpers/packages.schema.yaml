@@ -53,6 +53,8 @@ $defs:
               description: Running as a VirtualBox guest, outside a container.
             - const: personal
               description: Personal machine (`isPersonal` is true).
+            - const: sudo
+              description: Sudo permission is available.
             - const: windows
               description: OS is Windows.
       apk:
