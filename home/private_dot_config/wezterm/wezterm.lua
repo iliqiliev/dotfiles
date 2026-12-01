@@ -1,6 +1,7 @@
 local wezterm = require("wezterm")
 local config = wezterm.config_builder()
 local gui = wezterm.gui
+local mux = wezterm.mux
 
 ---@return string
 local function detect_color_scheme()
@@ -62,5 +63,10 @@ config.mouse_bindings = {
 config.prefer_egl = true
 config.scrollback_lines = 20000
 config.window_decorations = "INTEGRATED_BUTTONS"
+
+wezterm.on("gui-startup", function(cmd)
+   local _, _, window = mux.spawn_window(cmd or {})
+   window:gui_window():maximize()
+end)
 
 return config
