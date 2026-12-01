@@ -14,6 +14,7 @@
 
 """Find and update `Steam` config files."""
 
+from contextlib import suppress
 from pathlib import Path
 
 import vdf
@@ -35,9 +36,25 @@ def main() -> None:
         fmt(f"[fail]{e}")
         raise SystemExit(1)
 
+    # Steam overwrites its config files on exit, which would undo the changes.
+    if steam_is_running():
+        fmt("[fail]Close [i]Steam[/] and run [i]chezmoi apply[/] again.")
+        raise SystemExit(1)
+
     library_id = steam_update_library(STEAM_ROOT)
 
     steam_update_config(STEAM_ROOT, library_id)
+
+
+def steam_is_running() -> bool:
+    """Check if a `steam` process is running."""
+    for comm in Path("/proc").glob("*/comm"):
+        # Processes can exit while iterating.
+        with suppress(FileNotFoundError, ProcessLookupError):
+            if comm.read_text() == "steam\n":
+                return True
+
+    return False
 
 
 def steam_update_config(root: Path, library_id: str) -> None:
