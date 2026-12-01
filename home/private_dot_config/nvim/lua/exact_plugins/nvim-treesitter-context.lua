@@ -14,5 +14,7 @@ return {
       },
    },
    ---@type TSContext.UserConfig
-   opts = {},
+   opts = {
+      max_lines = "20%",
+   },
 }
