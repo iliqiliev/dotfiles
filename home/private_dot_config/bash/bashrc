@@ -22,8 +22,9 @@ export HISTCONTROL=ignoreboth:erasedups
 
 # Initialize `fzf`.
 if [ -v BLE_VERSION ]; then
-    # Workaround for `**<Tab>` failing with fzf >= 0.70.
-    # TODO: Remove once https://github.com/akinomyoga/ble.sh/issues/681 is fixed.
+    # `**<Tab>` failing with fzf >= 0.70.
+    # TODO: Remove this workaround after the issue with `ble.sh` is fixed.
+    # https://github.com/akinomyoga/ble.sh/issues/681
     eval -- "$(fzf --bash | sed -n '/^### completion/,/^### end: completion/{s/builtin printf \(.\\e\[5n.\)/printf \1/;p}')"
     ble-import -d integration/fzf-completion
     ble-import -d integration/fzf-key-bindings
