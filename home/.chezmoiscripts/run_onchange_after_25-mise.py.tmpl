@@ -12,6 +12,9 @@
 
 import json
 
+from typeguard import check_type
+from typing_extensions import TypedDict
+
 from helpers import CHEZMOI_DATA, DEVNULL, HOME, PIPE, fmt, path_add, run
 
 MISE_LINK: str = "[i link=https://mise.jdx.dev/]mise[/]"
@@ -25,12 +28,12 @@ def main() -> None:
 
 def mise_self_update() -> None:
     output = run("mise version --json", out=PIPE).stdout
-    version_info: dict[str, str] = json.loads(output)
+    version_info = check_type(json.loads(output), MiseVersion)
 
     current = version_info["version"].split()[0]
     latest = version_info["latest"]
 
-    if current == latest:
+    if latest is None or current == latest:
         return
 
     fmt(f"[info]Downloading {MISE_LINK} update ...")
@@ -54,6 +57,14 @@ def mise_bootstrap() -> None:
     fmt(f"[info]Performing {MISE_LINK} bootstrap ...")
     run("mise bootstrap --yes", skip)
     fmt(f"[good]{MISE_LINK} bootstrap completed successfully.")
+
+
+class MiseVersion(TypedDict, extra_items=object):
+    """The output of `mise version --json`, with only the used keys declared."""
+
+    version: str
+    latest: str | None
+    """Is `None` when the latest version cannot be fetched (when offline)."""
 
 
 if __name__ == "__main__":
