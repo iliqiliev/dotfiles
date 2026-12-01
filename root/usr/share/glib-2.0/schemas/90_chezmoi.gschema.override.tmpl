@@ -1,0 +1,8 @@
+{{ if not .manageGnome -}}
+{{   abortEmpty -}}
+{{ end -}}
+
+# Don't suspend while idling on the GDM login screen.
+# This is needed for `Remote Login` functionality.
+[org.gnome.settings-daemon.plugins.power]
+sleep-inactive-ac-type='nothing'

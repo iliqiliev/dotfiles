@@ -86,4 +86,10 @@ for root_file, contents in root_files.items():
 
     cache[str(root_file)] = sha256(contents.encode()).hexdigest()
 
+schemas = ROOT / "usr/share/glib-2.0/schemas"
+if any(file.is_relative_to(schemas) for file in root_files):
+    fmt("[info]Compiling GSettings schemas ...", end=" ")
+    run(SUDO, "glib-compile-schemas", schemas)
+    fmt("[good]OK")
+
 CACHE.write_text(json.dumps(cache, indent=2))
