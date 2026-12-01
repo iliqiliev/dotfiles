@@ -1,11 +1,23 @@
+{{/*
+
+Prints the space-separated packages for this machine's package manager.
+
+Input is the full chezmoi data.
+Override data values with `merge` to list the packages of a different machine.
+
+Usage:
+  All packages:
+    {{ template "packages" . }}
+  Packages that do not need sudo:
+    {{ template "packages" (merge (dict "sudo" "false") (.)) }}
+
+*/ -}}
+
 {{ $packageManager := index .packageManagers .distro -}}
 {{ $finalPackages := list -}}
 
 {{ range $package, $overrides := .packages -}}
-{{   if kindIs "invalid" $overrides -}}
-{{     $finalPackages = append $finalPackages $package -}}
-{{     continue -}}
-{{   end -}}
+{{   $overrides = $overrides | default dict -}}
 {{   $tags := index $overrides "__tags__" -}}
 {{   $args := dict "data" $ "tags" $tags -}}
 {{   if not (includeTemplate "filterTags" $args) -}}
@@ -15,4 +27,4 @@
 {{   $finalPackages = $package | splitList " " | concat $finalPackages -}}
 {{ end -}}
 
-{{ compact $finalPackages | sortAlpha | join " " -}}
+{{ $finalPackages | sortAlpha | join " " -}}
