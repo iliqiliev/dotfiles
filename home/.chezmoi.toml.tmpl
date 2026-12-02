@@ -86,4 +86,4 @@ refreshPeriod = "5m"
 
 [interpreters.py]
 command = '{{ lookPath "mise" | default ".local/bin/mise" }}'
-args = ["exec", "uv", "--", "uv", "run", "--script"]
+args = ["exec", "uv", "--", "uv", "run", "--quiet", "--script"]
