@@ -5,26 +5,13 @@ readme = "README.md"
 requires-python = ">=3.14"
 authors = [{ name = "Iliya Iliev", email = "iliq0000@proton.me" }]
 dependencies = [
-  "gnome-extensions-cli>=0.11.0; sys_platform == 'linux'",
-  "python-dotenv>=1.2.4; sys_platform == 'win32'",
-  "requests>=2.34.2; sys_platform == 'win32'",
   "rich>=15.0.0",
   "typeguard>=4.6.1",
-  "typing-extensions>=4.16.0",
-  "vdf>=3.4; sys_platform == 'linux'",
-  "winrt-Windows.ApplicationModel>=4!10.0.28000.2957; sys_platform == 'win32'",
-  "winrt-Windows.Foundation.Collections>=4!10.0.28000.2957; sys_platform == 'win32'",
-  "winrt-Windows.Management.Deployment>=4!10.0.28000.2957; sys_platform == 'win32'",
 ]
 
 [dependency-groups]
 dev = [
   "kodistubs>=21.0.0",
-  "python-dotenv>=1.2.4",
-  "requests>=2.34.2",
-  "winrt-Windows.ApplicationModel>=4!10.0.28000.2957",
-  "winrt-Windows.Foundation.Collections>=4!10.0.28000.2957",
-  "winrt-Windows.Management.Deployment>=4!10.0.28000.2957",
 ]
 
 [build-system]
@@ -66,11 +53,5 @@ project = "uv"
 script = "uv"
 
 [tool.uv]
-override-dependencies = ["winrt-runtime>=4.2.0,<5; sys_platform == 'win32'"]
 build-backend.module-root = ""
 build-backend.module-name = ["helpers"]
-environments = [
-  "sys_platform == 'android' and implementation_name == 'cpython'",
-  "sys_platform == 'linux' and implementation_name == 'cpython'",
-  "sys_platform == 'win32' and implementation_name == 'cpython'",
-]

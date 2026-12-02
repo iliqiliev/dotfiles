@@ -4,6 +4,17 @@
 # {{   abortEmpty -}}
 # {{ end -}}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "gnome-extensions-cli",
+#   "helpers",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 """Install Gnome extensions."""
 
 from subprocess import CalledProcessError

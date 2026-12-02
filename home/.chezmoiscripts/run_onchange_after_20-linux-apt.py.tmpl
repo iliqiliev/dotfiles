@@ -4,6 +4,16 @@
 # {{   abortEmpty -}}
 # {{ end -}}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "helpers",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 from os import environ as env
 
 from helpers import CHEZMOI_DATA, PIPE, SUDO, fmt, run

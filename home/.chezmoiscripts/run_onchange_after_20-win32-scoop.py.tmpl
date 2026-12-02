@@ -4,6 +4,17 @@
 # {{   abortEmpty -}}
 # {{ end -}}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "helpers",
+#   "requests",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 """Install packages using `scoop`."""
 
 from ctypes import WinDLL

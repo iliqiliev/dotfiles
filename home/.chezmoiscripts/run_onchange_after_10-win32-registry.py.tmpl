@@ -7,6 +7,17 @@
 # {{ $environmentD := joinPath .chezmoi.sourceDir "private_dot_config/environment.d" -}}
 # # {{ template "hashDirectory" $environmentD }}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "python-dotenv",
+#   "helpers",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 """Set Windows registry settings."""
 
 from os import environ as env

@@ -6,6 +6,16 @@
 # Trigger this script if any file inside `root` changes:
 # # {{ template "hashDirectory" (joinPath .chezmoi.workingTree "root") }}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "helpers",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 """Setup `/etc` directory."""
 
 import json

@@ -6,6 +6,16 @@
 # Trigger this script if any file inside `root/home/$USER` changes:
 # # {{ template "hashDirectory" (joinPath .chezmoi.workingTree "root/home/$USER") }}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "helpers",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 from contextlib import suppress
 from filecmp import cmp
 from os import environ as env

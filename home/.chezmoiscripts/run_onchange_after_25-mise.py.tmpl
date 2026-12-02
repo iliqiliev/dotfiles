@@ -8,6 +8,18 @@
 # Trigger this script weekly, using the current week number:
 # # {{ div now.YearDay 7 }}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "helpers",
+#   "typeguard",
+#   "typing-extensions",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 """Set up a development environment using `mise`."""
 
 import json

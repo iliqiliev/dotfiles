@@ -4,6 +4,23 @@
 # {{   abortEmpty -}}
 # {{ end -}}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "helpers",
+#   "rich",
+#   "winrt-Windows.ApplicationModel",
+#   "winrt-Windows.Foundation.Collections",
+#   "winrt-Windows.Management.Deployment",
+# ]
+#
+# [tool.uv]
+# override-dependencies = ["winrt-runtime; sys_platform == 'win32'"]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 """Debloat Windows."""
 
 from asyncio import run as asyncio_run

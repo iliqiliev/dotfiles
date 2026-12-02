@@ -76,7 +76,6 @@ pager = "delta"
 
 [env]
 PYTHONPYCACHEPREFIX = '{{ joinPath .chezmoi.homeDir ".cache/python" }}'
-UV_PROJECT = '{{ .chezmoi.workingTree }}'
 XDG_CACHE_HOME = '{{ joinPath .chezmoi.homeDir ".cache" }}'
 XDG_CONFIG_HOME = '{{ joinPath .chezmoi.homeDir ".config" }}'
 XDG_DATA_HOME = '{{ joinPath .chezmoi.homeDir ".local/share" }}'
@@ -87,4 +86,4 @@ refreshPeriod = "5m"
 
 [interpreters.py]
 command = '{{ lookPath "mise" | default ".local/bin/mise" }}'
-args = ["exec", "uv", "--", "uv", "run", "--no-dev"]
+args = ["exec", "uv", "--", "uv", "run", "--script"]

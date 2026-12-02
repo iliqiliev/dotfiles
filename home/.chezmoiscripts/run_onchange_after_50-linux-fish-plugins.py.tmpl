@@ -6,6 +6,16 @@
 # Trigger this script if `~/.config/fish/fish_plugins` changes:
 # # {{ include "private_dot_config/fish/fish_plugins" | sha256sum }}
 
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#   "helpers",
+# ]
+#
+# [tool.uv.sources]
+# helpers = { path = "../..", editable = true }
+# ///
+
 from helpers import DEVNULL, HOME, fmt, run
 
 FISHER_PLUGINS = HOME / ".config/fish/fish_plugins"
