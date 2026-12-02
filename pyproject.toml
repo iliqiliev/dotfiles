@@ -23,10 +23,6 @@ extension = { "py.tmpl" = "python" }
 lint.extend-select = [
   "TC",  # Type checking.
 ]
-src = [
-  ".",
-  "home/private_dot_local/share/kodi/addons/service.chezmoi.kodi.bootstrap",
-]
 
 [tool.tombi]
 files.include = [
@@ -40,10 +36,6 @@ include = ["**/mise/miserc.toml.tmpl"]
 
 [tool.ty]
 environment.python-platform = "all"
-environment.root = [
-  ".",
-  "home/private_dot_local/share/kodi/addons/service.chezmoi.kodi.bootstrap",
-]
 
 [tool.ty.project-manager]
 project = "uv"
