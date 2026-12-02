@@ -23,9 +23,6 @@ extension = { "py.tmpl" = "python" }
 lint.extend-select = [
   "TC",  # Type checking.
 ]
-lint.ignore = [
-  "EXE001",  # Allow shebangs in non-executable files.
-]
 src = [
   ".",
   "home/private_dot_local/share/kodi/addons/service.chezmoi.kodi.bootstrap",
@@ -54,4 +51,3 @@ script = "uv"
 
 [tool.uv]
 build-backend.module-root = ""
-build-backend.module-name = ["helpers"]
