@@ -1,8 +1,11 @@
 """Kodi helper functions for Chezmoi bootstrap."""
 
 import json
+import tomllib as toml
+from pathlib import Path
 from sqlite3 import connect as sqlite3_connect
-from typing import TYPE_CHECKING, Literal
+from tomllib import TOMLDecodeError
+from typing import Literal
 
 from xbmc import (
     LOGDEBUG,
@@ -16,15 +19,29 @@ from xbmc import (
 from xbmcaddon import Addon
 from xbmcgui import DLG_YESNO_YES_BTN, Dialog
 
-if TYPE_CHECKING:
-    from pathlib import Path
-
 type KodiSettingsValue = list[str] | str | int | bool
 
 
 ADDON = Addon()
 ADDON_ID = ADDON.getAddonInfo("id")
 ADDON_NAME = ADDON.getAddonInfo("name")
+
+
+def chezmoi_data() -> dict[str, object]:
+    """Return the `[data]` table of chezmoi's config, or `{}` if unavailable."""
+    config = Path.home() / ".config/chezmoi/chezmoi.toml"
+
+    try:
+        data = toml.loads(config.read_text()).get("data")
+    except (OSError, TOMLDecodeError) as error:
+        kodi_log(f"Cannot read chezmoi config: {error}", LOGERROR)
+        return {}
+
+    if not isinstance(data, dict):
+        kodi_log(f"No '[data]' table in '{config}'.", LOGERROR)
+        return {}
+
+    return data
 
 
 def install_missing_addons() -> bool:

@@ -1,26 +1,24 @@
-# chezmoi:template:left-delimiter="# {{"
-# vim: filetype=python
-
 from pathlib import Path
+from socket import gethostname
 
 from xbmcaddon import Addon
 from xbmcvfs import mkdirs, translatePath
 
 from chezmoi import (
+    chezmoi_data,
     install_missing_addons,
     kodi_configure_db_myvideos,
     kodi_log,
     kodi_set_setting,
 )
 
-PERSONAL: bool = "# {{ .isPersonal }}" == "true"  # noqa: PLR0133
-"""Chezmoi expands `isPersonal` to `true` or `false`."""
+CHEZMOI_DATA = chezmoi_data()
 
 
 def main() -> None:
     kodi_log("Starting bootstrap ...")
 
-    if PERSONAL:
+    if CHEZMOI_DATA.get("isPersonal") is True:
         kodi_log("Changing locale.")
         kodi_set_setting("locale.country", "Central Europe")
 
@@ -34,7 +32,8 @@ def main() -> None:
     kodi_set_setting("filelists.allowfiledeletion", True)
 
     kodi_log("Setting device name.")
-    kodi_set_setting("services.devicename", "# {{ .distro }}-# {{ .chezmoi.hostname }}")
+    distro = CHEZMOI_DATA.get("distro", "unknown")
+    kodi_set_setting("services.devicename", f"{distro}-{gethostname()}")
 
     kodi_log("Disabling browsing of SMB network folders.")
     kodi_set_setting("services.wsdiscovery", False)
