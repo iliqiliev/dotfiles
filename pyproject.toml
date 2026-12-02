@@ -61,6 +61,10 @@ environment.root = [
   "home/private_dot_local/share/kodi/addons/service.chezmoi.bootstrap",
 ]
 
+[tool.ty.project-manager]
+project = "uv"
+script = "uv"
+
 [tool.uv]
 override-dependencies = ["winrt-runtime>=4.2.0,<5; sys_platform == 'win32'"]
 build-backend.module-root = ""
