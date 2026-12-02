@@ -28,7 +28,7 @@ lint.ignore = [
 ]
 src = [
   ".",
-  "home/private_dot_local/share/kodi/addons/service.chezmoi.bootstrap",
+  "home/private_dot_local/share/kodi/addons/service.chezmoi.kodi.bootstrap",
 ]
 
 [tool.tombi]
@@ -45,7 +45,7 @@ include = ["**/mise/miserc.toml.tmpl"]
 environment.python-platform = "all"
 environment.root = [
   ".",
-  "home/private_dot_local/share/kodi/addons/service.chezmoi.bootstrap",
+  "home/private_dot_local/share/kodi/addons/service.chezmoi.kodi.bootstrap",
 ]
 
 [tool.ty.project-manager]
