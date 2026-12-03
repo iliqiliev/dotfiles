@@ -35,6 +35,7 @@ path = "https://raw.githubusercontent.com/jdx/mise/refs/heads/main/schema/miserc
 include = ["**/mise/miserc.toml.tmpl"]
 
 [tool.ty]
+environment.extra-paths = ["."]  # Find `helpers` in PEP 723 scripts.
 environment.python-platform = "all"
 
 [tool.ty.project-manager]

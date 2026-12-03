@@ -1,9 +1,5 @@
 # Use 'chezmoi cat-config' to preview this file.
 
-# Run scripts two levels below the repo, like `home/.chezmoiscripts`,
-# so relative paths in their PEP 723 metadata resolve the same way.
-scriptTempDir = '{{ joinPath .chezmoi.workingTree ".cache/scripts" }}'
-
 [data]
 {{ $os := .chezmoi.os | lower | replace "android" "linux" -}}
 {{ if not (list "linux" "windows" | has $os) -}}
@@ -86,4 +82,14 @@ refreshPeriod = "5m"
 
 [interpreters.py]
 command = '{{ lookPath "mise" | default ".local/bin/mise" }}'
-args = ["exec", "uv", "--", "uv", "run", "--quiet", "--script"]
+args = [
+  # mise
+  "exec",
+  "uv",
+  "--",
+  "uv",
+  "run",
+  "--quiet",
+  "--with-editable",
+  '{{ .chezmoi.workingTree }}',
+]
