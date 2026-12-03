@@ -307,28 +307,21 @@ def kodi_rpc(method: str, params: dict[str, KodiSettingsValue]) -> str:
     return executeJSONRPC(payload)
 
 
-def kodi_set_setting(
-    key: str,
-    value: KodiSettingsValue,
-) -> bool:
+def kodi_set_setting(key: str, value: KodiSettingsValue) -> None:
+    call = f"Settings.SetSettingValue({key}={value})"
     response = kodi_rpc("Settings.SetSettingValue", {"setting": key, "value": value})
-    kodi_log(f"Settings.SetSettingValue({key}={value})='{response}'", LOGDEBUG)
 
-    response_dict = json.loads(response)
-    call_signature = f"Settings.SetSettingValue({key}={value})"
+    kodi_log(f"{call}='{response}'", LOGDEBUG)
 
-    if isinstance(result := response_dict.get("result"), bool):
-        if result is False:
-            kodi_log(f"{call_signature}: failed", LOGWARNING)
-
-        return result
-
-    if error := response_dict.get("error"):
-        kodi_log(f"{call_signature}: {error}", LOGERROR)
-        return False
-
-    kodi_log(f"{call_signature}: unexpected RPC response", LOGWARNING)
-    return False
+    match json.loads(response):
+        case {"result": True}:
+            pass
+        case {"result": False}:
+            kodi_log(f"{call}: failed", LOGWARNING)
+        case {"error": error}:
+            kodi_log(f"{call}: {error}", LOGERROR)
+        case _:
+            kodi_log(f"{call}: unexpected RPC response", LOGWARNING)
 
 
 if __name__ == "__main__":
