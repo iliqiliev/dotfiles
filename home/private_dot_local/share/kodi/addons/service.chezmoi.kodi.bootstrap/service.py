@@ -80,13 +80,16 @@ def main() -> None:
 def configure_video_library() -> None:
     kodi_log("Configuring video library ...")
 
-    db_matches = tuple(Path(translatePath("special://database")).glob("MyVideos*.db"))
+    my_videos_db = max(
+        Path(translatePath("special://database")).glob("MyVideos*.db"),
+        key=lambda path: int(path.stem.removeprefix("MyVideos")),
+        default=None,
+    )
 
-    if len(db_matches) != 1:
-        kodi_log(f"Expected only one MyVideos*.db file, found '{db_matches}'.")
+    if my_videos_db is None:
+        kodi_log("No MyVideos*.db file found.", LOGWARNING)
         return
 
-    my_videos_db = db_matches[0]
     kodi_log(f"Detected video database: '{my_videos_db}'.")
 
     kodi_configure_db_myvideos(
