@@ -7,7 +7,7 @@
 # /// script
 # requires-python = ">=3.14"
 # dependencies = [
-#   "requests",
+#   "truststore",
 # ]
 # ///
 
@@ -16,8 +16,9 @@
 from ctypes import WinDLL
 from shutil import copytree, rmtree
 from typing import TYPE_CHECKING
+from urllib.request import urlopen
 
-from requests import get as requests_get
+import truststore
 
 from helpers import HOME, fmt, path_add, run
 
@@ -32,6 +33,9 @@ BUCKETS = (
 
 
 def main() -> None:
+    # Verify TLS with Windows, which fetches missing root certificates on demand.
+    truststore.inject_into_ssl()
+
     path_add(
         HOME / "scoop/shims",
         HOME / "scoop/apps/gsudo/current",
@@ -102,8 +106,7 @@ def is_admin() -> bool:
 def install_scoop() -> None:
     """Install `Scoop` using the official installer script."""
     scoop_script = HOME / ".cache/scoop-installer.ps1"
-    scoop_response = requests_get("https://get.scoop.sh", timeout=10)
-    scoop_script.write_bytes(scoop_response.content)
+    scoop_script.write_bytes(urlopen("https://get.scoop.sh").read())
 
     # TODO: Remove this workaround after the issue with the installer is fixed.
     # https://github.com/ScoopInstaller/Install/issues/139
