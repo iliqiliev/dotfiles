@@ -1,11 +1,10 @@
 """Chezmoi bootstrap service for Kodi."""
 
 import json
-import tomllib as toml
+import sqlite3
+import tomllib
 from pathlib import Path
 from socket import gethostname
-from sqlite3 import connect as sqlite3_connect
-from tomllib import TOMLDecodeError
 from typing import Literal
 
 from xbmc import (
@@ -167,8 +166,8 @@ def chezmoi_data() -> dict[str, object]:
     config = Path.home() / ".config/chezmoi/chezmoi.toml"
 
     try:
-        data = toml.loads(config.read_text()).get("data")
-    except (OSError, TOMLDecodeError) as error:
+        data = tomllib.loads(config.read_text()).get("data")
+    except (OSError, ValueError) as error:
         kodi_log(f"Cannot read chezmoi config: {error}", LOGERROR)
         return {}
 
@@ -247,7 +246,7 @@ def kodi_configure_db_myvideos(
 
     kodi_log(f"Configuring '{path}' ...")
 
-    with sqlite3_connect(db, autocommit=True) as connection:
+    with sqlite3.connect(db, autocommit=True) as connection:
         existing = connection.execute(  # sql
             "SELECT idPath FROM path WHERE strPath == :strPath;",
             parameters,

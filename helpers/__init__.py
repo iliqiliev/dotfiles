@@ -1,13 +1,13 @@
 """Helper functions."""
 
+import shlex
+import subprocess
 import tomllib
 from os import environ as env
 from os import pathsep
 from pathlib import Path
-from shlex import split as shlex_split
 from subprocess import DEVNULL, CompletedProcess, Popen
 from subprocess import PIPE as PIPE  # Re-exported.
-from subprocess import run as subprocess_run
 from typing import Literal, TypedDict
 
 import typeguard
@@ -69,9 +69,9 @@ def run(
         if isinstance(part, Path):
             args.append(part)
         else:
-            args.extend(shlex_split(part))
+            args.extend(shlex.split(part))
 
-    return subprocess_run(
+    return subprocess.run(
         args=args,
         check=check,
         input=input,
