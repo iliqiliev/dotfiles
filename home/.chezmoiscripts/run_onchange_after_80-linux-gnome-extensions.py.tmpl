@@ -6,17 +6,41 @@
 
 # /// script
 # requires-python = ">=3.14"
-# dependencies = [
-#   "gnome-extensions-cli",
-# ]
 # ///
 
 """Install Gnome extensions."""
 
-from subprocess import CalledProcessError
+import re
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 
-from helpers import DEVNULL, fmt, run
+from helpers import DEVNULL, HOME, PIPE, fmt, run
 
+
+def main() -> None:
+    missing = gnome_get_missing_extensions()
+
+    if not missing:
+        return
+
+    fmt("[info]Setting up GNOME extensions ...")
+
+    if not gnome_is_shell_running():
+        fmt("[info]GNOME Shell is not running, falling back to filesystem mode.")
+        gnome_install_extensions_filesystem(missing)
+        fmt("[warn]Gnome shell restart required to apply changes.")
+        return
+
+    for uuid in sorted(missing):
+        if not gnome_install_extension_dbus(uuid):
+            fmt(f"[warn]Skipped '{uuid}'.")
+
+    fmt("[good]GNOME extensions set up successfully.")
+
+
+EXTENSIONS_URL = "https://extensions.gnome.org/download-extension/{uuid}.shell-extension.zip?shell_version={shell_version}"
+EXTENSIONS_DIR = HOME / ".local/share/gnome-shell/extensions"
 EXTENSIONS = (
     # Alphabetical App Grid.
     "AlphabeticalAppGrid@stuarthayhurst",
@@ -38,13 +62,63 @@ EXTENSIONS = (
     "tiling-assistant@leleat-on-github",
 )
 
-fmt("[info]Setting up GNOME extensions ...")
 
-try:
-    run("gext --dbus install", *EXTENSIONS, err=DEVNULL)
-except CalledProcessError:
-    fmt("[info]Falling back to filesystem mode.")
-    run("gext --filesystem install", *EXTENSIONS)
-    fmt("[warn]Gnome shell restart required to apply changes.")
-else:
-    fmt("[good]GNOME extensions set up successfully.")
+def gnome_get_missing_extensions() -> set[str]:
+    return {uuid for uuid in EXTENSIONS if not (EXTENSIONS_DIR / uuid).is_dir()}
+
+
+def gnome_install_extension_dbus(uuid: str, timeout: int = 600) -> bool:
+    """Install an extension through the running GNOME Shell.
+    Uses the native graphical confirmation dialog.
+    """
+    result = run(
+        f"gdbus call --session --timeout {timeout}",
+        "--dest org.gnome.Shell",
+        "--object-path /org/gnome/Shell",
+        "--method org.gnome.Shell.Extensions.InstallRemoteExtension",
+        uuid,
+        check=False,
+        out=PIPE,
+    )
+
+    return "successful" in result.stdout
+
+
+def gnome_install_extensions_filesystem(uuids: set[str]) -> None:
+    """Download and install extensions without a running GNOME Shell."""
+    output = run("gnome-shell --version", out=PIPE).stdout
+
+    if (match := re.search(r"GNOME Shell (\d+)", output)) is None:
+        raise ValueError(f"Unexpected GNOME Shell version: {output.strip()!r}")
+
+    shell_version = match[1]
+
+    for uuid in sorted(uuids):
+        fmt(f"[info]Installing '{uuid}' ...")
+        url = EXTENSIONS_URL.format(uuid=uuid, shell_version=shell_version)
+
+        with TemporaryDirectory() as temp_dir:
+            bundle = Path(temp_dir) / f"{uuid}.zip"
+            bundle.write_bytes(urlopen(url).read())
+            run("gnome-extensions install", bundle)
+
+        run("gnome-extensions enable", uuid, err=DEVNULL)
+
+
+def gnome_is_shell_running() -> bool:
+    """Check if GNOME Shell is reachable over D-Bus."""
+    result = run(
+        "gdbus call --session",
+        "--dest org.gnome.Shell",
+        "--object-path /org/gnome/Shell",
+        "--method org.freedesktop.DBus.Peer.Ping",
+        check=False,
+        out=DEVNULL,
+        err=DEVNULL,
+    )
+
+    return result.returncode == 0
+
+
+if __name__ == "__main__":
+    main()
