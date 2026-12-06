@@ -1,4 +1,4 @@
-{{ if not .manageGui -}}
+{{ if and (not .manageGui) (ne .distro "android") -}}
 {{   abortEmpty -}}
 {{ end -}}
 
