@@ -1,0 +1,11 @@
+# Topgrade only reads its config from %APPDATA% on Windows.
+[include]
+paths = ["~/.config/topgrade.toml"]
+
+[misc]
+disable = [
+  "microsoft_store",
+  "powershell",
+  "system",  # Windows Update.
+  "winget",
+]

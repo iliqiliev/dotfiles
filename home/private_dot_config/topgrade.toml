@@ -5,9 +5,6 @@
 first = ["custom_commands"]
 disable = [
   "chezmoi",
-  "microsoft_store",
   "pip3",
-  "powershell",
   "self_update",
-  "winget",
 ]
