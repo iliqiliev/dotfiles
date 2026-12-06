@@ -1,0 +1,116 @@
+# chezmoi:template:left-delimiter="# {{"
+# vim: filetype=python
+# {{ if or (ne .distro "android") (.isWork) -}}
+# {{   abortEmpty -}}
+# {{ end -}}
+# Trigger this script if any file inside `root/home/$USER` changes:
+# # {{ template "hashDirectory" (joinPath .chezmoi.workingTree "root/home/$USER") }}
+
+# /// script
+# requires-python = ">=3.14"
+# ///
+
+import json
+from contextlib import suppress
+from filecmp import cmp
+from os import environ as env
+from pathlib import Path
+from time import monotonic, sleep
+from urllib.request import urlopen, urlretrieve
+
+from helpers import DEVNULL, HOME, PIPE, fmt, run
+
+ANDROID_APPS: dict[str, str] = {
+    "com.termux.api": "Termux:API",
+}
+
+
+def main() -> None:
+    run("termux-reload-settings")
+    setup_storage()
+    install_apps(ANDROID_APPS)
+    copy_home_files()
+
+
+def setup_storage(timeout: float = 30) -> None:
+    termux_storage = HOME / "storage/shared"
+
+    if termux_storage.is_symlink():
+        return
+
+    fmt("[info]Setting up Termux storage ...")
+
+    run("termux-setup-storage")
+
+    deadline = monotonic() + timeout
+    fmt("[info]Waiting for permission pop-up to be accepted ...")
+
+    while not termux_storage.is_symlink():
+        if monotonic() > deadline:
+            fmt(f"[fail]Timed out after {timeout} seconds.")
+            raise SystemExit(1)
+        sleep(1)
+
+    fmt("[good]Termux storage setup successfully.")
+
+
+def install_apps(packages: dict[str, str], timeout: float = 120) -> None:
+    fdroid = "https://f-droid.org"
+
+    for app, pretty_name in packages.items():
+        if is_app_installed(app):
+            continue
+
+        fmt(f"[info]Downloading [i]{pretty_name}[/] from F-Droid ...", end=" ")
+
+        with urlopen(f"{fdroid}/api/v1/packages/{app}") as response:
+            version_code = json.load(response)["suggestedVersionCode"]
+
+        apk = Path(env["TMPDIR"]) / f"{app}.apk"
+        urlretrieve(f"{fdroid}/repo/{app}_{version_code}.apk", apk)
+        fmt("[good]OK")
+
+        fmt(f"[info]Installing [i]{pretty_name}[/] ...", end=" ")
+        run("termux-open --content-type application/vnd.android.package-archive", apk)
+
+        deadline = monotonic() + timeout
+
+        while not is_app_installed(app):
+            if monotonic() > deadline:
+                fmt(f"\n[fail]Timed out after {timeout} seconds.")
+                raise SystemExit(1)
+            sleep(1)
+
+        apk.unlink()
+        fmt("[good]OK")
+
+
+def is_app_installed(app: str) -> bool:
+    # `pm` fails if any of its standard streams is a terminal.
+    packages = run("pm list packages", app, input="", out=PIPE, err=DEVNULL).stdout
+
+    return f"package:{app}" in packages.splitlines()
+
+
+def copy_home_files() -> None:
+    chezmoi_home = Path(env["CHEZMOI_WORKING_TREE"]) / "root/home/$USER"
+
+    for source_file in chezmoi_home.rglob("*"):
+        if not source_file.is_file():
+            continue
+
+        destination_file = HOME / source_file.relative_to(chezmoi_home)
+
+        with suppress(FileNotFoundError):
+            if cmp(source_file, destination_file, shallow=False):
+                continue
+
+        destination_file_link = f"[link={destination_file.as_uri()}]{destination_file}"
+        fmt(f"[info]Writing to '{destination_file_link}' ...", end=" ")
+
+        source_file.copy(destination_file)
+        fmt("[good]OK")
+
+
+if __name__ == "__main__":
+    main()
