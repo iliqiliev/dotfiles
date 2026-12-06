@@ -35,6 +35,8 @@ $defs:
           oneOf:
             - const: alpine
               description: Distro is Alpine Linux.
+            - const: android
+              description: Distro is Android (Termux).
             - const: arch
               description: Distro is Arch Linux.
             - const: fedora
