@@ -40,6 +40,9 @@ packages:
     scoop: "gsudo"
   tar:
     __tags__: ["linux"]
+  termux-api:
+    # Lets Termux access the Android clipboard. Needs the Termux:API app.
+    __tags__: ["android"]
   vcredist-aio:
     # Visual C++ Redistributable Runtimes are needed by many packages.
     __tags__: ["sudo", "windows"]
