@@ -45,8 +45,8 @@ yaml-language-server = "npm:yaml-language-server"
 [tools]
 bash-language-server = "latest"  # Aliased.
 bat = "latest"
-blesh = { version = "nightly", os = "unix" }
-brush = { version = "latest", os = "windows" }
+blesh = { version = "nightly", os = "unix" }  # Aliased.
+brush = { version = "latest", os = "windows" }  # Aliased.
 chezmoi = "latest"
 delta = "latest"
 difftastic = "latest"

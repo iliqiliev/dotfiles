@@ -1,4 +1,4 @@
-[tools.kitty]
+[tools.kitty]  # Aliased.
 version = "latest"
 os = "linux"
 postinstall = """
