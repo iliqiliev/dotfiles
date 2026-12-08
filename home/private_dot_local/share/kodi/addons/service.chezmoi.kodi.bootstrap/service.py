@@ -2,6 +2,7 @@
 
 import json
 import sqlite3
+from functools import cache
 import tomllib
 from pathlib import Path
 from socket import gethostname
@@ -31,9 +32,11 @@ ADDON_NAME = ADDON.getAddonInfo("name")
 def main() -> None:
     kodi_log("Starting bootstrap ...")
 
-    data = chezmoi_data()
+    chezmoi_data = get_chezmoi_data()
+    is_personal = chezmoi_data.get("isPersonal")
+    distro = chezmoi_data.get("distro", "unknown")
 
-    if data.get("isPersonal") is True:
+    if is_personal is True:
         kodi_log("Changing locale.")
         kodi_set_setting("locale.country", "Central Europe")
 
@@ -47,7 +50,6 @@ def main() -> None:
     kodi_set_setting("filelists.allowfiledeletion", True)
 
     kodi_log("Setting device name.")
-    distro = data.get("distro", "unknown")
     kodi_set_setting("services.devicename", f"{distro}-{gethostname()}")
 
     kodi_log("Disabling browsing of SMB network folders.")
@@ -164,7 +166,8 @@ def configure_addon_unpause_jumpback() -> None:
     kodi_log("Unpause Jumpback configured.")
 
 
-def chezmoi_data() -> dict[str, object]:
+@cache
+def get_chezmoi_data() -> dict[str, object]:
     """Return the `[data]` table of chezmoi's config, or `{}` if unavailable."""
     config = Path.home() / ".config/chezmoi/chezmoi.toml"
 
