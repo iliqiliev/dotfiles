@@ -1,4 +1,4 @@
-"""Chezmoi bootstrap service for Kodi."""
+"""`chezmoi` bootstrap service for Kodi."""
 
 import json
 import sqlite3
@@ -168,13 +168,13 @@ def configure_addon_unpause_jumpback() -> None:
 
 @cache
 def get_chezmoi_data() -> dict[str, object]:
-    """Return the `[data]` table of chezmoi's config, or `{}` if unavailable."""
+    """Return the `[data]` table of `chezmoi`'s config, or `{}` if unavailable."""
     config = Path.home() / ".config/chezmoi/chezmoi.toml"
 
     try:
         data = tomllib.loads(config.read_text()).get("data")
     except (OSError, ValueError) as error:
-        kodi_log(f"Cannot read chezmoi config: {error}", LOGERROR)
+        kodi_log(f"Cannot read `chezmoi` config: {error}", LOGERROR)
         return {}
 
     if not isinstance(data, dict):

@@ -2,7 +2,7 @@
 
 Prints the space-separated packages for this machine's package manager.
 
-Input is the full chezmoi data.
+Input is the full `chezmoi` data.
 Override data values with `merge` to list the packages of a different machine.
 
 Usage:

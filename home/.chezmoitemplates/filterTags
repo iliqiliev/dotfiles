@@ -4,7 +4,7 @@ Prints `true` (as a string, not a bool)
 if every tag in `.tags` is enabled on this machine.
 
 Input is a dict:
-  .data - The full chezmoi data.
+  .data - The full `chezmoi` data.
   .tags - List of tag names. For example: ["gui", "linux"]
 
 */ -}}

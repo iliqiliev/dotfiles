@@ -38,9 +38,9 @@ PATH="${PATH}:${HOME}/.local/bin"
 if test -n "${TERMUX_VERSION:-}"; then
     printf "\033[94m%b\n\033[m" "Installing chezmoi ..."
 
-    # The chezmoi from the official installer cannot resolve DNS on Termux.
+    # The `chezmoi` from the official installer cannot resolve DNS on Termux.
     # The `mise` release builds cannot resolve DNS either.
-    # `uv` and `python` are needed to run the chezmoi scripts.
+    # `uv` and `python` are needed to run the `chezmoi` scripts.
     pkg install --yes chezmoi mise python uv
 
     CHEZMOI="$(command -v chezmoi)"

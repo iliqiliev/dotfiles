@@ -7,7 +7,7 @@ return {
    {
       "https://github.com/DrKJeff16/wezterm-types",
    },
-   -- Chezmoi integration.
+   -- `chezmoi` integration.
    {
       "https://github.com/dpezto/chezmoi-template.nvim",
       lazy = false,
@@ -24,7 +24,7 @@ return {
          },
       },
    },
-   -- Chezmoi source for `blink.cmp`.
+   -- `chezmoi` source for `blink.cmp`.
    {
       "https://github.com/saghen/blink.cmp",
       optional = true,
