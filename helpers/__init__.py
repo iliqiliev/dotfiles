@@ -15,7 +15,6 @@ from rich.console import Console
 from rich.theme import Theme
 from typeguard import CollectionCheckStrategy, check_type, typechecked
 
-typeguard.config.collection_check_strategy = CollectionCheckStrategy.ALL_ITEMS
 
 console = Console(
     theme=Theme(
@@ -33,7 +32,7 @@ def fmt(message: str, end: str = "\n") -> None:
     console.print(message, end=end)
 
 
-@typechecked
+@typechecked(collection_check_strategy=CollectionCheckStrategy.ALL_ITEMS)
 def path_add(*paths: Path, mode: Literal["append", "prepend"] = "prepend") -> None:
     """Add `paths` to `PATH`, skipping the ones already in it."""
     old_paths = env["PATH"].strip(pathsep).split(pathsep)
@@ -55,7 +54,7 @@ def restart_explorer() -> None:
     fmt("[good]OK")
 
 
-@typechecked
+@typechecked(collection_check_strategy=CollectionCheckStrategy.ALL_ITEMS)
 def run(
     *cmd: str | Path | None,
     check: bool = True,
