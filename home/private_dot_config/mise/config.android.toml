@@ -27,6 +27,24 @@ pkg install --yes -- \
 # This fixes `uv` trying to install broken Python versions.
 UV_PYTHON_PREFERENCE = "only-system"
 
+[tools.lemminx]
+version = "latest"
+rename_exe = "lemminx-glibc"
+postinstall = '''
+# Android has no glibc, so `lemminx` is a launcher for the glibc build.
+cat >"$MISE_TOOL_INSTALL_PATH/lemminx" <<EOF
+#!$PREFIX/bin/sh
+
+# glibc cannot load Termux's preloaded bionic library.
+unset LD_PRELOAD
+
+# Start the glibc build through the glibc loader.
+exec "$PREFIX/glibc/lib/ld-linux-aarch64.so.1" "$MISE_TOOL_INSTALL_PATH/lemminx-glibc" "\$@"
+EOF
+
+chmod +x "$MISE_TOOL_INSTALL_PATH/lemminx"
+'''
+
 [settings]
 # The `mise` versions of these do not work on Termux.
 # "No DNS" means it cannot resolve hosts, as it looks for `/etc/resolv.conf`.

@@ -62,6 +62,11 @@ local languages = {
       lsp = { "tombi" },
       conform = { "tombi" },
    },
+   xml = {
+      treesitter = { "xml" },
+      lsp = { "lemminx" },
+      conform = { lsp_format = "prefer" },
+   },
    yaml = {
       treesitter = { "yaml" },
       lsp = { "yamlls" },

@@ -37,6 +37,7 @@ brush = "github:reubeno/brush"
 fish = "aqua:fish-shell/fish-shell"
 fish-lsp = "npm:fish-lsp"
 kitty = "github:kovidgoyal/kitty"
+lemminx = "github:redhat-developer/vscode-xml"
 miss_hit = "pypi:miss_hit"
 sqruff = "aqua:quarylabs/sqruff"
 tclint = "pypi:tclint"
@@ -59,6 +60,7 @@ fish-lsp = { version = "latest", os = "unix" }  # Aliased.
 fzf = "latest"
 gh = "latest"
 lazygit = "latest"
+lemminx = { version = "latest", rename_exe = "lemminx" }  # Aliased.
 lua-language-server = "latest"
 miss_hit = { version = "latest", expose = "miss_hit_core", uvx_args = "--quiet" }  # Aliased.
 node = "latest"
