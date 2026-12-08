@@ -11,7 +11,6 @@ from subprocess import PIPE as PIPE  # Re-exported.
 from typing import Literal, TypedDict
 
 from rich.console import Console, RenderableType
-import typeguard
 from rich.theme import Theme
 from typeguard import CollectionCheckStrategy, check_type, typechecked
 
