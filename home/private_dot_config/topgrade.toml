@@ -4,7 +4,6 @@
 [misc]
 first = ["custom_commands"]
 disable = [
-  "chezmoi",
-  "pip3",
-  "self_update",
+  "chezmoi",  # It does not do `--init`.
+  "self_update",  # `topgrade` is managed by `mise`.
 ]
