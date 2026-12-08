@@ -35,6 +35,11 @@ UV_PYTHON_PREFERENCE = "only-system"
 # The default backend installs the glibc build, `fastfetch` also has an Android one.
 fastfetch = "github:fastfetch-cli/fastfetch"
 
+[tools]
+# Android has no glibc, so the `postinstall` scripts below write a launcher that
+# starts the renamed glibc build through the glibc loader. The launcher unsets
+# `LD_PRELOAD` first, as glibc cannot load Termux's preloaded bionic library.
+
 [tools.fastfetch]  # Aliased.
 version = "latest"
 strip_components = 1
@@ -44,17 +49,11 @@ bin_path = "data/data/com.termux/files/usr/bin"
 version = "latest"
 rename_exe = "lemminx-glibc"
 postinstall = '''
-# Android has no glibc, so `lemminx` is a launcher for the glibc build.
 cat >"$MISE_TOOL_INSTALL_PATH/lemminx" <<EOF
 #!$PREFIX/bin/sh
-
-# glibc cannot load Termux's preloaded bionic library.
 unset LD_PRELOAD
-
-# Start the glibc build through the glibc loader.
 exec "$PREFIX/glibc/lib/ld-linux-aarch64.so.1" "$MISE_TOOL_INSTALL_PATH/lemminx-glibc" "\$@"
 EOF
-
 chmod +x "$MISE_TOOL_INSTALL_PATH/lemminx"
 '''
 
