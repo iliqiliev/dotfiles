@@ -2,17 +2,24 @@
 
 import shlex
 import subprocess
+import sys
 import tomllib
+import traceback
 from os import environ as env
 from os import pathsep
 from pathlib import Path
 from subprocess import DEVNULL, CompletedProcess, Popen
 from subprocess import PIPE as PIPE  # Re-exported.
-from typing import Literal, TypedDict
+from typing import TYPE_CHECKING, Literal, TypedDict
 
 from rich.console import Console, RenderableType
+from rich.markup import escape
 from rich.theme import Theme
+from rich.traceback import Traceback
 from typeguard import CollectionCheckStrategy, check_type, typechecked
+
+if TYPE_CHECKING:
+    from types import TracebackType
 
 
 console = Console(
@@ -29,6 +36,28 @@ console = Console(
 
 def fmt(message: RenderableType, end: str = "\n") -> None:
     console.print(message, end=end)
+
+
+def log_uncaught_exception(
+    exc_type: type[BaseException],
+    exc_value: BaseException,
+    exc_traceback: TracebackType | None,
+) -> None:
+    """Print uncaught exceptions; the full traceback only with `chezmoi --verbose`."""
+    if issubclass(exc_type, KeyboardInterrupt):
+        fmt("[fail]Received uncaught [b]SIGINT[/], exiting ...")
+        return
+
+    if env.get("CHEZMOI_VERBOSE") == "1":
+        fmt(Traceback.from_exception(exc_type, exc_value, exc_traceback))
+        return
+
+    exception = "".join(traceback.format_exception_only(exc_value)).rstrip()
+    fmt(f"[fail]Uncaught {escape(exception)}")
+    fmt("[info]Run [i]chezmoi[/] with [i]--verbose[/] to see the traceback.")
+
+
+sys.excepthook = log_uncaught_exception
 
 
 @typechecked(collection_check_strategy=CollectionCheckStrategy.ALL_ITEMS)
