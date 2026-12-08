@@ -13,7 +13,6 @@ pkg install --yes -- \
   clang \
   difftastic \
   eza \
-  fastfetch \
   gh \
   git-delta \
   lazygit \
@@ -31,6 +30,15 @@ pkg install --yes -- \
 [env]
 # This fixes `uv` trying to install broken Python versions.
 UV_PYTHON_PREFERENCE = "only-system"
+
+[tool_alias]
+# The default backend installs the glibc build, `fastfetch` also has an Android one.
+fastfetch = "github:fastfetch-cli/fastfetch"
+
+[tools.fastfetch]  # Aliased.
+version = "latest"
+strip_components = 1
+bin_path = "data/data/com.termux/files/usr/bin"
 
 [tools.lemminx]
 version = "latest"
@@ -58,7 +66,6 @@ disable_tools = [
   "delta",  # No `aarch64-unknown-linux-musl` build.
   "difftastic",  # No `aarch64-unknown-linux-musl` build.
   "eza",  # The `vfox` plugin rejects `android-arm64`.
-  "fastfetch",  # Cannot find `/lib/ld-linux-aarch64.so.1`.
   "gh",  # No DNS.
   "lazygit",  # Killed by Android's seccomp filter (SIGSYS).
   "lua-language-server",  # Cannot find `/lib/ld-linux-aarch64.so.1`.
