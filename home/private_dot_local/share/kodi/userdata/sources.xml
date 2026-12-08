@@ -1,35 +1,35 @@
 <sources>
-    <programs>
-        <default pathversion="1"></default>
-    </programs>
-    <video>
-        <default pathversion="1"></default>
-        <source>
-            <name>Elementum Movies</name>
-            <path pathversion="1">special://temp/elementum_library/Movies/</path>
-            <allowsharing>true</allowsharing>
-        </source>
-        <source>
-            <name>Elementum TV Shows</name>
-            <path pathversion="1">special://temp/elementum_library/Shows/</path>
-            <allowsharing>true</allowsharing>
-        </source>
-    </video>
-    <music>
-        <default pathversion="1"></default>
-    </music>
-    <pictures>
-        <default pathversion="1"></default>
-    </pictures>
-    <files>
-        <default pathversion="1"></default>
-        <source>
-            <name>Chezmoi</name>
-            <path pathversion="1">special://home/chezmoi/</path>
-            <allowsharing>true</allowsharing>
-        </source>
-    </files>
-    <games>
-        <default pathversion="1"></default>
-    </games>
+  <programs>
+    <default pathversion="1"></default>
+  </programs>
+  <video>
+    <default pathversion="1"></default>
+    <source>
+      <name>Elementum Movies</name>
+      <path pathversion="1">special://temp/elementum_library/Movies/</path>
+      <allowsharing>true</allowsharing>
+    </source>
+    <source>
+      <name>Elementum TV Shows</name>
+      <path pathversion="1">special://temp/elementum_library/Shows/</path>
+      <allowsharing>true</allowsharing>
+    </source>
+  </video>
+  <music>
+    <default pathversion="1"></default>
+  </music>
+  <pictures>
+    <default pathversion="1"></default>
+  </pictures>
+  <files>
+    <default pathversion="1"></default>
+    <source>
+      <name>Chezmoi</name>
+      <path pathversion="1">special://home/chezmoi/</path>
+      <allowsharing>true</allowsharing>
+    </source>
+  </files>
+  <games>
+    <default pathversion="1"></default>
+  </games>
 </sources>
