@@ -1,12 +1,20 @@
+# /// script
+# requires-python = ">=3.8"
+# dependencies = [
+#   "kodistubs",
+# ]
+# ///
+
 """`chezmoi` bootstrap service for Kodi."""
+
+from __future__ import annotations
 
 import json
 import sqlite3
-from functools import cache
-import tomllib
+from contextlib import closing
 from pathlib import Path
 from socket import gethostname
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from xbmc import (
     LOGDEBUG,
@@ -21,7 +29,8 @@ from xbmcaddon import Addon
 from xbmcgui import DLG_YESNO_YES_BTN, Dialog
 from xbmcvfs import mkdirs, translatePath
 
-type KodiSettingsValue = list[str] | str | int | bool
+if TYPE_CHECKING:
+    KodiSettingsValue = list[str] | str | int | bool
 
 
 ADDON = Addon()
@@ -115,7 +124,7 @@ def configure_addon_elementum() -> None:
     kodi_log("Configuring Elementum ...")
     elementum = Addon("plugin.video.elementum")
 
-    kodi_log("Configuring download strategy to All Files.")
+    kodi_log("Configuring download strategy to `All Files`.")
     elementum.setSetting("download_file_strategy", "2")
 
     elementum_download_path = translatePath("special://envhome/Videos/Kodi/")
@@ -166,19 +175,18 @@ def configure_addon_unpause_jumpback() -> None:
     kodi_log("Unpause Jumpback configured.")
 
 
-@cache
 def get_chezmoi_data() -> dict[str, object]:
-    """Return the `[data]` table of `chezmoi`'s config, or `{}` if unavailable."""
-    config = Path.home() / ".config/chezmoi/chezmoi.toml"
+    """Return the `chezmoi` data rendered into `data.json`, or `{}` if unavailable."""
+    data_file = Path(ADDON.getAddonInfo("path")) / "data.json"
 
     try:
-        data = tomllib.loads(config.read_text()).get("data")
+        data = json.loads(data_file.read_text(encoding="utf-8"))
     except (OSError, ValueError) as error:
-        kodi_log(f"Cannot read `chezmoi` config: {error}", LOGERROR)
+        kodi_log(f"Cannot read `chezmoi` data from '{data_file}': {error}", LOGERROR)
         return {}
 
     if not isinstance(data, dict):
-        kodi_log(f"No '[data]' table in '{config}'.", LOGERROR)
+        kodi_log(f"'{data_file}' does not contain a JSON object.", LOGERROR)
         return {}
 
     return data
@@ -252,21 +260,15 @@ def kodi_configure_db_myvideos(
 
     kodi_log(f"Configuring '{path}' ...")
 
-    with sqlite3.connect(db, autocommit=True) as connection:
-        existing = connection.execute(  # sql
-            "SELECT idPath FROM path WHERE strPath == :strPath;",
+    with closing(sqlite3.connect(db)) as my_videos_db:
+        my_videos_db.execute(
+            """--SQL
+            INSERT INTO path (strPath, strContent, strScraper, scanRecursive)
+            SELECT :strPath, :strContent, :strScraper, :scanRecursive
+            WHERE NOT EXISTS (SELECT 1 FROM path WHERE strPath == :strPath);""",
             parameters,
         )
-
-        if existing.fetchone() is not None:
-            kodi_log(f"'{path}' is already configured.")
-            return
-
-        connection.execute(  # sql
-            """INSERT INTO path (strPath, strContent, strScraper, scanRecursive)
-               VALUES (:strPath, :strContent, :strScraper, :scanRecursive);""",
-            parameters,
-        )
+        my_videos_db.commit()
 
 
 def kodi_get_addon_dependencies(addon_id: str = ADDON_ID) -> set[str]:
@@ -316,15 +318,28 @@ def kodi_set_setting(key: str, value: KodiSettingsValue) -> None:
 
     kodi_log(f"{call}='{response}'", LOGDEBUG)
 
-    match json.loads(response):
-        case {"result": True}:
-            pass
-        case {"result": False}:
-            kodi_log(f"{call}: failed", LOGWARNING)
-        case {"error": error}:
-            kodi_log(f"{call}: {error}", LOGERROR)
-        case _:
-            kodi_log(f"{call}: unexpected RPC response", LOGWARNING)
+    response_dict = json.loads(response)
+
+    if not isinstance(response_dict, dict):
+        kodi_log(f"{call}: unexpected RPC response", LOGERROR)
+        return
+
+    error = response_dict.get("error")
+
+    if error is not None:
+        kodi_log(f"{call}: {error}", LOGERROR)
+        return
+
+    result = response_dict.get("result")
+
+    if result is True:
+        return
+
+    if result is False:
+        kodi_log(f"{call}: failed", LOGWARNING)
+        return
+
+    kodi_log(f"{call}: unexpected RPC response", LOGERROR)
 
 
 if __name__ == "__main__":
