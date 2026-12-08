@@ -35,6 +35,10 @@ def main() -> None:
 
 
 def mise_self_update() -> None:
+    if CHEZMOI_DATA["distro"] == "android":
+        # `pkg` updates `mise` on Termux.
+        return
+
     output = run("mise version --json", out=PIPE).stdout
     version_info = check_type(json.loads(output), MiseVersion)
 
