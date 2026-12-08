@@ -1,8 +1,13 @@
 [bootstrap.hooks.pre-tools]
-# `mise` cannot bootstrap packages on Termux, so they are installed with `pkg`.
-# `clang` replaces `gcc` from the main config, and `python` is needed by `uv`.
-description = "Installing Termux packages to replace the disabled tools."
+description = "`mise` cannot bootstrap packages on Termux - install them using `pkg`."
 run = """
+# Add the glibc-repo, because it contains the `glibc` package.
+pkg install --yes -- glibc-repo
+
+# Install the `glibc` package.
+pkg install --yes -- glibc
+
+# `clang` replaces `gcc` from the main config, `python` is needed by `uv`.
 pkg install --yes -- \
   chezmoi \
   clang \
