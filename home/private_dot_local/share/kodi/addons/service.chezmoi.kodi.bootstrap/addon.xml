@@ -6,10 +6,12 @@
     provider-name="Iliya Iliev"
 >
   <requires>
+    <!-- [Built-in] Kodi 21 (Omega) or newer. -->
+    <import addon="xbmc.addon" version="21.0.0" />
     <!-- [Built-in] Python. -->
-    <import addon="xbmc.python" version="3.0.0" />
-    <!-- [Built-in] Unpause Jumpback.  -->
-    <import addon="script.xbmc.unpausejumpback" />
+    <import addon="xbmc.python" version="3.0.1" />
+    <!-- [Kodi repository] Unpause Jumpback. -->
+    <import addon="script.xbmc.unpausejumpback" version="3.0.8" />
     <!-- Elementum. -->
     <import addon="plugin.video.elementum" version="0.1.114" />
     <import addon="script.elementum.burst" version="0.0.99" />

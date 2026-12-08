@@ -1,11 +1,12 @@
 # /// script
 # requires-python = ">=3.8"
 # dependencies = [
-#   "kodistubs",
+#   # Type stubs for development. Kodi provides the real `xbmc*` modules.
+#   "kodistubs==21.*",
 # ]
 # ///
 
-"""`chezmoi` bootstrap service for Kodi."""
+"""`chezmoi` bootstrap service for Kodi 21 (Omega)."""
 
 from __future__ import annotations
 
@@ -278,13 +279,12 @@ def kodi_get_addon_dependencies(addon_id: str = ADDON_ID) -> set[str]:
     )
     response_dict = json.loads(response)
 
-    dependencies: set[str] = {
+    return {
         dependency["addonid"]
         for dependency in response_dict["result"]["addon"]["dependencies"]
+        # `xbmc.*` addons are built into Kodi, so they are never missing.
+        if not dependency["addonid"].startswith("xbmc.")
     }
-    dependencies.discard("xbmc.python")
-
-    return dependencies
 
 
 def kodi_get_addons(installed: bool | Literal["all"] = True) -> set[str]:
