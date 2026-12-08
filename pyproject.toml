@@ -1,9 +1,7 @@
 [project]
 name = "helpers"
 version = "1.0.0"
-readme = "README.md"
 requires-python = ">=3.14"
-authors = [{ name = "Iliya Iliev", email = "iliq0000@proton.me" }]
 dependencies = [
   "rich>=15.0.0",
   "typeguard>=4.6.1",
@@ -37,10 +35,7 @@ include = ["**/mise/miserc.toml.tmpl"]
 [tool.ty]
 environment.extra-paths = ["."]  # Find `helpers` in PEP 723 scripts.
 environment.python-platform = "all"
-
-[tool.ty.project-manager]
-project = "uv"
-script = "uv"
+project-manager.script = "uv"  # Needed for PEP 723 scripts.
 
 [tool.uv]
 build-backend.module-root = ""
