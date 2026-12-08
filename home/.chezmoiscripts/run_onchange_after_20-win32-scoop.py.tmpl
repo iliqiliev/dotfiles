@@ -70,7 +70,8 @@ def main() -> None:
     )
 
     user_packages = sorted(available_packages.intersection(USER_PACKAGES))
-    sudo_packages = sorted(available_packages.difference(USER_PACKAGES))
+    sudo_packages = available_packages.difference(USER_PACKAGES)
+    sudo_packages = sorted(name for name in sudo_packages if not is_installed(name))
 
     if user_packages:
         fmt("[info]Installing 'scoop' packages ...")
@@ -89,13 +90,18 @@ def main() -> None:
 
 def check_installed(packages: Iterable[str]) -> None:
     """Check if the `packages` are installed."""
-    missing = {name for name in packages if not (HOME / "scoop/apps" / name).is_dir()}
+    missing = {name for name in packages if not is_installed(name)}
 
     if not missing:
         return
 
     fmt(f"[fail]The following are missing: {' '.join(sorted(missing))}")
     raise SystemExit(1)
+
+
+def is_installed(package: str) -> bool:
+    """Check if the `scoop` `package` is installed, and its install did not fail."""
+    return (HOME / "scoop/apps" / package / "current/scoop-install.json").is_file()
 
 
 def is_admin() -> bool:
