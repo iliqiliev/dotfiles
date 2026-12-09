@@ -23,9 +23,9 @@ import json
 from typeguard import check_type
 from typing_extensions import TypedDict
 
-from helpers import CHEZMOI_DATA, DEVNULL, HOME, PIPE, fmt, path_add, run
+from helpers import CHEZMOI_DATA, DEVNULL, HOME, PIPE, fmt, link, path_add, run
 
-MISE_LINK: str = "[i link=https://mise.jdx.dev/]mise[/]"
+MISE_LINK: str = f"[i]{link('https://mise.jdx.dev/', 'mise')}[/i]"
 
 
 def main() -> None:
@@ -52,7 +52,7 @@ def mise_self_update() -> None:
     run("mise self-update --yes", out=DEVNULL)
 
     fmt(f"[good]{MISE_LINK} has been updated successfully:", end=" ")
-    fmt(f"[warn][strike]{current}[/][/] -> [good]{latest}")
+    fmt(f"[warn][strike]{current}[/strike][/warn] -> [good]{latest}")
 
 
 def mise_bootstrap() -> None:

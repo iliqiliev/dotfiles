@@ -12,29 +12,62 @@ from subprocess import DEVNULL, CompletedProcess, Popen
 from subprocess import PIPE as PIPE  # Re-exported.
 from typing import TYPE_CHECKING, Literal, TypedDict
 
-from rich.console import Console, RenderableType
-from rich.markup import escape
-from rich.theme import Theme
-from rich.traceback import Traceback
-
 if TYPE_CHECKING:
     from types import TracebackType
 
 
-console = Console(
-    theme=Theme(
-        {
-            "fail": "bright_red",
-            "good": "bright_green",
-            "info": "bright_blue",
-            "warn": "bright_yellow",
-        }
-    )
-)
+CSI = "\N{ESCAPE}["
+"""Control Sequence Introducer, the prefix of ANSI escape codes."""
+STYLES = {
+    "b": ("1", "22"),
+    "dim": ("2", "22"),
+    "i": ("3", "23"),
+    "strike": ("9", "29"),
+    "fail": ("91", "39"),  # Bright red.
+    "good": ("92", "39"),  # Bright green.
+    "warn": ("93", "39"),  # Bright yellow.
+    "info": ("94", "39"),  # Bright blue.
+}
+"""Select Graphic Rendition (SGR) parameters to turn on and off `fmt` markup tags."""
 
 
-def fmt(message: RenderableType, end: str = "\n") -> None:
-    console.print(message, end=end)
+def escape(text: object) -> str:
+    """Escape `text`, so `fmt` prints it as is instead of styling its markup."""
+    return str(text).replace("[", "\N{SUBSTITUTE}")
+
+
+def fmt(message: str, end: str = "\n") -> None:
+    """Print `message`, styling `[style]text[/style]` markup with ANSI codes."""
+    reset = f"{CSI}0m"
+    """Reset all styles."""
+
+    for style, (on, off) in STYLES.items():
+        message = message.replace(f"[{style}]", f"{CSI}{on}m")
+        message = message.replace(f"[/{style}]", f"{CSI}{off}m")
+
+    # Restore escaped brackets from the `escape` function.
+    message = message.replace("\N{SUBSTITUTE}", "[")
+
+    print(message, reset, sep="", end=end, flush=True)
+
+
+def link(url: str | Path, text: object = None) -> str:
+    """Make `text` a hyperlink to `url`, in terminals that support it.
+
+    `text` defaults to `url`. A `Path` is resolved and turned into a `file://` URL.
+    """
+    osc8 = "\N{ESCAPE}]8;;"
+    """Operating System Command 8, the prefix of hyperlinks."""
+    st = "\N{ESCAPE}\\"
+    """String Terminator, the suffix of OSC codes."""
+
+    if text is None:
+        text = url
+
+    if isinstance(url, Path):
+        url = url.resolve().as_uri()
+
+    return f"{osc8}{url}{st}{text}{osc8}{st}"
 
 
 def log_uncaught_exception(
@@ -44,16 +77,16 @@ def log_uncaught_exception(
 ) -> None:
     """Print uncaught exceptions; the full traceback only with `chezmoi --verbose`."""
     if issubclass(exc_type, KeyboardInterrupt):
-        fmt("[fail]Received uncaught [b]SIGINT[/], exiting ...")
+        fmt("[fail]Received uncaught [b]SIGINT[/b], exiting ...")
         return
 
     if env.get("CHEZMOI_VERBOSE") == "1":
-        fmt(Traceback.from_exception(exc_type, exc_value, exc_traceback))
+        sys.__excepthook__(exc_type, exc_value, exc_traceback)
         return
 
     exception = "".join(traceback.format_exception_only(exc_value)).rstrip()
     fmt(f"[fail]Uncaught {escape(exception)}")
-    fmt("[info]Run [i]chezmoi[/] with [i]--verbose[/] to see the traceback.")
+    fmt("[info]Run [i]chezmoi[/i] with [i]--verbose[/i] to see the traceback.")
 
 
 sys.excepthook = log_uncaught_exception
@@ -74,7 +107,7 @@ def path_add(*paths: Path, mode: Literal["append", "prepend"] = "prepend") -> No
 
 def restart_explorer() -> None:
     """Restart `explorer.exe`."""
-    fmt("[info]Restarting [i]explorer.exe[/] ...", end=" ")
+    fmt("[info]Restarting [i]explorer.exe[/i] ...", end=" ")
     run("TASKKILL /F /IM explorer.exe", out=DEVNULL)
     Popen("explorer.exe")
     fmt("[good]OK")

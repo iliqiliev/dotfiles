@@ -37,7 +37,7 @@ def _systemd_service_(
 
     sudo_cache()
 
-    fmt(f"[info]Setting up [i]{pretty_name}[/] service ...", end=" ")
+    fmt(f"[info]Setting up [i]{pretty_name}[/i] service ...", end=" ")
     run(SUDO, "systemctl enable", now_arg, service_name, err=DEVNULL)
     fmt("[good]OK")
     return True
@@ -53,7 +53,7 @@ def _openrc_service_(
 
     sudo_cache()
 
-    fmt(f"[info]Setting up [i]{pretty_name}[/] service ...", end=" ")
+    fmt(f"[info]Setting up [i]{pretty_name}[/i] service ...", end=" ")
     run(SUDO, "rc-service", service_name, "start")
     run(SUDO, "rc-update add", service_name, runlevel)
     fmt("[good]OK")
@@ -69,7 +69,7 @@ def service_kmscon() -> bool:
     if not Path(f"/usr/lib/systemd/system/{service_name}").is_file():
         return False
 
-    fmt("[info]Setting up [i]KMSCON[/] service ...", end=" ")
+    fmt("[info]Setting up [i]KMSCON[/i] service ...", end=" ")
 
     try:
         run(SUDO, "systemctl disable getty@.service", err=DEVNULL)
@@ -94,14 +94,14 @@ def service_virtualbox() -> bool:
     _openrc_service_("VirtualBox DRM", "virtualbox-drm-client", "default")
 
     if (user := getuser()) not in getgrnam("vboxsf").gr_mem:
-        fmt("[info]Adding user to [i]vboxsf[/] group ...", end=" ")
+        fmt("[info]Adding user to [i]vboxsf[/i] group ...", end=" ")
         run(SUDO, "usermod -aG vboxsf", user)
         fmt("[good]OK")
 
     if which("VBoxClient-all") is None:
         return True
 
-    fmt("[info]Setting up [i]VirtualBox[/] user services ...", end=" ")
+    fmt("[info]Setting up [i]VirtualBox[/i] user services ...", end=" ")
     try:
         run("VBoxClient-all", out=DEVNULL)
     except CalledProcessError:

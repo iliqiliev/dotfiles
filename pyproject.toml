@@ -2,13 +2,6 @@
 name = "helpers"
 version = "1.0.0"
 requires-python = ">=3.14"
-dependencies = [
-  "rich>=15.0.0",
-]
-
-[build-system]
-requires = ["uv_build"]
-build-backend = "uv_build"
 
 [tool.ruff]
 extension = { "py.tmpl" = "python" }
@@ -30,6 +23,3 @@ include = ["**/mise/miserc.toml.tmpl"]
 environment.extra-paths = ["."]  # Find `helpers` in PEP 723 scripts.
 environment.python-platform = "all"
 project-manager.script = "uv"  # Needed for PEP 723 scripts.
-
-[tool.uv]
-build-backend.module-root = ""

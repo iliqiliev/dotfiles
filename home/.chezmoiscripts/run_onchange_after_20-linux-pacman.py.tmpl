@@ -66,7 +66,7 @@ def install_yay() -> None:
     if which("yay") is not None:
         return
 
-    fmt("[info]Installing [i]yay[/] AUR helper ...")
+    fmt("[info]Installing [i]yay[/i] AUR helper ...")
     run(SUDO, "pacman -S --noconfirm yay")
     fmt("[good]Yay installed successfully.")
 

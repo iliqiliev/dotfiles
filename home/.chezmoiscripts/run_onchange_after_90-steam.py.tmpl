@@ -45,7 +45,7 @@ def main() -> None:
 
     # Steam overwrites its config files on exit, which would undo the changes.
     if steam_is_running():
-        fmt("[fail]Close [i]Steam[/] and run [i]chezmoi apply[/] again.")
+        fmt("[fail]Close [i]Steam[/i] and run [i]chezmoi apply[/i] again.")
         raise SystemExit(1)
 
     library_id = steam_update_library(STEAM_ROOT)
@@ -71,7 +71,7 @@ def steam_update_config(root: Path, library_id: str) -> None:
         account_id32 = int(path.parent.parent.name)
         username = steam_get_username(root, account_id32)
 
-        fmt(f"[info]Updating [i]Steam[/] config for [i]{username}[/] ...", end=" ")
+        fmt(f"[info]Updating [i]Steam[/i] config for [i]{username}[/i] ...", end=" ")
 
         parsed_vdf = vdf.loads(path.read_text(), mapper=DefaultDict)
 
@@ -112,7 +112,7 @@ def steam_update_library(root: Path) -> str:
         if Path(folder_info["path"]) == STEAM_LIBRARY:
             return folder_id
 
-    fmt("[info]Adding [i]Steam[/] library ...", end=" ")
+    fmt("[info]Adding [i]Steam[/i] library ...", end=" ")
 
     library_id = str(largest_key + 1)
 

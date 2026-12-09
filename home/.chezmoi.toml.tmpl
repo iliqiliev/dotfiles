@@ -71,6 +71,7 @@ exclude = ["scripts"]
 pager = "delta"
 
 [env]
+PYTHONPATH = '{{ .chezmoi.workingTree }}'  # Find `helpers` in Python scripts.
 PYTHONPYCACHEPREFIX = '{{ joinPath .chezmoi.homeDir ".cache/python" }}'
 XDG_CACHE_HOME = '{{ joinPath .chezmoi.homeDir ".cache" }}'
 XDG_CONFIG_HOME = '{{ joinPath .chezmoi.homeDir ".config" }}'
@@ -90,6 +91,4 @@ args = [
   "uv",
   "run",
   "--quiet",
-  "--with-editable",
-  '{{ .chezmoi.workingTree }}',
 ]

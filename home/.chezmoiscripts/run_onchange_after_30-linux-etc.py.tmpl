@@ -18,7 +18,7 @@ from hashlib import sha256
 from os import environ as env
 from pathlib import Path
 
-from helpers import PIPE, SUDO, fmt, run, sudo_cache
+from helpers import PIPE, SUDO, fmt, link, run, sudo_cache
 
 CACHE = Path(env["CHEZMOI_CACHE_DIR"]) / "etc-script-cache.json"
 CHEZMOI_ROOT = Path(env["CHEZMOI_WORKING_TREE"]) / "root"
@@ -81,8 +81,7 @@ if root_files:
     sudo_cache()
 
 for root_file, contents in root_files.items():
-    root_file_link = f"[link={root_file.as_uri()}]{root_file}"
-    fmt(f"[info]Writing to '{root_file_link}' ...", end=" ")
+    fmt(f"[info]Writing to '{link(root_file)}' ...", end=" ")
 
     # `install` reads the new contents from stdin.
     run(SUDO, "install -D -m 644 /dev/stdin", root_file, input=contents)

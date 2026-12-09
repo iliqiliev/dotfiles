@@ -18,7 +18,7 @@ from pathlib import Path
 from time import monotonic, sleep
 from urllib.request import urlopen, urlretrieve
 
-from helpers import DEVNULL, HOME, PIPE, fmt, run
+from helpers import DEVNULL, HOME, PIPE, fmt, link, run
 
 ANDROID_APPS: dict[str, str] = {
     "com.termux.api": "Termux:API",
@@ -61,7 +61,7 @@ def install_apps(packages: dict[str, str], timeout: float = 120) -> None:
         if is_app_installed(app):
             continue
 
-        fmt(f"[info]Downloading [i]{pretty_name}[/] from F-Droid ...", end=" ")
+        fmt(f"[info]Downloading [i]{pretty_name}[/i] from F-Droid ...", end=" ")
 
         with urlopen(f"{fdroid}/api/v1/packages/{app}") as response:
             version_code = json.load(response)["suggestedVersionCode"]
@@ -70,7 +70,7 @@ def install_apps(packages: dict[str, str], timeout: float = 120) -> None:
         urlretrieve(f"{fdroid}/repo/{app}_{version_code}.apk", apk)
         fmt("[good]OK")
 
-        fmt(f"[info]Installing [i]{pretty_name}[/] ...", end=" ")
+        fmt(f"[info]Installing [i]{pretty_name}[/i] ...", end=" ")
         run("termux-open --content-type application/vnd.android.package-archive", apk)
 
         deadline = monotonic() + timeout
@@ -105,8 +105,7 @@ def copy_home_files() -> None:
             if cmp(source_file, destination_file, shallow=False):
                 continue
 
-        destination_file_link = f"[link={destination_file.as_uri()}]{destination_file}"
-        fmt(f"[info]Writing to '{destination_file_link}' ...", end=" ")
+        fmt(f"[info]Writing to '{link(destination_file)}' ...", end=" ")
 
         source_file.copy(destination_file)
         fmt("[good]OK")
