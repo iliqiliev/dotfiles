@@ -16,7 +16,6 @@ from rich.console import Console, RenderableType
 from rich.markup import escape
 from rich.theme import Theme
 from rich.traceback import Traceback
-from typeguard import CollectionCheckStrategy, check_type, typechecked
 
 if TYPE_CHECKING:
     from types import TracebackType
@@ -60,7 +59,6 @@ def log_uncaught_exception(
 sys.excepthook = log_uncaught_exception
 
 
-@typechecked(collection_check_strategy=CollectionCheckStrategy.ALL_ITEMS)
 def path_add(*paths: Path, mode: Literal["append", "prepend"] = "prepend") -> None:
     """Add `paths` to `PATH`, skipping the ones already in it."""
     old_paths = env["PATH"].strip(pathsep).split(pathsep)
@@ -82,7 +80,6 @@ def restart_explorer() -> None:
     fmt("[good]OK")
 
 
-@typechecked(collection_check_strategy=CollectionCheckStrategy.ALL_ITEMS)
 def run(
     *cmd: str | Path | None,
     check: bool = True,
@@ -148,5 +145,5 @@ chezmoi_config_file = Path(
 )
 chezmoi_config = tomllib.loads(chezmoi_config_file.read_text("utf-8"))
 
-CHEZMOI_DATA = check_type(chezmoi_config["data"], ChezmoiData)
+CHEZMOI_DATA: ChezmoiData = chezmoi_config["data"]
 SUDO = CHEZMOI_DATA["sudo"]
