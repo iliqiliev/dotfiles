@@ -1,10 +1,6 @@
-[project]
-name = "helpers"
-version = "1.0.0"
-requires-python = ">=3.14"
-
 [tool.ruff]
 extension = { "py.tmpl" = "python" }
+target-version = "py314"
 lint.extend-select = [
   "TC",  # Type checking.
 ]
