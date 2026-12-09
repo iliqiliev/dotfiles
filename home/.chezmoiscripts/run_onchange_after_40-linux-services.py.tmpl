@@ -37,9 +37,9 @@ def _systemd_service_(
 
     sudo_cache()
 
-    fmt(f"[info]Setting up [i]{pretty_name}[/i] service ...", end=" ")
+    fmt(f"[INFO]Setting up [I]{pretty_name}[/I] service ...", end=" ")
     run(SUDO, "systemctl enable", now_arg, service_name, err=DEVNULL)
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
     return True
 
 
@@ -53,10 +53,10 @@ def _openrc_service_(
 
     sudo_cache()
 
-    fmt(f"[info]Setting up [i]{pretty_name}[/i] service ...", end=" ")
+    fmt(f"[INFO]Setting up [I]{pretty_name}[/I] service ...", end=" ")
     run(SUDO, "rc-service", service_name, "start")
     run(SUDO, "rc-update add", service_name, runlevel)
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
     return True
 
 
@@ -69,19 +69,19 @@ def service_kmscon() -> bool:
     if not Path(f"/usr/lib/systemd/system/{service_name}").is_file():
         return False
 
-    fmt("[info]Setting up [i]KMSCON[/i] service ...", end=" ")
+    fmt("[INFO]Setting up [I]KMSCON[/I] service ...", end=" ")
 
     try:
         run(SUDO, "systemctl disable getty@.service", err=DEVNULL)
         run(SUDO, f"systemctl enable {service_name}", err=DEVNULL)
 
     except CalledProcessError:
-        fmt("[fail]FAILED")
+        fmt("[FAIL]FAILED")
         run(SUDO, f"systemctl disable {service_name}", check=False)
         run(SUDO, "systemctl enable getty@.service", check=False)
         return False
 
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
     return True
 
 
@@ -94,21 +94,21 @@ def service_virtualbox() -> bool:
     _openrc_service_("VirtualBox DRM", "virtualbox-drm-client", "default")
 
     if (user := getuser()) not in getgrnam("vboxsf").gr_mem:
-        fmt("[info]Adding user to [i]vboxsf[/i] group ...", end=" ")
+        fmt("[INFO]Adding user to [I]vboxsf[/I] group ...", end=" ")
         run(SUDO, "usermod -aG vboxsf", user)
-        fmt("[good]OK")
+        fmt("[GOOD]OK")
 
     if which("VBoxClient-all") is None:
         return True
 
-    fmt("[info]Setting up [i]VirtualBox[/i] user services ...", end=" ")
+    fmt("[INFO]Setting up [I]VirtualBox[/I] user services ...", end=" ")
     try:
         run("VBoxClient-all", out=DEVNULL)
     except CalledProcessError:
-        fmt("[fail]FAILED")
+        fmt("[FAIL]FAILED")
         return False
 
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
     return True
 
 

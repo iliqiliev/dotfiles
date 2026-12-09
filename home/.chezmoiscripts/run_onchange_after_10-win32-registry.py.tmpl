@@ -39,7 +39,7 @@ ENVIRONMENT = CreateKey(HKEY_CURRENT_USER, "Environment")
 
 
 def main() -> None:
-    fmt("[info]Setting registry settings ...", end=" ")
+    fmt("[INFO]Setting registry settings ...", end=" ")
 
     # Add directories to `%PATH%`.
     registry_path_prepend(rf"{env['USERPROFILE']}\scoop\shims")
@@ -66,7 +66,7 @@ def main() -> None:
         file.close()
         run("reg import", Path(file.name), err=DEVNULL)
 
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
 
     restart_explorer()
 

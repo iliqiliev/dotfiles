@@ -44,18 +44,18 @@ def main() -> None:
     SCOOP = HOME / "scoop/shims/scoop.cmd"
 
     if not SCOOP.exists():
-        fmt("[info]Scoop not found. Installing it ...")
+        fmt("[INFO]Scoop not found. Installing it ...")
         install_scoop()
 
     else:
-        fmt("[info]Updating 'scoop' buckets ...")
+        fmt("[INFO]Updating 'scoop' buckets ...")
         run(SCOOP, "update")
-        fmt("[good]'scoop' buckets updated successfully.")
+        fmt("[GOOD]'scoop' buckets updated successfully.")
 
     if not (HOME / "scoop/apps/git/current/cmd/git.exe").exists():
-        fmt("[info]Git not found. Installing it ...")
+        fmt("[INFO]Git not found. Installing it ...")
         run(SCOOP, "install --no-update-scoop git")
-        fmt("[good]Git installed successfully.")
+        fmt("[GOOD]Git installed successfully.")
 
     SCOOP_BUCKETS = HOME / "scoop/buckets"
 
@@ -74,18 +74,18 @@ def main() -> None:
     sudo_packages = sorted(name for name in sudo_packages if not is_installed(name))
 
     if user_packages:
-        fmt("[info]Installing 'scoop' packages ...")
+        fmt("[INFO]Installing 'scoop' packages ...")
         run(SCOOP, "install --no-update-scoop", *user_packages)
 
         check_installed(user_packages)
-        fmt("[good]Packages installed successfully.")
+        fmt("[GOOD]Packages installed successfully.")
 
     if sudo_packages:
-        fmt("[info]Installing packages that require admin privileges ...")
+        fmt("[INFO]Installing packages that require admin privileges ...")
         run("gsudo", SCOOP, "install --no-update-scoop", *sudo_packages)
 
         check_installed(sudo_packages)
-        fmt("[good]Admin packages installed successfully.")
+        fmt("[GOOD]Admin packages installed successfully.")
 
 
 def check_installed(packages: Iterable[str]) -> None:
@@ -95,7 +95,7 @@ def check_installed(packages: Iterable[str]) -> None:
     if not missing:
         return
 
-    fmt(f"[fail]The following are missing: {' '.join(sorted(missing))}")
+    fmt(f"[FAIL]The following are missing: {' '.join(sorted(missing))}")
     raise SystemExit(1)
 
 

@@ -40,12 +40,12 @@ def main() -> None:
         if (STEAM_ROOT := steam_get_root()) is None:
             return
     except FileExistsError as e:
-        fmt(f"[fail]{e}")
+        fmt(f"[FAIL]{e}")
         raise SystemExit(1)
 
     # Steam overwrites its config files on exit, which would undo the changes.
     if steam_is_running():
-        fmt("[fail]Close [i]Steam[/i] and run [i]chezmoi apply[/i] again.")
+        fmt("[FAIL]Close [I]Steam[/I] and run [I]chezmoi apply[/I] again.")
         raise SystemExit(1)
 
     library_id = steam_update_library(STEAM_ROOT)
@@ -71,7 +71,7 @@ def steam_update_config(root: Path, library_id: str) -> None:
         account_id32 = int(path.parent.parent.name)
         username = steam_get_username(root, account_id32)
 
-        fmt(f"[info]Updating [i]Steam[/i] config for [i]{username}[/i] ...", end=" ")
+        fmt(f"[INFO]Updating [I]Steam[/I] config for [I]{username}[/I] ...", end=" ")
 
         parsed_vdf = vdf.loads(path.read_text(), mapper=DefaultDict)
 
@@ -93,7 +93,7 @@ def steam_update_config(root: Path, library_id: str) -> None:
 
         path.write_text(vdf.dumps(parsed_vdf, pretty=True))
 
-        fmt("[good]OK")
+        fmt("[GOOD]OK")
 
 
 def steam_update_library(root: Path) -> str:
@@ -112,7 +112,7 @@ def steam_update_library(root: Path) -> str:
         if Path(folder_info["path"]) == STEAM_LIBRARY:
             return folder_id
 
-    fmt("[info]Adding [i]Steam[/i] library ...", end=" ")
+    fmt("[INFO]Adding [I]Steam[/I] library ...", end=" ")
 
     library_id = str(largest_key + 1)
 
@@ -123,7 +123,7 @@ def steam_update_library(root: Path) -> str:
 
     libraryfolders.write_text(vdf.dumps(parsed_vdf, pretty=True))
 
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
 
     return library_id
 

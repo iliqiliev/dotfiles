@@ -81,18 +81,18 @@ if root_files:
     sudo_cache()
 
 for root_file, contents in root_files.items():
-    fmt(f"[info]Writing to '{link(root_file)}' ...", end=" ")
+    fmt(f"[INFO]Writing to '{link(root_file)}' ...", end=" ")
 
     # `install` reads the new contents from stdin.
     run(SUDO, "install -D -m 644 /dev/stdin", root_file, input=contents)
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
 
     cache[str(root_file)] = sha256(contents.encode()).hexdigest()
 
 schemas = ROOT / "usr/share/glib-2.0/schemas"
 if any(file.is_relative_to(schemas) for file in root_files):
-    fmt("[info]Compiling GSettings schemas ...", end=" ")
+    fmt("[INFO]Compiling GSettings schemas ...", end=" ")
     run(SUDO, "glib-compile-schemas", schemas)
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
 
 CACHE.write_text(json.dumps(cache, indent=2))

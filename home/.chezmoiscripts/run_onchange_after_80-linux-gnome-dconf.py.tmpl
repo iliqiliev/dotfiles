@@ -14,9 +14,9 @@ from helpers import fmt, run
 
 
 def main() -> None:
-    fmt("[info]Loading Dconf settings ...", end=" ")
+    fmt("[INFO]Loading Dconf settings ...", end=" ")
     run("dconf load /", input=DCONF_INI)
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
 
 
 DCONF_INI: str = r"""

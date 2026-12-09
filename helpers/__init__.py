@@ -19,14 +19,14 @@ if TYPE_CHECKING:
 CSI = "\N{ESCAPE}["
 """Control Sequence Introducer, the prefix of ANSI escape codes."""
 STYLES = {
-    "b": ("1", "22"),
-    "dim": ("2", "22"),
-    "i": ("3", "23"),
-    "strike": ("9", "29"),
-    "fail": ("91", "39"),  # Bright red.
-    "good": ("92", "39"),  # Bright green.
-    "warn": ("93", "39"),  # Bright yellow.
-    "info": ("94", "39"),  # Bright blue.
+    "B": ("1", "22"),
+    "DIM": ("2", "22"),
+    "I": ("3", "23"),
+    "STRIKE": ("9", "29"),
+    "FAIL": ("91", "39"),  # Bright red.
+    "GOOD": ("92", "39"),  # Bright green.
+    "WARN": ("93", "39"),  # Bright yellow.
+    "INFO": ("94", "39"),  # Bright blue.
 }
 """Select Graphic Rendition (SGR) parameters to turn on and off `fmt` markup tags."""
 
@@ -77,7 +77,7 @@ def log_uncaught_exception(
 ) -> None:
     """Print uncaught exceptions; the full traceback only with `chezmoi --verbose`."""
     if issubclass(exc_type, KeyboardInterrupt):
-        fmt("[fail]Received uncaught [b]SIGINT[/b], exiting ...")
+        fmt("[FAIL]Received uncaught [B]SIGINT[/B], exiting ...")
         return
 
     if env.get("CHEZMOI_VERBOSE") == "1":
@@ -85,8 +85,8 @@ def log_uncaught_exception(
         return
 
     exception = "".join(traceback.format_exception_only(exc_value)).rstrip()
-    fmt(f"[fail]Uncaught {escape(exception)}")
-    fmt("[info]Run [i]chezmoi[/i] with [i]--verbose[/i] to see the traceback.")
+    fmt(f"[FAIL]Uncaught {escape(exception)}")
+    fmt("[INFO]Run [I]chezmoi[/I] with [I]--verbose[/I] to see the traceback.")
 
 
 sys.excepthook = log_uncaught_exception
@@ -107,10 +107,10 @@ def path_add(*paths: Path, mode: Literal["append", "prepend"] = "prepend") -> No
 
 def restart_explorer() -> None:
     """Restart `explorer.exe`."""
-    fmt("[info]Restarting [i]explorer.exe[/i] ...", end=" ")
+    fmt("[INFO]Restarting [I]explorer.exe[/I] ...", end=" ")
     run("TASKKILL /F /IM explorer.exe", out=DEVNULL)
     Popen("explorer.exe")
-    fmt("[good]OK")
+    fmt("[GOOD]OK")
 
 
 def run(
@@ -148,9 +148,9 @@ def sudo_cache() -> None:
     if not run("sudo -n true", check=False, err=DEVNULL).returncode:
         return
 
-    fmt("[info]Caching sudo credentials ...")
+    fmt("[INFO]Caching sudo credentials ...")
     run("sudo -v")
-    fmt("[good]Sudo credentials cached.")
+    fmt("[GOOD]Sudo credentials cached.")
 
 
 class ChezmoiData(TypedDict):

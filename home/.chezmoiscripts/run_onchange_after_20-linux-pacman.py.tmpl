@@ -27,17 +27,17 @@ def main() -> None:
 
     yay_args = ("--color=auto", "--needed", "--noconfirm")
 
-    fmt("[info]Updating system to avoid dependency mismatches ...")
+    fmt("[INFO]Updating system to avoid dependency mismatches ...")
     run("yay -Syu", *yay_args)
-    fmt("[good]System updated successfully.")
+    fmt("[GOOD]System updated successfully.")
 
     available_packages = PACKAGES.intersection(
         run("pacman -Slq", out=PIPE).stdout.split()
     )
 
-    fmt("[info]Installing pacman packages ...")
+    fmt("[INFO]Installing pacman packages ...")
     run("yay -S --asexplicit", *yay_args, *available_packages)
-    fmt("[good]Packages installed successfully.")
+    fmt("[GOOD]Packages installed successfully.")
 
 
 def install_chaotic_aur() -> None:
@@ -49,7 +49,7 @@ def install_chaotic_aur() -> None:
         for package in ("chaotic-keyring", "chaotic-mirrorlist")
     )
 
-    fmt("[info]Installing Chaotic-AUR ...")
+    fmt("[INFO]Installing Chaotic-AUR ...")
 
     run(SUDO, "pacman-key --init", err=DEVNULL)
     run(SUDO, "pacman-key --recv-key", CHAOTIC_KEY, err=DEVNULL)
@@ -59,16 +59,16 @@ def install_chaotic_aur() -> None:
     run(SUDO, "tee --append /etc/pacman.conf", input=CHAOTIC_CONFIG_ENTRY, out=DEVNULL)
     run(SUDO, "pacman -Sy --noconfirm")
 
-    fmt("[good]Chaotic-AUR installed successfully.")
+    fmt("[GOOD]Chaotic-AUR installed successfully.")
 
 
 def install_yay() -> None:
     if which("yay") is not None:
         return
 
-    fmt("[info]Installing [i]yay[/i] AUR helper ...")
+    fmt("[INFO]Installing [I]yay[/I] AUR helper ...")
     run(SUDO, "pacman -S --noconfirm yay")
-    fmt("[good]Yay installed successfully.")
+    fmt("[GOOD]Yay installed successfully.")
 
 
 PACKAGES: set[str] = set(

@@ -25,7 +25,7 @@ from typing_extensions import TypedDict
 
 from helpers import CHEZMOI_DATA, DEVNULL, HOME, PIPE, fmt, link, path_add, run
 
-MISE_LINK: str = f"[i]{link('https://mise.jdx.dev/', 'mise')}[/i]"
+MISE_LINK: str = f"[I]{link('https://mise.jdx.dev/', 'mise')}[/I]"
 
 
 def main() -> None:
@@ -48,11 +48,11 @@ def mise_self_update() -> None:
     if latest is None or current == latest:
         return
 
-    fmt(f"[info]Downloading {MISE_LINK} update ...")
+    fmt(f"[INFO]Downloading {MISE_LINK} update ...")
     run("mise self-update --yes", out=DEVNULL)
 
-    fmt(f"[good]{MISE_LINK} has been updated successfully:", end=" ")
-    fmt(f"[warn][strike]{current}[/strike][/warn] -> [good]{latest}")
+    fmt(f"[GOOD]{MISE_LINK} has been updated successfully:", end=" ")
+    fmt(f"[WARN][STRIKE]{current}[/STRIKE][/WARN] -> [GOOD]{latest}")
 
 
 def mise_bootstrap() -> None:
@@ -66,9 +66,9 @@ def mise_bootstrap() -> None:
     Termux sets the login shell with the `~/.termux/shell` symlink instead.
     """
 
-    fmt(f"[info]Performing {MISE_LINK} bootstrap ...")
+    fmt(f"[INFO]Performing {MISE_LINK} bootstrap ...")
     run("mise bootstrap --yes", skip)
-    fmt(f"[good]{MISE_LINK} bootstrap completed successfully.")
+    fmt(f"[GOOD]{MISE_LINK} bootstrap completed successfully.")
 
 
 class MiseVersion(TypedDict, extra_items=object):

@@ -12,9 +12,9 @@ from helpers import SUDO, fmt, run
 
 
 def main() -> None:
-    fmt("[info]Installing dnf packages ...")
+    fmt("[INFO]Installing dnf packages ...")
     run(SUDO, "dnf install --assumeyes --skip-unavailable", *PACKAGES)
-    fmt("[good]Packages installed successfully.")
+    fmt("[GOOD]Packages installed successfully.")
 
 
 PACKAGES: set[str] = set(

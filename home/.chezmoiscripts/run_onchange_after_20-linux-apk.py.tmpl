@@ -17,21 +17,21 @@ from helpers import PIPE, SUDO, fmt, run
 
 def main() -> None:
     if which("setup-apkrepos") is not None:
-        fmt("[info]Adding community repository ...")
+        fmt("[INFO]Adding community repository ...")
         run(SUDO, "setup-apkrepos -c -1")
-        fmt("[good]Community repository added successfully.")
+        fmt("[GOOD]Community repository added successfully.")
 
-    fmt("[info]Syncing apk database ...")
+    fmt("[INFO]Syncing apk database ...")
     run(SUDO, "apk update")
-    fmt("[good]Apk database synced successfully.")
+    fmt("[GOOD]Apk database synced successfully.")
 
     available_packages = PACKAGES.intersection(
         run("apk search --quiet", out=PIPE).stdout.split()
     )
 
-    fmt("[info]Installing apk packages ...")
+    fmt("[INFO]Installing apk packages ...")
     run(SUDO, "apk add", *available_packages)
-    fmt("[good]Packages installed successfully.")
+    fmt("[GOOD]Packages installed successfully.")
 
 
 PACKAGES: set[str] = set(

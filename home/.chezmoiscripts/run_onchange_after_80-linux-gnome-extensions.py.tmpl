@@ -24,19 +24,19 @@ def main() -> None:
     if not missing:
         return
 
-    fmt("[info]Setting up GNOME extensions ...")
+    fmt("[INFO]Setting up GNOME extensions ...")
 
     if not gnome_is_shell_running():
-        fmt("[info]GNOME Shell is not running, falling back to filesystem mode.")
+        fmt("[INFO]GNOME Shell is not running, falling back to filesystem mode.")
         gnome_install_extensions_filesystem(missing)
-        fmt("[warn]Gnome shell restart required to apply changes.")
+        fmt("[WARN]Gnome shell restart required to apply changes.")
         return
 
     for uuid in sorted(missing):
         if not gnome_install_extension_dbus(uuid):
-            fmt(f"[warn]Skipped '{uuid}'.")
+            fmt(f"[WARN]Skipped '{uuid}'.")
 
-    fmt("[good]GNOME extensions set up successfully.")
+    fmt("[GOOD]GNOME extensions set up successfully.")
 
 
 EXTENSIONS_URL = "https://extensions.gnome.org/download-extension/{uuid}.shell-extension.zip?shell_version={shell_version}"
@@ -94,7 +94,7 @@ def gnome_install_extensions_filesystem(uuids: set[str]) -> None:
     shell_version = match[1]
 
     for uuid in sorted(uuids):
-        fmt(f"[info]Installing '{uuid}' ...")
+        fmt(f"[INFO]Installing '{uuid}' ...")
         url = EXTENSIONS_URL.format(uuid=uuid, shell_version=shell_version)
 
         with TemporaryDirectory() as temp_dir:

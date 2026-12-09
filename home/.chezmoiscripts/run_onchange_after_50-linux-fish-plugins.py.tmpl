@@ -15,7 +15,7 @@ from helpers import DEVNULL, HOME, fmt, run
 FISHER_PLUGINS = HOME / ".config/fish/fish_plugins"
 
 plugin_count = len(FISHER_PLUGINS.read_text().splitlines())
-fmt(f"[info]Installing {plugin_count} fisher plugins ...", end=" ")
+fmt(f"[INFO]Installing {plugin_count} fisher plugins ...", end=" ")
 
 run("fish -c 'fisher update'", input="", out=DEVNULL)
-fmt("[good]OK")
+fmt("[GOOD]OK")

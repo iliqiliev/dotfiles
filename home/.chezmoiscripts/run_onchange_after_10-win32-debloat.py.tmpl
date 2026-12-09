@@ -75,25 +75,25 @@ async def main() -> None:
     if not bloat_packages:
         return
 
-    fmt("[info]Removing bloat packages ...")
+    fmt("[INFO]Removing bloat packages ...")
 
     remove_all = False
     remove_none = False
     removed = False
 
     for package in sorted(bloat_packages, key=pretty_name):
-        question = f"Remove [i]{pretty_name(package)}[/i]"
+        question = f"Remove [I]{pretty_name(package)}[/I]"
 
         if remove_all:
             fmt(f"{question} ...", end=" ")
 
         elif remove_none:
-            fmt(f"{question} ... [warn]Skipped.")
+            fmt(f"{question} ... [WARN]Skipped.")
             continue
 
         elif (answer := ask(question)) in ("no", "none"):
             remove_none = answer == "none"
-            fmt("[warn]Skipped.")
+            fmt("[WARN]Skipped.")
             continue
 
         else:
@@ -101,7 +101,7 @@ async def main() -> None:
 
         await package_manager.remove_package_async(package.id.full_name)
 
-        fmt("[good]OK")
+        fmt("[GOOD]OK")
         removed = True
 
     if removed:
@@ -130,7 +130,7 @@ def ask(question: str) -> str:
     }
 
     fmt(f"{question}?")
-    fmt("> [dim]yes/no/all, default yes", end="")
+    fmt("> [DIM]yes/no/all, default yes", end="")
     # Put the cursor on the first choice, after `> `.
     print(f"{CSI}3G", end="", flush=True)  # Move to column 3, counted from 1.
 
@@ -152,5 +152,5 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        fmt("[fail]Interrupted.")
+        fmt("[FAIL]Interrupted.")
         raise SystemExit(130)

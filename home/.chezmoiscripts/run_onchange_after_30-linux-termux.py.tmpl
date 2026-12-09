@@ -38,20 +38,20 @@ def setup_storage(timeout: float = 30) -> None:
     if termux_storage.is_symlink():
         return
 
-    fmt("[info]Setting up Termux storage ...")
+    fmt("[INFO]Setting up Termux storage ...")
 
     run("termux-setup-storage")
 
     deadline = monotonic() + timeout
-    fmt("[info]Waiting for permission pop-up to be accepted ...")
+    fmt("[INFO]Waiting for permission pop-up to be accepted ...")
 
     while not termux_storage.is_symlink():
         if monotonic() > deadline:
-            fmt(f"[fail]Timed out after {timeout} seconds.")
+            fmt(f"[FAIL]Timed out after {timeout} seconds.")
             raise SystemExit(1)
         sleep(1)
 
-    fmt("[good]Termux storage setup successfully.")
+    fmt("[GOOD]Termux storage setup successfully.")
 
 
 def install_apps(packages: dict[str, str], timeout: float = 120) -> None:
@@ -61,28 +61,28 @@ def install_apps(packages: dict[str, str], timeout: float = 120) -> None:
         if is_app_installed(app):
             continue
 
-        fmt(f"[info]Downloading [i]{pretty_name}[/i] from F-Droid ...", end=" ")
+        fmt(f"[INFO]Downloading [I]{pretty_name}[/I] from F-Droid ...", end=" ")
 
         with urlopen(f"{fdroid}/api/v1/packages/{app}") as response:
             version_code = json.load(response)["suggestedVersionCode"]
 
         apk = Path(env["TMPDIR"]) / f"{app}.apk"
         urlretrieve(f"{fdroid}/repo/{app}_{version_code}.apk", apk)
-        fmt("[good]OK")
+        fmt("[GOOD]OK")
 
-        fmt(f"[info]Installing [i]{pretty_name}[/i] ...", end=" ")
+        fmt(f"[INFO]Installing [I]{pretty_name}[/I] ...", end=" ")
         run("termux-open --content-type application/vnd.android.package-archive", apk)
 
         deadline = monotonic() + timeout
 
         while not is_app_installed(app):
             if monotonic() > deadline:
-                fmt(f"\n[fail]Timed out after {timeout} seconds.")
+                fmt(f"\n[FAIL]Timed out after {timeout} seconds.")
                 raise SystemExit(1)
             sleep(1)
 
         apk.unlink()
-        fmt("[good]OK")
+        fmt("[GOOD]OK")
 
 
 def is_app_installed(app: str) -> bool:
@@ -105,10 +105,10 @@ def copy_home_files() -> None:
             if cmp(source_file, destination_file, shallow=False):
                 continue
 
-        fmt(f"[info]Writing to '{link(destination_file)}' ...", end=" ")
+        fmt(f"[INFO]Writing to '{link(destination_file)}' ...", end=" ")
 
         source_file.copy(destination_file)
-        fmt("[good]OK")
+        fmt("[GOOD]OK")
 
 
 if __name__ == "__main__":

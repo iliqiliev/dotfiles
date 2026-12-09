@@ -16,22 +16,22 @@ from helpers import CHEZMOI_DATA, PIPE, SUDO, fmt, run
 def main() -> None:
     env["DEBIAN_FRONTEND"] = "noninteractive"
 
-    fmt("[info]Syncing apt database ...")
+    fmt("[INFO]Syncing apt database ...")
     run(SUDO, "apt update --yes")
-    fmt("[good]Apt database synced successfully.")
+    fmt("[GOOD]Apt database synced successfully.")
 
     if CHEZMOI_DATA["distro"] == "android":
-        fmt("[info]Updating system to avoid dependency mismatches ...")
+        fmt("[INFO]Updating system to avoid dependency mismatches ...")
         run("apt full-upgrade --yes -o Dpkg::Options::=--force-confnew")
-        fmt("[good]Packages upgraded successfully.")
+        fmt("[GOOD]Packages upgraded successfully.")
 
     available_packages = PACKAGES.intersection(
         run("apt-cache pkgnames", out=PIPE).stdout.split()
     )
 
-    fmt("[info]Installing apt packages ...")
+    fmt("[INFO]Installing apt packages ...")
     run(SUDO, "apt install --yes", *available_packages)
-    fmt("[good]Packages installed successfully.")
+    fmt("[GOOD]Packages installed successfully.")
 
 
 PACKAGES: set[str] = set(
