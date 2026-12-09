@@ -1,0 +1,11 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Set only these keys, keeping the ones `scoop` writes itself and its formatting. */ -}}
+{{- .chezmoi.stdin | default "{}" | parseJsonc
+    | addValueAtPathJsonc "/aria2-enabled" true
+    | addValueAtPathJsonc "/aria2-warning-enabled" false
+    | addValueAtPathJsonc "/cat_style" "plain"
+    | addValueAtPathJsonc "/scoop_branch" "master"
+    | addValueAtPathJsonc "/scoop_repo" "https://github.com/ScoopInstaller/Scoop"
+    | addValueAtPathJsonc "/show_update_log" false
+    | addValueAtPathJsonc "/use_sqlite_cache" true
+-}}
