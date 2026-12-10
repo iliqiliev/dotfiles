@@ -4,38 +4,38 @@ return {
    cmd = "Trouble",
    keys = {
       {
-         "<leader>xX",
-         "<cmd>Trouble diagnostics toggle<cr>",
+         "<Leader>xX",
+         "<Cmd>Trouble diagnostics toggle<CR>",
          desc = "Diagnostics (workspace)",
       },
       {
-         "<leader>xx",
-         "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+         "<Leader>xx",
+         "<Cmd>Trouble diagnostics toggle filter.buf=0<CR>",
          desc = "Diagnostics",
       },
       {
-         "<leader>cd", -- [c]ode [d]efinition.
-         "<cmd>Trouble lsp_definitions toggle<cr>",
+         "<Leader>cd", -- [c]ode [d]efinition.
+         "<Cmd>Trouble lsp_definitions toggle focus=true<CR>",
          desc = "Definitions",
       },
       {
-         "<leader>ci", -- [c]ode [i]nformation.
-         "<cmd>Trouble lsp toggle win.position=right<cr>",
+         "<Leader>ci", -- [c]ode [i]nformation.
+         "<Cmd>Trouble lsp toggle win.position=right<CR>",
          desc = "Symbol overview",
       },
       {
-         "<leader>cR", -- [c]ode [R]eferences. `cr` is taken by LSP rename.
-         "<cmd>Trouble lsp_references toggle<cr>",
+         "<Leader>cR", -- [c]ode [R]eferences. `<Leader>cr` is taken by LSP rename.
+         "<Cmd>Trouble lsp_references toggle focus=true<CR>",
          desc = "References",
       },
       {
-         "<leader>cs", -- [c]ode [s]ymbols.
-         "<cmd>Trouble symbols toggle<cr>",
+         "<Leader>cs", -- [c]ode [s]ymbols.
+         "<Cmd>Trouble symbols toggle<CR>",
          desc = "Document symbols",
       },
       {
-         "<leader>ct", -- [c]ode [t]ype.
-         "<cmd>Trouble lsp_type_definitions toggle<cr>",
+         "<Leader>ct", -- [c]ode [t]ype.
+         "<Cmd>Trouble lsp_type_definitions toggle focus=true<CR>",
          desc = "Type definitions",
       },
    },
@@ -43,5 +43,7 @@ return {
       { mode = { "n" }, keys = "<Leader>c", desc = "+LSP" },
       { mode = { "n" }, keys = "<Leader>x", desc = "+Diagnostics" },
    }),
-   opts = {},
+   opts = {
+      keys = { ["<C-y>"] = "jump_close" },
+   },
 }

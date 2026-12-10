@@ -35,7 +35,7 @@ return {
    "https://github.com/soulis-1256/eagle.nvim",
    cmd = { "EagleWin", "EagleWinToggleHeaders" },
    keys = {
-      { "K", "<cmd>EagleWin<cr>", desc = "Hover" },
+      { "K", "<Cmd>EagleWin<CR>", desc = "Hover" },
    },
    config = function(_, opts)
       require("eagle").setup(opts)

@@ -13,7 +13,7 @@ local function open_in_nvim(target, line)
    }
 
    if line then
-      table.insert(commands, nvim .. ' --remote-send ":' .. line .. '<cr>"')
+      table.insert(commands, nvim .. ' --remote-send ":' .. line .. '<CR>"')
    end
 
    return table.concat(commands, "; ")
@@ -44,14 +44,14 @@ return {
          desc = "Help",
       },
       {
-         "<leader>:",
+         "<Leader>:",
          function()
             Snacks.picker.command_history()
          end,
          desc = "Command History",
       },
       {
-         "<leader>?",
+         "<Leader>?",
          function()
             Snacks.picker.keymaps({ global = false })
          end,
@@ -59,20 +59,20 @@ return {
       },
       -- Buffers.
       {
-         "<leader>bd", -- [b]uffer [d]elete.
+         "<Leader>bd", -- [b]uffer [d]elete.
          function()
             Snacks.bufdelete()
          end,
          desc = "Close",
       },
       {
-         "<leader>bD", -- [b]uffer [D]elete.
-         "<cmd>bdelete<cr>",
+         "<Leader>bD", -- [b]uffer [D]elete.
+         "<Cmd>bdelete<CR>",
          desc = "Close (Discard layout)",
       },
       -- Explorer.
       {
-         "<leader>e", -- [e]xplorer.
+         "<Leader>e", -- [e]xplorer.
          function()
             Snacks.explorer()
          end,
@@ -80,42 +80,42 @@ return {
       },
       -- Find.
       {
-         "<leader>fA", -- [f]ind [A]LL.
+         "<Leader>fA", -- [f]ind [A]LL.
          function()
             Snacks.picker()
          end,
          desc = "All",
       },
       {
-         "<leader>fb", -- [f]ind [b]uffers.
+         "<Leader>fb", -- [f]ind [b]uffers.
          function()
             Snacks.picker.buffers()
          end,
          desc = "Buffers",
       },
       {
-         "<leader>ff", -- [f]ind [f]iles.
+         "<Leader>ff", -- [f]ind [f]iles.
          function()
             Snacks.picker.files()
          end,
          desc = "Files",
       },
       {
-         "<leader>fg", -- [f]ind [g]it files.
+         "<Leader>fg", -- [f]ind [g]it files.
          function()
             Snacks.picker.git_files()
          end,
          desc = "Git files",
       },
       {
-         "<leader>fp", -- [f]ind [p]rojects.
+         "<Leader>fp", -- [f]ind [p]rojects.
          function()
             Snacks.picker.projects()
          end,
          desc = "Projects",
       },
       {
-         "<leader>fr", -- [f]ind [r]ecent.
+         "<Leader>fr", -- [f]ind [r]ecent.
          function()
             Snacks.picker.recent()
          end,
@@ -123,7 +123,7 @@ return {
       },
       -- Lazygit.
       {
-         "<leader>G", -- Lazy[G]it.
+         "<Leader>G", -- Lazy[G]it.
          function()
             Snacks.lazygit()
          end,
@@ -131,14 +131,14 @@ return {
       },
       -- Notifications.
       {
-         "<leader>n", -- [n]otifications.
+         "<Leader>n", -- [n]otifications.
          function()
             Snacks.notifier.show_history()
          end,
          desc = "Notification history",
       },
       {
-         "<leader>N", -- [N]otifications.
+         "<Leader>N", -- [N]otifications.
          function()
             Snacks.picker.notifications()
          end,
@@ -146,21 +146,21 @@ return {
       },
       -- Grep.
       {
-         "<leader>sb", -- [s]earch [b]uffers.
+         "<Leader>sb", -- [s]earch [b]uffers.
          function()
             Snacks.picker.grep_buffers()
          end,
          desc = "Search buffers",
       },
       {
-         "<leader>sf", -- [s]earch [f]iles.
+         "<Leader>sf", -- [s]earch [f]iles.
          function()
             Snacks.picker.grep()
          end,
          desc = "Search files",
       },
       {
-         "<leader>sg", -- [s]earch [g]it files.
+         "<Leader>sg", -- [s]earch [g]it files.
          function()
             Snacks.picker.git_grep()
          end,
@@ -168,7 +168,7 @@ return {
       },
       -- Terminal.
       {
-         "<leader>t", -- [t]erminal.
+         "<Leader>t", -- [t]erminal.
          function()
             Snacks.terminal()
          end,

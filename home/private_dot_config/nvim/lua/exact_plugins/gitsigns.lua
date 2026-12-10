@@ -6,57 +6,57 @@ return {
    keys = {
       {
          "]h",
-         "<cmd>Gitsigns nav_hunk next<cr>",
+         "<Cmd>Gitsigns nav_hunk next<CR>",
          desc = "Next hunk",
       },
       {
          "]H",
-         "<cmd>Gitsigns nav_hunk last<cr>",
+         "<Cmd>Gitsigns nav_hunk last<CR>",
          desc = "Last hunk",
       },
       {
          "[h",
-         "<cmd>Gitsigns nav_hunk prev<cr>",
+         "<Cmd>Gitsigns nav_hunk prev<CR>",
          desc = "Prev hunk",
       },
       {
          "[H",
-         "<cmd>Gitsigns nav_hunk first<cr>",
+         "<Cmd>Gitsigns nav_hunk first<CR>",
          desc = "First hunk",
       },
       {
-         "<leader>gph", -- [g]it [p]review [h]unk.
-         "<cmd>Gitsigns preview_hunk_inline<cr>",
+         "<Leader>gph", -- [g]it [p]review [h]unk.
+         "<Cmd>Gitsigns preview_hunk_inline<CR>",
          desc = "Preview hunk",
       },
       {
-         "<leader>gsh", -- [g]it [s]tage [h]unk.
-         "<cmd>Gitsigns stage_hunk<cr>",
+         "<Leader>gsh", -- [g]it [s]tage [h]unk.
+         "<Cmd>Gitsigns stage_hunk<CR>",
          desc = "Stage hunk",
       },
       {
-         "<leader>guh", -- [g]it [u]nstage [h]unk.
-         "<cmd>Gitsigns undo_stage_hunk<cr>",
+         "<Leader>guh", -- [g]it [u]nstage [h]unk.
+         "<Cmd>Gitsigns undo_stage_hunk<CR>",
          desc = "Unstage hunk",
       },
       {
-         "<leader>grh", -- [g]it [r]eset [h]unk.
-         "<cmd>Gitsigns reset_hunk<cr>",
+         "<Leader>grh", -- [g]it [r]eset [h]unk.
+         "<Cmd>Gitsigns reset_hunk<CR>",
          desc = "Reset hunk",
       },
       {
-         "<leader>gsb", -- [g]it [s]tage [b]uffer.
-         "<cmd>Gitsigns stage_buffer<cr>",
+         "<Leader>gsb", -- [g]it [s]tage [b]uffer.
+         "<Cmd>Gitsigns stage_buffer<CR>",
          desc = "Stage buffer",
       },
       {
-         "<leader>gub", -- [g]it [u]nstage [b]uffer.
-         "<cmd>Gitsigns reset_buffer_index<cr>",
+         "<Leader>gub", -- [g]it [u]nstage [b]uffer.
+         "<Cmd>Gitsigns reset_buffer_index<CR>",
          desc = "Unstage buffer",
       },
       {
-         "<leader>grb", -- [g]it [r]eset [b]uffer.
-         "<cmd>Gitsigns reset_buffer<cr>",
+         "<Leader>grb", -- [g]it [r]eset [b]uffer.
+         "<Cmd>Gitsigns reset_buffer<CR>",
          desc = "Reset buffer",
       },
    },

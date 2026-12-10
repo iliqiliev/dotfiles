@@ -5,9 +5,9 @@
 return {
    "https://github.com/akinsho/bufferline.nvim",
    keys = {
-      { "<leader>bf", "<cmd>BufferLinePick<cr>", desc = "Find" }, -- [b]uffer [f]ind
-      { "[b", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev buffer" },
-      { "]b", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
+      { "<Leader>bf", "<Cmd>BufferLinePick<CR>", desc = "Find" }, -- [b]uffer [f]ind
+      { "[b", "<Cmd>BufferLineCyclePrev<CR>", desc = "Prev buffer" },
+      { "]b", "<Cmd>BufferLineCycleNext<CR>", desc = "Next buffer" },
    },
    specs = require("config.clue").add({
       { mode = { "n" }, keys = "<Leader>b", desc = "+Buffer" },
