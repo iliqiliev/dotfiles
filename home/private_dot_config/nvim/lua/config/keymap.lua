@@ -1,7 +1,7 @@
 vim.keymap.set("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy.nvim" })
 vim.keymap.set("n", "<leader>q", "<cmd>quit<cr>", { desc = "Quit" })
 vim.keymap.set("n", "<leader>Q", "<cmd>quitall<cr>", { desc = "Quit all" })
-vim.keymap.set("n", "<leader>w", "<cmd>write<cr>", { desc = "Write" })
+vim.keymap.set("n", "<leader>w", "<cmd>update<cr>", { desc = "Write if modified" })
 
 -- `d` discards, `x` cuts.
 -- `_` is the blackhole register that swallows the contents.
