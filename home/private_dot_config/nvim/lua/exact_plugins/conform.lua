@@ -7,7 +7,7 @@ return {
    event = { "BufWritePre" },
    keys = {
       {
-         mode = { "n", "v" },
+         mode = { "n", "x" },
          "<Leader>cf", -- [c]ode [f]ormat.
          function()
             require("conform").format()
@@ -15,7 +15,7 @@ return {
          desc = "Format buffer",
       },
       {
-         mode = { "n", "v" },
+         mode = { "n", "x" },
          "<Leader>cF", -- [c]ode [F]ormat injected.
          function()
             require("conform").format({ formatters = { "injected" } })
@@ -23,6 +23,9 @@ return {
          desc = "Format buffer (injected languages)",
       },
    },
+   specs = require("config.clue").add({
+      { mode = { "n", "x" }, keys = "<Leader>c", desc = "+Code" },
+   }),
    ---@type conform.setupOpts
    opts = {
       default_format_opts = {

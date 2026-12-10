@@ -60,5 +60,12 @@ return {
          desc = "Reset buffer",
       },
    },
+   specs = require("config.clue").add({
+      { mode = { "n" }, keys = "<Leader>g", desc = "+Git" },
+      { mode = { "n" }, keys = "<Leader>gp", desc = "+Preview" },
+      { mode = { "n" }, keys = "<Leader>gr", desc = "+Reset" },
+      { mode = { "n" }, keys = "<Leader>gs", desc = "+Stage" },
+      { mode = { "n" }, keys = "<Leader>gu", desc = "+Unstage" },
+   }),
    opts = {},
 }

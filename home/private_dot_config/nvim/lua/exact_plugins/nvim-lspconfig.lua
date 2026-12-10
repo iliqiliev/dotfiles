@@ -17,16 +17,19 @@ return {
    event = { "BufReadPre", "BufNewFile" },
    keys = {
       {
-         mode = { "n", "v" },
+         mode = { "n", "x" },
          "<leader>cr", -- [c]ode [r]ename.
          vim.lsp.buf.rename,
          desc = "Rename symbol",
       },
       {
-         mode = { "n", "v" },
+         mode = { "n", "x" },
          "<leader>ca", -- [c]ode [a]ction.
          vim.lsp.buf.code_action,
          desc = "Code action",
       },
    },
+   specs = require("config.clue").add({
+      { mode = { "n", "x" }, keys = "<Leader>c", desc = "+Code" },
+   }),
 }

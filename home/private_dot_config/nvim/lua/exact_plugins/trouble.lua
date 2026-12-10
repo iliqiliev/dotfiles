@@ -39,5 +39,9 @@ return {
          desc = "Object type definition",
       },
    },
+   specs = require("config.clue").add({
+      { mode = { "n" }, keys = "<Leader>c", desc = "+Code" },
+      { mode = { "n" }, keys = "<Leader>x", desc = "+Diagnostics" },
+   }),
    opts = {},
 }

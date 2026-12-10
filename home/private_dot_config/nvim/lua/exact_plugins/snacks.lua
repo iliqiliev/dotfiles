@@ -175,6 +175,11 @@ return {
          desc = "Terminal",
       },
    },
+   specs = require("config.clue").add({
+      { mode = { "n" }, keys = "<Leader>b", desc = "+Buffer" },
+      { mode = { "n" }, keys = "<Leader>f", desc = "+Find" },
+      { mode = { "n" }, keys = "<Leader>s", desc = "+Grep" },
+   }),
    lazy = false,
    priority = 1000,
    ---@type snacks.Config

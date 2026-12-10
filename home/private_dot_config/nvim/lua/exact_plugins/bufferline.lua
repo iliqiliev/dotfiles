@@ -9,6 +9,9 @@ return {
       { "[b", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev buffer" },
       { "]b", "<cmd>BufferLineCycleNext<cr>", desc = "Next buffer" },
    },
+   specs = require("config.clue").add({
+      { mode = { "n" }, keys = "<Leader>b", desc = "+Buffer" },
+   }),
    lazy = false,
    ---@type bufferline.UserConfig
    opts = {
