@@ -40,5 +40,10 @@ if string.match(vim.env.COLORFGBG or "", ";(%d+)$") == "15" then
    vim.o.background = "light"
 end
 
+if vim.fn.has("nvim-0.13") == 0 then
+   vim.notify("Neovim >=0.13 is required, skipping plugins.", vim.log.levels.ERROR)
+   return
+end
+
 require("config.lazy")
 require("config.keymap")

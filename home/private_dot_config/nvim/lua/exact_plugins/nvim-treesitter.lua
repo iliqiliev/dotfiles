@@ -16,12 +16,12 @@ return {
             -- Enable treesitter-based parsing.
             vim.treesitter.start()
             -- Enable treesitter-based folds.
-            vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+            vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
             vim.wo[0][0].foldmethod = "expr"
             -- Enable treesitter-based fold text.
             vim.wo[0][0].foldtext = ""
             -- Enable treesitter-based indents.
-            vim.bo.indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
+            vim.bo.indentexpr = require("nvim-treesitter").indentexpr
          end,
          desc = "Enable treesitter for the configured languages.",
          group = vim.api.nvim_create_augroup("treesitter_config", { clear = true }),
