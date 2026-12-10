@@ -30,6 +30,6 @@ return {
       },
    },
    specs = require("config.clue").add({
-      { mode = { "n", "x" }, keys = "<Leader>c", desc = "+Code" },
+      { mode = { "n", "x" }, keys = "<Leader>c", desc = "+LSP" },
    }),
 }

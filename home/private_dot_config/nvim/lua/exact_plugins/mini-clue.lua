@@ -14,9 +14,9 @@ return {
          miniclue.gen_clues.windows({ submode_resize = true }),
          miniclue.gen_clues.z(),
          -- Built-in `Z` commands, which have no keymaps to take descriptions from.
-         { mode = { "n" }, keys = "ZQ", desc = "Quit without writing" },
+         { mode = { "n" }, keys = "ZQ", desc = "Close window without writing" },
          { mode = { "n" }, keys = "ZR", desc = "Restart" },
-         { mode = { "n" }, keys = "ZZ", desc = "Write and quit" },
+         { mode = { "n" }, keys = "ZZ", desc = "Write if changed and close window" },
       }
 
       opts.clues = vim.list_extend(opts.clues or {}, clues)

@@ -16,31 +16,31 @@ return {
       {
          "<leader>cd", -- [c]ode [d]efinition.
          "<cmd>Trouble lsp_definitions toggle<cr>",
-         desc = "Object definition",
+         desc = "Definitions",
       },
       {
          "<leader>ci", -- [c]ode [i]nformation.
          "<cmd>Trouble lsp toggle win.position=right<cr>",
-         desc = "Object information",
+         desc = "Symbol overview",
       },
       {
          "<leader>cR", -- [c]ode [R]eferences. `cr` is taken by LSP rename.
          "<cmd>Trouble lsp_references toggle<cr>",
-         desc = "Object references",
+         desc = "References",
       },
       {
          "<leader>cs", -- [c]ode [s]ymbols.
          "<cmd>Trouble symbols toggle<cr>",
-         desc = "Symbols",
+         desc = "Document symbols",
       },
       {
          "<leader>ct", -- [c]ode [t]ype.
          "<cmd>Trouble lsp_type_definitions toggle<cr>",
-         desc = "Object type definition",
+         desc = "Type definitions",
       },
    },
    specs = require("config.clue").add({
-      { mode = { "n" }, keys = "<Leader>c", desc = "+Code" },
+      { mode = { "n" }, keys = "<Leader>c", desc = "+LSP" },
       { mode = { "n" }, keys = "<Leader>x", desc = "+Diagnostics" },
    }),
    opts = {},

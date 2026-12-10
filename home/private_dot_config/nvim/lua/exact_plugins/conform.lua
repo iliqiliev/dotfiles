@@ -12,7 +12,7 @@ return {
          function()
             require("conform").format()
          end,
-         desc = "Format buffer",
+         desc = "Format",
       },
       {
          mode = { "n", "x" },
@@ -20,11 +20,11 @@ return {
          function()
             require("conform").format({ formatters = { "injected" } })
          end,
-         desc = "Format buffer (injected languages)",
+         desc = "Format injected languages",
       },
    },
    specs = require("config.clue").add({
-      { mode = { "n", "x" }, keys = "<Leader>c", desc = "+Code" },
+      { mode = { "n", "x" }, keys = "<Leader>c", desc = "+LSP" },
    }),
    ---@type conform.setupOpts
    opts = {
