@@ -21,15 +21,4 @@ return {
          { "]", group = "Next" },
       },
    },
-   keys = {
-      {
-         "<leader>?",
-         function()
-            require("which-key").show({
-               global = false,
-            })
-         end,
-         desc = "Keymap helper (current buffer)",
-      },
-   },
 }

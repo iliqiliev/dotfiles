@@ -50,6 +50,13 @@ return {
          end,
          desc = "Command History",
       },
+      {
+         "<leader>?",
+         function()
+            Snacks.picker.keymaps({ global = false })
+         end,
+         desc = "Keymaps (current buffer)",
+      },
       -- Buffers.
       {
          "<leader>bd", -- [b]uffer [d]elete.
