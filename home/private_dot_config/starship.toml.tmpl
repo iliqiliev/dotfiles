@@ -1,0 +1,26 @@
+{{- $preset := includeTemplate "starship_preset_plain-text-symbols.toml" | fromToml -}}
+{{- $overrides := `
+add_newline = false
+
+[battery]
+disabled = true
+
+[directory]
+fish_style_pwd_dir_length = 1
+use_os_path_sep = false
+
+[env_var.DEBUG]
+description = "Detect if 'DEBUG' env var is set"
+format = "mode [DEBUG](red) "
+
+[os]
+disabled = false
+
+[shell]
+disabled = false
+fish_indicator = "><>"
+
+[shlvl]
+disabled = false
+` | fromToml -}}
+{{- mergeOverwrite $preset $overrides | toToml -}}
