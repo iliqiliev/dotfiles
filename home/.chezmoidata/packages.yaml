@@ -32,7 +32,6 @@ packages:
     __tags__: ["arch"]
     pacman: "kmscon ttf-adwaitamono-nerd"
   less:
-  neovim:
   sched-ext:
     __tags__: ["arch"]
     pacman: "scx-tools"

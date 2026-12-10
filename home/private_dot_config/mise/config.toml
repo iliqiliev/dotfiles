@@ -63,6 +63,7 @@ lazygit = "latest"
 lemminx = { version = "latest", rename_exe = "lemminx" }  # Aliased.
 lua-language-server = "latest"
 miss_hit = { version = "latest", expose = "miss_hit_core", uvx_args = "--quiet" }  # Aliased.
+neovim = "latest"
 node = "latest"
 pandoc = "latest"
 ripgrep = "latest"
