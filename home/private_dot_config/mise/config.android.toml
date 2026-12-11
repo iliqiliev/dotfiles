@@ -17,6 +17,7 @@ pkg install --yes -- \
   git-delta \
   lazygit \
   lua-language-server \
+  neovim \
   nodejs \
   python \
   ripgrep-all \
@@ -68,6 +69,7 @@ disable_tools = [
   "gh",  # No DNS.
   "lazygit",  # Killed by Android's seccomp filter (SIGSYS).
   "lua-language-server",  # Cannot find `/lib/ld-linux-aarch64.so.1`.
+  "neovim",  # The `vfox` plugin rejects `android-arm64`.
   "node",  # No prebuilt Node.js for Android, so `mise` compiles it from source.
   "ripgrep-all",  # No `aarch64-unknown-linux-musl` build.
   "shellcheck",  # Killed by Android's seccomp filter (SIGSYS).
