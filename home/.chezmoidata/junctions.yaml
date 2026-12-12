@@ -1,0 +1,7 @@
+# Use the following command to evaluate the junctions:
+#   `chezmoi execute-template '{{ template "junctions" . }}'`
+
+junctions:
+  scoop/persist/kodi/portable_data:
+    __tags__: ["gui", "windows"]
+    target: ".local/share/kodi"

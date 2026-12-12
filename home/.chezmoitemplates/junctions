@@ -1,0 +1,26 @@
+{{/*
+
+Prints the directory junctions for this machine as a JSON object of paths to targets.
+Both paths are relative to the home directory.
+
+Usage:
+  {{ template "junctions" . }}
+
+*/ -}}
+
+{{ if ne .os "windows" -}}
+{{   fail "Directory junctions only exist on Windows." -}}
+{{ end -}}
+
+{{ $junctions := dict -}}
+
+{{ range $path, $junction := .junctions -}}
+{{   $tags := index $junction "__tags__" -}}
+{{   $args := dict "data" $ "tags" $tags -}}
+{{   if not (includeTemplate "filterTags" $args) -}}
+{{     continue -}}
+{{   end -}}
+{{   $_ := set $junctions $path $junction.target -}}
+{{ end -}}
+
+{{ $junctions | toJson -}}

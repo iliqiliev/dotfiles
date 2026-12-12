@@ -1,0 +1,71 @@
+# chezmoi:template:left-delimiter="# {{"
+# vim: filetype=python
+# {{ if or (ne .os "windows") (.isWork) -}}
+# {{   abortEmpty -}}
+# {{ end -}}
+
+# /// script
+# requires-python = ">=3.14"
+# ///
+
+"""Place directory junctions, which unlike symbolic links need no admin rights."""
+
+import _winapi
+import json
+from typing import TYPE_CHECKING
+
+from helpers import HOME, escape, fmt
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+
+def main() -> None:
+    for junction, target in JUNCTIONS.items():
+        place_junction(HOME / junction, HOME / target)
+
+
+def place_junction(path: Path, target: Path) -> None:
+    """Make `path` a directory junction to `target`.
+
+    A directory with files at `path` is renamed to `<path>.old` instead of being deleted.
+    """
+    if path.is_junction() and path.resolve() == target.resolve():
+        return
+
+    fmt(f"[INFO]Linking [I]{escape(path)}[/I] to [I]{escape(target)}[/I] ...", end=" ")
+
+    backup: Path | None = None
+
+    if path.is_junction():
+        path.unlink()
+
+    elif path.is_dir() and not any(path.iterdir()):
+        path.rmdir()
+
+    elif path.is_dir():
+        backup = path.with_name(f"{path.name}.old")
+        path.rename(backup)
+
+    elif path.exists():
+        raise FileExistsError(f"'{path}' is a file, not a directory.")
+
+    target.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _winapi.CreateJunction(str(target), str(path))
+
+    fmt("[GOOD]OK")
+
+    if backup:
+        fmt(f"[WARN]Moved the existing files to [I]{escape(backup)}[/I].")
+
+
+JUNCTIONS: dict[str, str] = json.loads(
+    """
+    # {{ template `junctions` . }}
+    """,
+)
+"""Junction paths and their targets, relative to the home directory."""
+
+if __name__ == "__main__":
+    main()
