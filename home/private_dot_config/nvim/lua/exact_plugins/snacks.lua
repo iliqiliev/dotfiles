@@ -232,14 +232,26 @@ return {
       quickfile = {},
       scroll = {},
       terminal = {},
+      win = {
+         wo = {
+            -- Use the colorscheme's colors instead of Snacks'.
+            winhighlight = "Normal:Normal",
+         },
+      },
       -- Styles.
       styles = {
+         lazygit = {
+            -- Show the LazyGit window in fullscreen.
+            height = 0,
+            width = 0,
+            wo = {
+               winbar = "%= Neovim ·  LazyGit%=",
+            },
+         },
          terminal = {
             wo = {
-               -- Disable the terminal title, which shows the path to the shell.
+               -- Hide the title bar of split terminals.
                winbar = "",
-               -- This makes the terminal background follow the editor's colorscheme.
-               winhighlight = "Normal:Normal,NormalNC:NormalNC",
             },
          },
       },
