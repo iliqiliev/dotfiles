@@ -26,6 +26,7 @@ distro = "{{ $distro }}"
 {{ else -}}
 {{   $isPersonal = promptBool "Are you Iliya Iliev" false -}}
 {{ end -}}
+isAtomic = {{ stat "/run/ostree-booted" | not | not }}
 isPersonal = {{ $isPersonal }}
 isWork = {{ and ($isPersonal) (eq (env "USERDNSDOMAIN") ("AD.BTK.BG")) }}
 {{ $email := "iliq0000@proton.me" -}}

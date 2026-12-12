@@ -158,6 +158,7 @@ class ChezmoiData(TypedDict):
 
     os: Literal["linux", "windows"]
     distro: str
+    isAtomic: bool
     isPersonal: bool
     isWork: bool
     email: str
