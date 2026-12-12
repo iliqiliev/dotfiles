@@ -10,3 +10,6 @@ gui:
   nerdFontsVersion: "3"
   showBottomLine: false
   showNumstatInFilesView: true
+
+update:
+  days: 0 # Disable update checks.
