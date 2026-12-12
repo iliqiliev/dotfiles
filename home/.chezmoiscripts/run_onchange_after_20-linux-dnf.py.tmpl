@@ -1,6 +1,6 @@
 # chezmoi:template:left-delimiter="# {{"
 # vim: filetype=python
-# {{ if or (not (lookPath "dnf")) (eq .sudo "false") (.isWork) -}}
+# {{ if or (not (lookPath "dnf")) (.isAtomic) (eq .sudo "false") (.isWork) -}}
 # {{   abortEmpty -}}
 # {{ end -}}
 

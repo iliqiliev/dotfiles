@@ -1,4 +1,5 @@
-{{ if not .manageGnome -}}
+{{ if or (not .manageGnome) (.isAtomic) -}}
+{{/* `/usr` is read-only on atomic distros. */ -}}
 {{   abortEmpty -}}
 {{ end -}}
 
