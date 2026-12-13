@@ -129,12 +129,18 @@ def configure_addon_elementum() -> None:
     kodi_log("Configuring download strategy to `All Files`.")
     elementum.setSetting("download_file_strategy", "2")
 
-    elementum_download_path = Path.home() / "Videos/Kodi"
-    kodi_log(f"Creating download path: '{elementum_download_path}'.")
-    elementum_download_path.mkdir(parents=True, exist_ok=True)
+    # Empty by default, `/` after a reset in Elementum's settings.
+    if elementum.getSetting("download_path") in {"", "/"}:
+        elementum_download_path = Path.home() / "Videos/Kodi"
+        kodi_log(f"Creating download path: '{elementum_download_path}'.")
 
-    kodi_log("Setting download path.")
-    elementum.setSetting("download_path", f"{elementum_download_path}{os.sep}")
+        try:
+            elementum_download_path.mkdir(parents=True, exist_ok=True)
+        except OSError as error:
+            kodi_log(f"Cannot create download path: {error}", LOGERROR)
+
+        kodi_log("Setting download path.")
+        elementum.setSetting("download_path", f"{elementum_download_path}{os.sep}")
 
     kodi_log("Setting storage type to files.")
     elementum.setSetting("download_storage", "0")
