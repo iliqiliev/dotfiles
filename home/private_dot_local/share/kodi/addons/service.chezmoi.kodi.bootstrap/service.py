@@ -207,7 +207,7 @@ def get_chezmoi_data() -> dict[str, object]:
 
 
 def install_missing_addons() -> bool:
-    """Install the missing addon dependencies. Return `False` if any stay missing."""
+    """Install the missing addon dependencies."""
     kodi_log("Installing missing addons ...")
 
     missing_addons = kodi_get_addon_dependencies() - kodi_get_addons()
@@ -278,10 +278,7 @@ def kodi_get_addon_dependencies(addon_id: str = ADDON_ID) -> set[str]:
 
 
 def kodi_get_addons(installed: bool | Literal["all"] = True) -> set[str]:
-    """
-    Return the IDs of the installed addons.
-    Unless `installed` is `True`, return the ones available to install instead.
-    """
+    """Return the IDs of the installed addons."""
     response = kodi_rpc("Addons.GetAddons", {"installed": installed})
     kodi_log(f"Addons.GetAddons(installed={installed})='{response}'", LOGDEBUG)
 
@@ -293,10 +290,7 @@ def kodi_get_addons(installed: bool | Literal["all"] = True) -> set[str]:
 
 
 def kodi_install_addon(addon_id: str) -> bool:
-    """
-    Install an addon and wait until it is installed.
-    Return `False` if Kodi is shutting down.
-    """
+    """Install an addon and wait until it is installed."""
     executebuiltin(f"InstallAddon({addon_id})")
 
     while addon_id not in kodi_get_addons():
@@ -357,10 +351,7 @@ def kodi_set_setting(key: str, value: KodiSettingsValue) -> None:
 
 
 def kodi_update_addon_repos(expected_addons: set[str], timeout: int = 60) -> bool:
-    """
-    Update the addon repositories and wait until they offer `expected_addons`.
-    Return `False` after `timeout` seconds or if Kodi is shutting down.
-    """
+    """Update the addon repositories and wait until they offer `expected_addons`."""
     deadline = monotonic() + timeout
 
     # Retry in case a repository does not respond.
@@ -382,10 +373,7 @@ def kodi_wait_for_addons(
     timeout: int,
     installed: bool | Literal["all"] = True,
 ) -> bool:
-    """
-    Wait until `kodi_get_addons(installed)` contains `expected_addons`.
-    Return `False` after `timeout` seconds or if Kodi is shutting down.
-    """
+    """Wait until `kodi_get_addons(installed)` contains `expected_addons`."""
     deadline = monotonic() + timeout
 
     while monotonic() < deadline:
