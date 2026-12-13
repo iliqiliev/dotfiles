@@ -1,9 +1,0 @@
-{{ if not .manageGui -}}
-{{   abortEmpty }}
-{{ end -}}
-
-[".local/share/kodi/addons/repository.elementumorg"]
-type = "archive"
-stripComponents = 1
-{{ $asset := "repository.elementumorg-*.*.*.zip" -}}
-url = "{{ gitHubLatestReleaseAssetURL "ElementumOrg/repository.elementumorg" $asset }}"

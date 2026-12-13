@@ -14,10 +14,13 @@ import json
 import os
 import sqlite3
 from contextlib import closing
+from io import BytesIO
 from pathlib import Path
 from socket import gethostname
 from time import monotonic
 from typing import TYPE_CHECKING, Literal
+from urllib.request import urlopen
+from zipfile import ZipFile
 
 from xbmc import (
     LOGDEBUG,
@@ -206,6 +209,34 @@ def get_chezmoi_data() -> dict[str, object]:
     return data
 
 
+def install_elementum_repo() -> bool:
+    """Download the latest Elementum repository and wait until Kodi finds it."""
+    repo = f"ElementumOrg/{ELEMENTUM_REPO_ID}"
+    version_url = f"https://data.jsdelivr.com/v1/packages/gh/{repo}/resolved"
+
+    try:
+        with urlopen(version_url, timeout=10) as response:
+            version = json.loads(response.read())["version"]
+
+        zip_url = (
+            f"https://github.com/{repo}/releases/download/"
+            f"v{version}/{ELEMENTUM_REPO_ID}-{version}.zip"
+        )
+
+        with urlopen(zip_url, timeout=10) as response:
+            zip_data = BytesIO(response.read())
+
+        with ZipFile(zip_data) as zip_file:
+            zip_file.extractall(translatePath("special://home/addons"))
+
+    except OSError as error:
+        kodi_log(f"Cannot download the Elementum repository: {error}", LOGERROR)
+        return False
+
+    executebuiltin("UpdateLocalAddons")
+    return kodi_wait_for_addons({ELEMENTUM_REPO_ID}, timeout=10)
+
+
 def install_missing_addons() -> bool:
     """Install the missing addon dependencies."""
     kodi_log("Installing missing addons ...")
@@ -215,6 +246,14 @@ def install_missing_addons() -> bool:
     if not missing_addons:
         kodi_log("All addon dependencies are already installed.")
         return True
+
+    if ELEMENTUM_REPO_ID in missing_addons:
+        kodi_log("Downloading the Elementum repository ...")
+
+        if not install_elementum_repo():
+            return False
+
+        missing_addons.remove(ELEMENTUM_REPO_ID)
 
     kodi_log("Enabling the Elementum repository.")
     kodi_rpc(
