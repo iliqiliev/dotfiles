@@ -361,14 +361,16 @@ def kodi_update_addon_repos(expected_addons: set[str], timeout: int = 60) -> boo
     Update the addon repositories and wait until they offer `expected_addons`.
     Return `False` after `timeout` seconds or if Kodi is shutting down.
     """
-    executebuiltin("UpdateAddonRepos")
-
     deadline = monotonic() + timeout
+
+    # Retry in case a repository does not respond.
     while monotonic() < deadline:
-        if expected_addons <= kodi_get_addons(installed="all"):
+        executebuiltin("UpdateAddonRepos")
+
+        if kodi_wait_for_addons(expected_addons, installed="all", timeout=10):
             return True
 
-        if Monitor().waitForAbort(1):
+        if MONITOR.abortRequested():
             return False
 
     kodi_log("Some addons are not available in the repositories.", LOGERROR)
