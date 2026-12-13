@@ -375,5 +375,26 @@ def kodi_update_addon_repos(expected_addons: set[str], timeout: int = 60) -> boo
     return False
 
 
+def kodi_wait_for_addons(
+    expected_addons: set[str],
+    timeout: int,
+    installed: bool | Literal["all"] = True,
+) -> bool:
+    """
+    Wait until `kodi_get_addons(installed)` contains `expected_addons`.
+    Return `False` after `timeout` seconds or if Kodi is shutting down.
+    """
+    deadline = monotonic() + timeout
+
+    while monotonic() < deadline:
+        if expected_addons <= kodi_get_addons(installed):
+            return True
+
+        if MONITOR.waitForAbort(1):
+            return False
+
+    return False
+
+
 if __name__ == "__main__":
     main()
