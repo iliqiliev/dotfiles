@@ -1,0 +1,47 @@
+[
+  {
+    "id": "context.elementum",
+    "username": "elgatito",
+    "branch": "latest",
+    "asset_prefix": "https://cdn.jsdelivr.net/gh/{username}/{repository}@{ref}/",
+    "assets": {
+      "zip": "https://github.com/{username}/{repository}/releases/download/v{version}/{id}-{version}.zip"
+    }
+  },
+  {
+    "id": "plugin.video.elementum",
+    "username": "elgatito",
+    "branch": "latest",
+    "asset_prefix": "https://cdn.jsdelivr.net/gh/{username}/{repository}@{ref}/",
+    "assets": {
+      "zip": "https://github.com/{username}/{repository}/releases/download/v{version}/{id}-{version}.{system}_{arch}.zip"
+    }
+  },
+  {
+    "id": "script.elementum.burst",
+    "username": "elgatito",
+    "branch": "latest",
+    "asset_prefix": "https://cdn.jsdelivr.net/gh/{username}/{repository}@{ref}/",
+    "assets": {
+      "zip": "https://github.com/{username}/{repository}/releases/download/v{version}/{id}-{version}.zip"
+    }
+  },
+  {
+    "id": "repository.elementumorg",
+    "username": "ElementumOrg",
+    "branch": "latest",
+    "asset_prefix": "https://cdn.jsdelivr.net/gh/{username}/{repository}@{ref}/"
+  },
+  {
+    "id": "service.lt2http",
+    "username": "ElementumOrg",
+    "branch": "latest",
+    "asset_prefix": "https://cdn.jsdelivr.net/gh/{username}/{repository}@{ref}/"
+  },
+  {
+    "id": "script.elementum.jackett",
+    "username": "vasilky3",
+    "branch": "latest",
+    "asset_prefix": "https://cdn.jsdelivr.net/gh/{username}/{repository}@{ref}/"
+  }
+]
