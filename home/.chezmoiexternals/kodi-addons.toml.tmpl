@@ -1,4 +1,4 @@
-{{ if or (ne .os "linux") (not .manageGui) -}}
+{{ if not .manageGui -}}
 {{   abortEmpty }}
 {{ end -}}
 
