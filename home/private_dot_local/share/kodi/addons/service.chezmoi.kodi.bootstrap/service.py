@@ -16,6 +16,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 from socket import gethostname
+from time import monotonic
 from typing import TYPE_CHECKING, Literal
 
 from xbmc import (
@@ -380,6 +381,25 @@ def kodi_set_setting(key: str, value: KodiSettingsValue) -> None:
         return
 
     kodi_log(f"{call}: unexpected RPC response", LOGERROR)
+
+
+def kodi_update_addon_repos(expected_addons: set[str], timeout: int = 60) -> bool:
+    """
+    Update the addon repositories and wait until they offer `expected_addons`.
+    Return `False` after `timeout` seconds or if Kodi is shutting down.
+    """
+    executebuiltin("UpdateAddonRepos")
+
+    deadline = monotonic() + timeout
+    while monotonic() < deadline:
+        if expected_addons <= kodi_get_addons(installed="all"):
+            return True
+
+        if Monitor().waitForAbort(1):
+            return False
+
+    kodi_log("Some addons are not available in the repositories.", LOGERROR)
+    return False
 
 
 if __name__ == "__main__":
