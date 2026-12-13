@@ -23,6 +23,7 @@ from xbmc import (
     LOGERROR,
     LOGINFO,
     LOGWARNING,
+    Monitor,
     executebuiltin,
     executeJSONRPC,
     log,
@@ -54,7 +55,7 @@ def main() -> None:
         kodi_log("Setting subtitles languages.")
         kodi_set_setting("subtitles.languages", ["Bulgarian", "English"])
 
-    kodi_log("Allowing installing addons from ZIP files.")
+    kodi_log("Allowing installing addons from unknown sources.")
     kodi_set_setting("addons.unknownsources", True)
 
     kodi_log("Allow file deletion in file lists.")
@@ -216,7 +217,9 @@ def install_missing_addons() -> bool:
 
     for addon in sorted(missing_repo_addons):
         kodi_log(f"Trying to install '{addon}' automatically ...")
-        executebuiltin(f"InstallAddon({addon})", wait=True)
+
+        if not kodi_install_addon(addon):
+            return False
 
     missing_external_addons = (deps_addons - repo_addons) - kodi_get_addons()
 
@@ -300,6 +303,17 @@ def kodi_get_addons(installed: bool | Literal["all"] = True) -> set[str]:
 
     response_dict = json.loads(response)
     return {addon["addonid"] for addon in response_dict["result"]["addons"]}
+
+
+def kodi_install_addon(addon_id: str) -> bool:
+    """Install an addon and wait for it. Return `False` if Kodi is shutting down."""
+    executebuiltin(f"InstallAddon({addon_id})")
+
+    while addon_id not in kodi_get_addons():
+        if Monitor().waitForAbort(1):
+            return False
+
+    return True
 
 
 def kodi_log(message: str, level: int = LOGINFO) -> None:
