@@ -39,6 +39,7 @@ if TYPE_CHECKING:
 ADDON = Addon()
 ADDON_ID = ADDON.getAddonInfo("id")
 ELEMENTUM_REPO_ID = "repository.elementumorg"
+MONITOR = Monitor()
 
 
 def main() -> None:
@@ -299,7 +300,7 @@ def kodi_install_addon(addon_id: str) -> bool:
     executebuiltin(f"InstallAddon({addon_id})")
 
     while addon_id not in kodi_get_addons():
-        if Monitor().waitForAbort(1):
+        if MONITOR.waitForAbort(1):
             return False
 
     return True
