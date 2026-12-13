@@ -54,7 +54,7 @@ packages:
   glibc-langpack-bg:
     __tags__: ["fedora", "gui", "personal"]
   kodi:
-    __tags__: ["gui", "linux"]
+    __tags__: ["gui"]
   process-explorer:
     __tags__: ["gui", "windows"]
   qalculate-gtk:
