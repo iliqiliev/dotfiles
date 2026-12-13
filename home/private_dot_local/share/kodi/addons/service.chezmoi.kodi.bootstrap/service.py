@@ -42,6 +42,7 @@ ADDON_NAME = ADDON.getAddonInfo("name")
 
 
 def main() -> None:
+    """Configure Kodi, install the missing addons and configure them."""
     kodi_log("Starting bootstrap ...")
 
     chezmoi_data = get_chezmoi_data()
@@ -92,6 +93,7 @@ def main() -> None:
 
 
 def configure_video_library() -> None:
+    """Add Elementum's Movies and TV Shows to the video library."""
     kodi_log("Configuring video library ...")
 
     my_videos_db = max(
@@ -124,6 +126,7 @@ def configure_video_library() -> None:
 
 
 def configure_addon_elementum() -> None:
+    """Configure the Elementum addon."""
     kodi_log("Configuring Elementum ...")
     elementum = Addon("plugin.video.elementum")
 
@@ -172,6 +175,7 @@ def configure_addon_elementum() -> None:
 
 
 def configure_addon_unpause_jumpback() -> None:
+    """Configure the Unpause Jumpback addon."""
     kodi_log("Configuring Unpause Jumpback ...")
     unpause_jumpback = Addon("script.xbmc.unpausejumpback")
 
@@ -202,6 +206,7 @@ def get_chezmoi_data() -> dict[str, object]:
 
 
 def install_missing_addons() -> bool:
+    """Install the missing addon dependencies. Return `False` if any stay missing."""
     kodi_log("Installing missing addons ...")
 
     deps_addons = kodi_get_addon_dependencies()
@@ -261,7 +266,7 @@ def kodi_configure_db_myvideos(
     content: Literal["movies", "tvshows"],
     scraper: str,
 ) -> None:
-
+    """Ensure `path` is in the video library."""
     parameters = {
         "strPath": path,
         "strContent": content,
@@ -283,6 +288,7 @@ def kodi_configure_db_myvideos(
 
 
 def kodi_get_addon_dependencies(addon_id: str = ADDON_ID) -> set[str]:
+    """Return the IDs of the addons that `addon_id` depends on."""
     response = kodi_rpc(
         method="Addons.GetAddonDetails",
         params={"addonid": addon_id, "properties": ["dependencies"]},
@@ -298,6 +304,10 @@ def kodi_get_addon_dependencies(addon_id: str = ADDON_ID) -> set[str]:
 
 
 def kodi_get_addons(installed: bool | Literal["all"] = True) -> set[str]:
+    """
+    Return the IDs of the installed addons.
+    Unless `installed` is `True`, return the ones available to install instead.
+    """
     response = kodi_rpc("Addons.GetAddons", {"installed": installed})
     kodi_log(f"Addons.GetAddons(installed={installed})='{response}'", LOGDEBUG)
 
@@ -309,7 +319,10 @@ def kodi_get_addons(installed: bool | Literal["all"] = True) -> set[str]:
 
 
 def kodi_install_addon(addon_id: str) -> bool:
-    """Install an addon and wait for it. Return `False` if Kodi is shutting down."""
+    """
+    Install an addon and wait until it is installed.
+    Return `False` if Kodi is shutting down.
+    """
     executebuiltin(f"InstallAddon({addon_id})")
 
     while addon_id not in kodi_get_addons():
@@ -320,10 +333,12 @@ def kodi_install_addon(addon_id: str) -> bool:
 
 
 def kodi_log(message: str, level: int = LOGINFO) -> None:
+    """Write a message to Kodi's log."""
     log(f"[{ADDON_ID}] {message}", level)
 
 
 def kodi_rpc(method: str, params: dict[str, KodiSettingsValue]) -> str:
+    """Call a Kodi JSON-RPC method and return its raw response."""
     payload = json.dumps(
         {
             "jsonrpc": "2.0",
@@ -337,6 +352,7 @@ def kodi_rpc(method: str, params: dict[str, KodiSettingsValue]) -> str:
 
 
 def kodi_set_setting(key: str, value: KodiSettingsValue) -> None:
+    """Change a Kodi setting and log any failure."""
     call = f"Settings.SetSettingValue({key}={value})"
     response = kodi_rpc("Settings.SetSettingValue", {"setting": key, "value": value})
 
