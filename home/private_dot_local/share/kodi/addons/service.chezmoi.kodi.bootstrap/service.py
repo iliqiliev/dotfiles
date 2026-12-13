@@ -302,7 +302,10 @@ def kodi_get_addons(installed: bool | Literal["all"] = True) -> set[str]:
     kodi_log(f"Addons.GetAddons(installed={installed})='{response}'", LOGDEBUG)
 
     response_dict = json.loads(response)
-    return {addon["addonid"] for addon in response_dict["result"]["addons"]}
+    # `addons` is missing if there are no addons.
+    response_addons = response_dict["result"].get("addons", [])
+
+    return {addon["addonid"] for addon in response_addons}
 
 
 def kodi_install_addon(addon_id: str) -> bool:
