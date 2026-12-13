@@ -94,7 +94,7 @@ def configure_video_library() -> None:
 
     my_videos_db = max(
         Path(translatePath("special://database")).glob("MyVideos*.db"),
-        key=lambda path: int(path.stem.removeprefix("MyVideos")),
+        key=lambda path: int(path.stem.replace("MyVideos", "")),
         default=None,
     )
 
