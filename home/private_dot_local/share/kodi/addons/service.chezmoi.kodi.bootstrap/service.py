@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -28,7 +29,7 @@ from xbmc import (
 )
 from xbmcaddon import Addon
 from xbmcgui import DLG_YESNO_YES_BTN, Dialog
-from xbmcvfs import mkdirs, translatePath
+from xbmcvfs import translatePath
 
 if TYPE_CHECKING:
     KodiSettingsValue = list[str] | str | int | bool
@@ -128,12 +129,12 @@ def configure_addon_elementum() -> None:
     kodi_log("Configuring download strategy to `All Files`.")
     elementum.setSetting("download_file_strategy", "2")
 
-    elementum_download_path = translatePath("special://envhome/Videos/Kodi/")
+    elementum_download_path = Path.home() / "Videos/Kodi"
     kodi_log(f"Creating download path: '{elementum_download_path}'.")
-    mkdirs(elementum_download_path)
+    elementum_download_path.mkdir(parents=True, exist_ok=True)
 
     kodi_log("Setting download path.")
-    elementum.setSetting("download_path", elementum_download_path)
+    elementum.setSetting("download_path", f"{elementum_download_path}{os.sep}")
 
     kodi_log("Setting storage type to files.")
     elementum.setSetting("download_storage", "0")
