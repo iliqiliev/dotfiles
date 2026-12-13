@@ -23,11 +23,6 @@
   </pictures>
   <files>
     <default pathversion="1"></default>
-    <source>
-      <name>Chezmoi</name>
-      <path pathversion="1">special://home/chezmoi/</path>
-      <allowsharing>true</allowsharing>
-    </source>
   </files>
   <games>
     <default pathversion="1"></default>
