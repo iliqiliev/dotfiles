@@ -2,25 +2,8 @@
 {{   abortEmpty }}
 {{ end -}}
 
-{{ $addonPath := ".local/share/kodi/chezmoi" -}}
-
-["{{ $addonPath }}/plugin.video.elementum.zip"]
-type = "file"
-{{ $arch := .chezmoi.arch | replace "amd64" "x64" -}}
-{{ $asset := print "plugin.video.elementum-*.*.*." .os "_" $arch ".zip" -}}
-url = "{{ gitHubLatestReleaseAssetURL "elgatito/plugin.video.elementum" $asset }}"
-
-["{{ $addonPath }}/script.elementum.burst.zip"]
-type = "file"
-{{ $asset := "script.elementum.burst-*.*.*.zip" -}}
-url = "{{ gitHubLatestReleaseAssetURL "elgatito/script.elementum.burst" $asset }}"
-
-["{{ $addonPath }}/context.elementum.zip"]
-type = "file"
-{{ $asset := "context.elementum-*.*.*.zip" -}}
-url = "{{ gitHubLatestReleaseAssetURL "elgatito/context.elementum" $asset }}"
-
-["{{ $addonPath }}/repository.elementumorg.zip"]
-type = "file"
+[".local/share/kodi/addons/repository.elementumorg"]
+type = "archive"
+stripComponents = 1
 {{ $asset := "repository.elementumorg-*.*.*.zip" -}}
 url = "{{ gitHubLatestReleaseAssetURL "ElementumOrg/repository.elementumorg" $asset }}"

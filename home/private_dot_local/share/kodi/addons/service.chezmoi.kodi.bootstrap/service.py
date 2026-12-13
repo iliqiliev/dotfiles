@@ -30,7 +30,6 @@ from xbmc import (
     log,
 )
 from xbmcaddon import Addon
-from xbmcgui import DLG_YESNO_YES_BTN, Dialog
 from xbmcvfs import translatePath
 
 if TYPE_CHECKING:
@@ -39,7 +38,7 @@ if TYPE_CHECKING:
 
 ADDON = Addon()
 ADDON_ID = ADDON.getAddonInfo("id")
-ADDON_NAME = ADDON.getAddonInfo("name")
+ELEMENTUM_REPO_ID = "repository.elementumorg"
 
 
 def main() -> None:
@@ -210,53 +209,26 @@ def install_missing_addons() -> bool:
     """Install the missing addon dependencies. Return `False` if any stay missing."""
     kodi_log("Installing missing addons ...")
 
-    deps_addons = kodi_get_addon_dependencies()
-    repo_addons = kodi_get_addons(installed="all")
-
-    missing_addons = deps_addons - kodi_get_addons()
+    missing_addons = kodi_get_addon_dependencies() - kodi_get_addons()
 
     if not missing_addons:
         kodi_log("All addon dependencies are already installed.")
         return True
 
-    missing_repo_addons = (deps_addons & repo_addons) - kodi_get_addons()
+    kodi_log("Enabling the Elementum repository.")
+    kodi_rpc(
+        method="Addons.SetAddonEnabled",
+        params={"addonid": ELEMENTUM_REPO_ID, "enabled": True},
+    )
 
-    for addon in sorted(missing_repo_addons):
-        kodi_log(f"Trying to install '{addon}' automatically ...")
+    if not kodi_update_addon_repos(missing_addons):
+        return False
+
+    for addon in sorted(missing_addons):
+        kodi_log(f"Installing '{addon}' ...")
 
         if not kodi_install_addon(addon):
             return False
-
-    missing_external_addons = (deps_addons - repo_addons) - kodi_get_addons()
-
-    for addon in sorted(missing_external_addons):
-        kodi_log(f"Trying to install '{addon}' manually ...")
-
-        if not Dialog().yesno(
-            heading=f"{ADDON_NAME} - Missing Addon",
-            message=f"Do you want to install [B]{addon}[/B]?",
-            defaultbutton=DLG_YESNO_YES_BTN,
-        ):
-            kodi_log("Skipping file picker.")
-            return False
-
-        Dialog().notification(
-            heading="Choose this file:",
-            message=f"[B]Chezmoi/{addon}.zip[/B]",
-            time=10000,  # [ms]
-        )
-
-        kodi_log("Opening file picker ...")
-        executebuiltin("InstallFromZip", wait=True)
-
-        kodi_log("File picker closed.")
-        executebuiltin("Dialog.Close(notification)", wait=True)
-
-    still_missing_addons = deps_addons - kodi_get_addons()
-
-    if still_missing_addons:
-        kodi_log(f"{len(still_missing_addons)} addon(s) are still missing.")
-        return False
 
     return True
 
