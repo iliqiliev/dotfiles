@@ -29,6 +29,7 @@ from xbmc import (
     Monitor,
     executebuiltin,
     executeJSONRPC,
+    getSkinDir,
     log,
 )
 from xbmcaddon import Addon
@@ -71,6 +72,11 @@ def main() -> None:
 def configure_addon(addon_id: str, settings: dict[str, dict[str, str]]) -> None:
     """Change the settings of an installed addon."""
     addon = Addon(addon_id)
+    is_skin = addon.getAddonInfo("type") == "xbmc.gui.skin"
+
+    if is_skin and addon_id != getSkinDir():
+        kodi_log(f"{addon_id}: Skipped, not the active skin.", LOGWARNING)
+        return
 
     if (
         # Set before `download_storage`.
@@ -89,8 +95,16 @@ def configure_addon(addon_id: str, settings: dict[str, dict[str, str]]) -> None:
         addon.setSetting("download_path", f"{download_path}{os.sep}")
 
     for key, setting in settings.items():
-        kodi_log(f"{addon_id}: {setting['description']}: {setting['value']}")
-        addon.setSetting(key, setting["value"])
+        value = setting["value"]
+        kodi_log(f"{addon_id}: {setting['description']}: {value}")
+
+        if not is_skin:
+            addon.setSetting(key, value)
+            continue
+
+        value_type = "Bool" if value in {"true", "false"} else "String"
+
+        executebuiltin(f"Skin.Set{value_type}({key},{value})")
 
 
 def configure_video_library() -> None:
