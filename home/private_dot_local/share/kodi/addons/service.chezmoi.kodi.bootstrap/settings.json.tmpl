@@ -2,108 +2,108 @@
   "kodi": {
     {{ if .isPersonal -}}
     "locale.country": {
-      "description": "Change locale.",
+      "description": "Locale",
       "value": "Central Europe"
     },
     "subtitles.languages": {
-      "description": "Set subtitles languages.",
+      "description": "Subtitles languages",
       "value": ["Bulgarian", "English"]
     },
     {{ end -}}
     "addons.unknownsources": {
-      "description": "Allow installing addons from unknown sources.",
+      "description": "Installing addons from unknown sources",
       "value": true
     },
     "filelists.allowfiledeletion": {
-      "description": "Allow file deletion in file lists.",
+      "description": "File deletion in file lists",
       "value": true
     },
     "services.devicename": {
-      "description": "Set device name.",
+      "description": "Device name",
       "value": "{{ .distro }}-{{ .chezmoi.hostname }}"
     },
     "services.wsdiscovery": {
-      "description": "Disable browsing of SMB network folders.",
+      "description": "Browsing of SMB network folders",
       "value": false
     },
     "subtitles.fontsize": {
-      "description": "Set subtitles font size.",
+      "description": "Subtitles font size",
       "value": 32
     },
     "videolibrary.showunwatchedplots": {
-      "description": "Hide plot and episode's thumbnail for unwatched items.",
+      "description": "Plots and thumbnails shown for unwatched items",
       "value": [],
       "$comment": "0 - Movie plots; 1 - Episode plots; 2 - Episode thumbnails."
     },
     "videolibrary.tvshowsselectfirstunwatcheditem": {
-      "description": "Always autoselect the first unwatched item for TV shows.",
+      "description": "Autoselect the first unwatched item for TV shows",
       "value": 2,
       "$comment": "0 - Never; 1 - On first entry; 2 - Always."
     },
     "videolibrary.updateonstartup": {
-      "description": "Enable video library update on startup.",
+      "description": "Video library update on startup",
       "value": true
     }
   },
   "addons": {
     "plugin.video.elementum": {
       "download_file_strategy": {
-        "description": "Set download strategy to `All Files`.",
+        "description": "Download strategy",
         "value": "2",
         "$comment": "0 - Only playback file; 1 - Season files; 2 - All files."
       },
       "download_storage": {
-        "description": "Set storage type to files.",
+        "description": "Storage type",
         "value": "0",
         "$comment": "0 - Files; 1 - Memory."
       },
       "enable_overlay_status": {
-        "description": "Disable Elementum's overlay.",
+        "description": "Overlay",
         "value": "false"
       },
       "greeting_enabled": {
-        "description": "Disable Elementum greeting notification.",
+        "description": "Greeting notification",
         "value": "false"
       },
       "keep_downloading": {
-        "description": "Continue downloading after playback is stopped.",
+        "description": "Downloading after playback is stopped",
         "value": "0",
         "$comment": "0 - Continue; 1 - Ask; 2 - Stop."
       },
       "keep_files_finished": {
-        "description": "Keep files of finished videos.",
+        "description": "Files of finished videos",
         "value": "0",
         "$comment": "0 - Keep; 1 - Ask; 2 - Delete."
       },
       "keep_files_playing": {
-        "description": "Keep files of unfinished videos.",
+        "description": "Files of unfinished videos",
         "value": "0",
         "$comment": "0 - Keep; 1 - Ask; 2 - Delete."
       },
       "seed_forever": {
-        "description": "Enable seeding forever.",
+        "description": "Seeding forever",
         "value": "true"
       },
       "skip_burst_search": {
-        "description": "Disable Elementum's own Burst check.",
+        "description": "Skip Burst check",
         "value": "true"
       },
       "trakt_sync_removed_movies": {
-        "description": "Do not remove movies from Trakt.",
+        "description": "Remove deleted movies from Trakt",
         "value": "false"
       },
       "trakt_sync_removed_shows": {
-        "description": "Do not remove TV shows from Trakt.",
+        "description": "Remove deleted TV shows from Trakt",
         "value": "false"
       }
     },
     "script.xbmc.unpausejumpback": {
       "jumpbacksecs": {
-        "description": "Set jump back seconds.",
+        "description": "Jump back seconds",
         "value": "2"
       },
       "waitforjumpback": {
-        "description": "Set minimum pause duration for jump back.",
+        "description": "Minimum pause duration for jump back",
         "value": "0"
       }
     }
