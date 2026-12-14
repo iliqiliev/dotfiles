@@ -14,5 +14,6 @@ max_line_length = 88
 
 [*.xml]
 indent_size = 2
-# Not supported by `lemminx`. See https://github.com/redhat-developer/vscode-xml/issues/850.
+# TODO: Remove this comment after `lemminx` supports `max_line_length`.
+# https://github.com/redhat-developer/vscode-xml/issues/850
 max_line_length = 88
