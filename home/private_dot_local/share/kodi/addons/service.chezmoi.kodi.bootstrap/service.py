@@ -109,19 +109,36 @@ def configure_video_library() -> None:
 
     kodi_log(f"Detected video database: '{my_videos_db}'.")
 
-    kodi_configure_db_myvideos(
-        db=my_videos_db,
-        path="special://temp/elementum_library/Movies/",
-        content="movies",
-        scraper="metadata.themoviedb.org.python",
+    INT_MAX = 2**31 - 1
+    """Makes Kodi scan subfolders at any depth when set as a path's `scanRecursive`."""
+
+    sources = (
+        {
+            "strPath": "special://temp/elementum_library/Movies/",
+            "strContent": "movies",
+            "strScraper": "metadata.themoviedb.org.python",
+            "scanRecursive": INT_MAX,
+        },
+        {
+            "strPath": "special://temp/elementum_library/Shows/",
+            "strContent": "tvshows",
+            "strScraper": "metadata.tvshows.themoviedb.org.python",
+            "scanRecursive": 0,  # Kodi ignores it for TV shows.
+        },
     )
 
-    kodi_configure_db_myvideos(
-        db=my_videos_db,
-        path="special://temp/elementum_library/Shows/",
-        content="tvshows",
-        scraper="metadata.tvshows.themoviedb.org.python",
-    )
+    with closing(sqlite3.connect(my_videos_db)) as connection:
+        for source in sources:
+            kodi_log(f"Configuring '{source['strPath']}' ...")
+            connection.execute(
+                """--sql
+                INSERT INTO path (strPath, strContent, strScraper, scanRecursive)
+                SELECT :strPath, :strContent, :strScraper, :scanRecursive
+                WHERE NOT EXISTS (SELECT 1 FROM path WHERE strPath == :strPath);""",
+                source,
+            )
+
+        connection.commit()
 
     kodi_log("Video library configured.")
 
@@ -194,33 +211,6 @@ def install_missing_addons() -> bool:
             return False
 
     return True
-
-
-def kodi_configure_db_myvideos(
-    db: Path,
-    path: str,
-    content: Literal["movies", "tvshows"],
-    scraper: str,
-) -> None:
-    """Ensure `path` is in the video library."""
-    parameters = {
-        "strPath": path,
-        "strContent": content,
-        "strScraper": scraper,
-        "scanRecursive": 2**31 - 1,  # Kodi sets this value by default.
-    }
-
-    kodi_log(f"Configuring '{path}' ...")
-
-    with closing(sqlite3.connect(db)) as my_videos_db:
-        my_videos_db.execute(
-            """--SQL
-            INSERT INTO path (strPath, strContent, strScraper, scanRecursive)
-            SELECT :strPath, :strContent, :strScraper, :scanRecursive
-            WHERE NOT EXISTS (SELECT 1 FROM path WHERE strPath == :strPath);""",
-            parameters,
-        )
-        my_videos_db.commit()
 
 
 def kodi_get_addon_dependencies(addon_id: str = ADDON_ID) -> set[str]:
