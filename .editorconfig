@@ -2,15 +2,14 @@ root = true
 
 [*]
 end_of_line = lf
+indent_style = space
+insert_final_newline = true
 
 [*.{json,json.tmpl,jsonc,jsonc.tmpl}]
 indent_size = 2
-indent_style = space
 
 [*.lua]
 indent_size = 3
-indent_style = space
-insert_final_newline = true
 max_line_length = 88
 
 [*.{py,py.tmpl}]
@@ -18,6 +17,5 @@ max_line_length = 88
 
 [*.xml]
 indent_size = 2
-indent_style = space
 # Not supported by `lemminx`. See https://github.com/redhat-developer/vscode-xml/issues/850.
 max_line_length = 88
