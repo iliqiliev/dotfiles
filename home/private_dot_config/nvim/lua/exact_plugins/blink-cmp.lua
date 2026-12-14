@@ -15,6 +15,10 @@ return {
          preset = "default",
          ["<C-s>"] = { "show", "show_documentation", "hide_documentation" }, -- [s]how.
       },
+      signature = {
+         enabled = true,
+         window = { show_documentation = true },
+      },
       sources = {
          default = { "lazydev", "lsp", "buffer", "snippets", "path" },
          providers = {
