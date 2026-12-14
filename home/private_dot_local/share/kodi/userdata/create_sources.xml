@@ -1,0 +1,12 @@
+<sources>
+  <video>
+    <source>
+      <name>Elementum Movies</name>
+      <path>special://temp/elementum_library/Movies/</path>
+    </source>
+    <source>
+      <name>Elementum TV Shows</name>
+      <path>special://temp/elementum_library/Shows/</path>
+    </source>
+  </video>
+</sources>
