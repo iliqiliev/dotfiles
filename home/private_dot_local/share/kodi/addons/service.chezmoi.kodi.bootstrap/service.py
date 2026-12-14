@@ -16,9 +16,8 @@ import sqlite3
 from contextlib import closing
 from io import BytesIO
 from pathlib import Path
-from socket import gethostname
 from time import monotonic
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING, Any, Literal
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -49,40 +48,13 @@ def main() -> None:
     """Configure Kodi, install the missing addons and configure them."""
     kodi_log("Starting bootstrap ...")
 
-    chezmoi_data = get_chezmoi_data()
-    is_personal = chezmoi_data.get("isPersonal")
-    distro = chezmoi_data.get("distro", "unknown")
+    settings = get_settings()
 
-    if is_personal is True:
-        kodi_log("Changing locale.")
-        kodi_set_setting("locale.country", "Central Europe")
+    kodi_log("Configuring Kodi ...")
 
-        kodi_log("Setting subtitles languages.")
-        kodi_set_setting("subtitles.languages", ["Bulgarian", "English"])
-
-    kodi_log("Allowing installing addons from unknown sources.")
-    kodi_set_setting("addons.unknownsources", True)
-
-    kodi_log("Allow file deletion in file lists.")
-    kodi_set_setting("filelists.allowfiledeletion", True)
-
-    kodi_log("Setting device name.")
-    kodi_set_setting("services.devicename", f"{distro}-{gethostname()}")
-
-    kodi_log("Disabling browsing of SMB network folders.")
-    kodi_set_setting("services.wsdiscovery", False)
-
-    kodi_log("Setting subtitles font size.")
-    kodi_set_setting("subtitles.fontsize", 32)
-
-    kodi_log("Hiding plot and episode's thumbnail for unwatched items.")
-    kodi_set_setting("videolibrary.showunwatchedplots", [])
-
-    kodi_log("Autoselecting the first unwatched item for TV shows.")
-    kodi_set_setting("videolibrary.tvshowsselectfirstunwatcheditem", 2)
-
-    kodi_log("Enabling video library update on startup.")
-    kodi_set_setting("videolibrary.updateonstartup", True)
+    for key, setting in settings["kodi"].items():
+        kodi_log(f"{setting['description']}: {setting['value']}")
+        kodi_set(key, setting["value"])
 
     configure_video_library()
 
@@ -90,10 +62,35 @@ def main() -> None:
         kodi_log("Aborting bootstrap because of missing addons.")
         return
 
-    configure_addon_elementum()
-    configure_addon_unpause_jumpback()
+    for addon_id, addon_settings in settings["addons"].items():
+        configure_addon(addon_id, addon_settings)
 
     kodi_log("Finished bootstrap.")
+
+
+def configure_addon(addon_id: str, settings: dict[str, dict[str, str]]) -> None:
+    """Change the settings of an installed addon."""
+    addon = Addon(addon_id)
+
+    if (
+        # Set before `download_storage`.
+        addon_id == "plugin.video.elementum"
+        # Empty by default, `/` after a reset in Elementum's settings.
+        and addon.getSetting("download_path") in {"", "/"}
+    ):
+        download_path = Path.home() / "Videos/Kodi"
+        kodi_log(f"{addon_id}: Download path: {download_path}")
+
+        try:
+            download_path.mkdir(parents=True, exist_ok=True)
+        except OSError as error:
+            kodi_log(f"{addon_id}: Cannot create download path: {error}", LOGERROR)
+
+        addon.setSetting("download_path", f"{download_path}{os.sep}")
+
+    for key, setting in settings.items():
+        kodi_log(f"{addon_id}: {setting['description']}: {setting['value']}")
+        addon.setSetting(key, setting["value"])
 
 
 def configure_video_library() -> None:
@@ -129,84 +126,10 @@ def configure_video_library() -> None:
     kodi_log("Video library configured.")
 
 
-def configure_addon_elementum() -> None:
-    """Configure the Elementum addon."""
-    kodi_log("Configuring Elementum ...")
-    elementum = Addon("plugin.video.elementum")
-
-    kodi_log("Configuring download strategy to `All Files`.")
-    elementum.setSetting("download_file_strategy", "2")
-
-    # Empty by default, `/` after a reset in Elementum's settings.
-    if elementum.getSetting("download_path") in {"", "/"}:
-        elementum_download_path = Path.home() / "Videos/Kodi"
-        kodi_log(f"Creating download path: '{elementum_download_path}'.")
-
-        try:
-            elementum_download_path.mkdir(parents=True, exist_ok=True)
-        except OSError as error:
-            kodi_log(f"Cannot create download path: {error}", LOGERROR)
-
-        kodi_log("Setting download path.")
-        elementum.setSetting("download_path", f"{elementum_download_path}{os.sep}")
-
-    kodi_log("Setting storage type to files.")
-    elementum.setSetting("download_storage", "0")
-
-    kodi_log("Disabling Elementum's overlay.")
-    elementum.setSetting("enable_overlay_status", "false")
-
-    kodi_log("Disabling Elementum greeting notification.")
-    elementum.setSetting("greeting_enabled", "false")
-
-    kodi_log("Keeping downloaded files after playback.")
-    # 0 - Keep; 1 - Ask; 2 - Delete.
-    elementum.setSetting("keep_downloading", "0")
-    elementum.setSetting("keep_files_playing", "0")
-    elementum.setSetting("keep_files_finished", "0")
-
-    kodi_log("Enabling seeding forever.")
-    elementum.setSetting("seed_forever", "true")
-
-    kodi_log("Disabling Elementum's own Burst check.")
-    elementum.setSetting("skip_burst_search", "true")
-
-    kodi_log("Do not remove items from Trakt.")
-    elementum.setSetting("trakt_sync_removed_movies", "false")
-    elementum.setSetting("trakt_sync_removed_shows", "false")
-
-    kodi_log("Elementum configured.")
-
-
-def configure_addon_unpause_jumpback() -> None:
-    """Configure the Unpause Jumpback addon."""
-    kodi_log("Configuring Unpause Jumpback ...")
-    unpause_jumpback = Addon("script.xbmc.unpausejumpback")
-
-    kodi_log("Setting jump back seconds.")
-    unpause_jumpback.setSetting("jumpbacksecs", "2")
-
-    kodi_log("Setting minimum pause duration for jump back.")
-    unpause_jumpback.setSetting("waitforjumpback", "0")
-
-    kodi_log("Unpause Jumpback configured.")
-
-
-def get_chezmoi_data() -> dict[str, object]:
-    """Return the `chezmoi` data rendered into `data.json`, or `{}` if unavailable."""
-    data_file = Path(ADDON.getAddonInfo("path")) / "data.json"
-
-    try:
-        data = json.loads(data_file.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
-        kodi_log(f"Cannot read `chezmoi` data from '{data_file}': {error}", LOGERROR)
-        return {}
-
-    if not isinstance(data, dict):
-        kodi_log(f"'{data_file}' does not contain a JSON object.", LOGERROR)
-        return {}
-
-    return data
+def get_settings() -> dict[str, dict[str, Any]]:
+    """Return the settings rendered by `chezmoi`."""
+    settings_file = Path(ADDON.getAddonInfo("path")) / "settings.json"
+    return json.loads(settings_file.read_text(encoding="utf-8"))
 
 
 def install_elementum_repo() -> bool:
@@ -358,7 +281,7 @@ def kodi_rpc(method: str, params: dict[str, KodiSettingsValue]) -> str:
     return executeJSONRPC(payload)
 
 
-def kodi_set_setting(key: str, value: KodiSettingsValue) -> None:
+def kodi_set(key: str, value: KodiSettingsValue) -> None:
     """Change a Kodi setting and log any failure."""
     call = f"Settings.SetSettingValue({key}={value})"
     response = kodi_rpc("Settings.SetSettingValue", {"setting": key, "value": value})
