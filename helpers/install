@@ -25,6 +25,11 @@ $CHEZMOI_ARGS = 'init', 'iliqiliev', '--apply', '--depth', '1'
 
 Write-Host "Running 'chezmoi $CHEZMOI_ARGS' ..." -ForegroundColor Green
 & $CHEZMOI @CHEZMOI_ARGS
+if ($LASTEXITCODE) { return }
+
+if ($CHEZMOI_DIR -and $(mise install --dry-run-code --quiet chezmoi; $?)) {
+    Remove-Item "$CHEZMOI.exe"
+}
 
 <#=== PowerShell End. ===#
 PS1
@@ -35,7 +40,7 @@ set -eu # Exit on [e]rror and [u]nset variables.
 
 PATH="${PATH}:${HOME}/.local/bin"
 
-if test -n "${TERMUX_VERSION:-}"; then
+if [ -n "${TERMUX_VERSION:-}" ]; then
     printf "\033[94m%b\n\033[m" "Installing chezmoi ..."
 
     # The `chezmoi` from the official installer cannot resolve DNS on Termux.
@@ -68,5 +73,9 @@ set -- init iliqiliev --apply --depth 1
 
 printf "\033[92m%b\n\033[m" "Running 'chezmoi $*' ..."
 "${CHEZMOI}" "$@"
+
+if [ -n "${CHEZMOI_DIR:-}" ] && mise install --dry-run-code --quiet chezmoi; then
+    rm -- "${CHEZMOI}"
+fi
 
 #=== POSIX End. === #>
