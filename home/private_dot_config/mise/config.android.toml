@@ -36,27 +36,10 @@ UV_PYTHON_PREFERENCE = "only-system"
 # The default backend installs the glibc build, `fastfetch` also has an Android one.
 fastfetch = "github:fastfetch-cli/fastfetch"
 
-[tools]
-# Android has no glibc, so the `postinstall` scripts below write a launcher that
-# starts the renamed glibc build through the glibc loader. The launcher unsets
-# `LD_PRELOAD` first, as glibc cannot load Termux's preloaded bionic library.
-
 [tools.fastfetch]  # Aliased.
 version = "latest"
 strip_components = 1
 bin_path = "data/data/com.termux/files/usr/bin"
-
-[tools.lemminx]
-version = "latest"
-rename_exe = "lemminx-glibc"
-postinstall = '''
-cat >"$MISE_TOOL_INSTALL_PATH/lemminx" <<EOF
-#!$PREFIX/bin/sh
-unset LD_PRELOAD
-exec "$PREFIX/glibc/lib/ld-linux-aarch64.so.1" "$MISE_TOOL_INSTALL_PATH/lemminx-glibc" "\$@"
-EOF
-chmod +x "$MISE_TOOL_INSTALL_PATH/lemminx"
-'''
 
 [settings]
 # The `mise` versions of these do not work on Termux.
@@ -78,3 +61,10 @@ disable_tools = [
   "tree-sitter",  # Cannot find `/lib/ld-linux-aarch64.so.1`.
   "uv",  # No DNS.
 ]
+
+[wrappers.lemminx]
+# Start using the glibc loader.
+command = "{{ env.PREFIX }}/glibc/lib/ld-linux-aarch64.so.1"
+args = ["{{ tools.lemminx.path }}/lemminx"]
+# glibc cannot load Termux's preloaded bionic library.
+env = { LD_PRELOAD = "" }
