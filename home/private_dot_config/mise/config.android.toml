@@ -63,8 +63,6 @@ disable_tools = [
 ]
 
 [wrappers.lemminx]
-# Start using the glibc loader.
-command = "{{ env.PREFIX }}/glibc/lib/ld-linux-aarch64.so.1"
+env.LD_PRELOAD = ""  # glibc cannot load Termux's preloaded bionic library.
+command = "{{ env.PREFIX }}/glibc/lib/ld-linux-aarch64.so.1"  # Start with glibc loader.
 args = ["{{ tools.lemminx.path }}/lemminx"]
-# glibc cannot load Termux's preloaded bionic library.
-env = { LD_PRELOAD = "" }
