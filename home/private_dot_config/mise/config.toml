@@ -41,6 +41,7 @@ lemminx = "github:redhat-developer/vscode-xml"
 miss_hit = "pypi:miss_hit"
 sqruff = "aqua:quarylabs/sqruff"
 tclint = "pypi:tclint"
+vscode-json-language-server = "npm:@t1ckbase/vscode-langservers-extracted"
 yaml-language-server = "npm:yaml-language-server"
 
 [tools]
@@ -82,6 +83,7 @@ topgrade = "latest"
 tree-sitter = "latest"
 ty = "latest"
 uv = "latest"
+vscode-json-language-server = { version = "latest", allow_low_downloads = true }  # Aliased.
 yaml-language-server = "latest"  # Aliased.
 yazi = "latest"
 zoxide = "latest"

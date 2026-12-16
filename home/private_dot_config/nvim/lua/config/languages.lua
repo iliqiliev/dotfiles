@@ -18,6 +18,16 @@ local languages = {
    gotmpl = {
       treesitter = { "gotmpl" },
    },
+   json = {
+      treesitter = { "json" },
+      lsp = { "jsonls" },
+      conform = { lsp_format = "prefer" },
+   },
+   jsonc = {
+      treesitter = { "json" },
+      lsp = { "jsonls" },
+      conform = { lsp_format = "prefer" },
+   },
    lua = {
       treesitter = { "lua" },
       lsp = { "lua_ls" },
