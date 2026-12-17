@@ -18,7 +18,6 @@ packages:
     pacman: "util-linux"
   coreutils:
     scoop: "uutils-coreutils"
-  cowsay:
   curl:
   file:
     # Scoop's file cannot handle Unicode filenames. Git's file is used instead.
