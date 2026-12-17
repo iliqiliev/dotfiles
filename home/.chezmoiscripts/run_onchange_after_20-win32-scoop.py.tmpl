@@ -65,27 +65,26 @@ def main() -> None:
 
         run(SCOOP, "bucket add", bucket)
 
-    available_packages = ALL_PACKAGES.intersection(
-        package.stem for package in SCOOP_BUCKETS.glob("*/bucket/*.json")
-    )
+    manifests = SCOOP_BUCKETS.glob("*/bucket/*.json")
+    available_packages = ALL_PACKAGES.intersection(path.stem for path in manifests)
+    missing_packages = {name for name in available_packages if not is_installed(name)}
 
-    user_packages = sorted(available_packages.intersection(USER_PACKAGES))
-    sudo_packages = available_packages.difference(USER_PACKAGES)
-    sudo_packages = sorted(name for name in sudo_packages if not is_installed(name))
+    user_packages = sorted(missing_packages.intersection(USER_PACKAGES))
+    sudo_packages = sorted(missing_packages.difference(USER_PACKAGES))
 
     if user_packages:
         fmt("[INFO]Installing 'scoop' packages ...")
         run(SCOOP, "install --no-update-scoop", *user_packages)
-
         check_installed(user_packages)
-        fmt("[GOOD]Packages installed successfully.")
+
+    fmt("[GOOD]Packages installed successfully.")
 
     if sudo_packages:
         fmt("[INFO]Installing packages that require admin privileges ...")
         run("gsudo", SCOOP, "install --no-update-scoop", *sudo_packages)
-
         check_installed(sudo_packages)
-        fmt("[GOOD]Admin packages installed successfully.")
+
+    fmt("[GOOD]Admin packages installed successfully.")
 
 
 def check_installed(packages: Iterable[str]) -> None:
