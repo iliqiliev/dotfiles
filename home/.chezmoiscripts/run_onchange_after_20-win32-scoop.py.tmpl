@@ -52,7 +52,7 @@ def main() -> None:
         run(SCOOP, "update")
         fmt("[GOOD]'scoop' buckets updated successfully.")
 
-    if not (HOME / "scoop/apps/git/current/cmd/git.exe").exists():
+    if not is_installed("git"):
         fmt("[INFO]Git not found. Installing it ...")
         run(SCOOP, "install --no-update-scoop git")
         fmt("[GOOD]Git installed successfully.")
