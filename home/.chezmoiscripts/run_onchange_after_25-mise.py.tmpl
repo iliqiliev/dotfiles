@@ -23,7 +23,7 @@ import json
 from typeguard import check_type
 from typing_extensions import TypedDict
 
-from helpers import CHEZMOI_DATA, DEVNULL, HOME, PIPE, fmt, link, path_add, run
+from helpers import CHEZMOI_DATA, DEVNULL, HOME, PIPE, SUDO, fmt, link, path_add, run
 
 MISE_LINK: str = f"[I]{link('https://mise.jdx.dev/', 'mise')}[/I]"
 
@@ -60,14 +60,18 @@ def mise_bootstrap() -> None:
     if not run("mise bootstrap status --missing", check=False, out=DEVNULL).returncode:
         return
 
-    skip = "--skip=user" if CHEZMOI_DATA["distro"] == "android" else None
-    """Skip configuring the login shell on `Termux`.
+    skip: set[str] = set()
 
-    Termux sets the login shell with the `~/.termux/shell` symlink instead.
-    """
+    if CHEZMOI_DATA["os"] == "linux" and SUDO == "false" or CHEZMOI_DATA["isAtomic"]:
+        skip.add("packages")
+    if CHEZMOI_DATA["distro"] == "android":
+        # Termux sets the login shell with the `~/.termux/shell` symlink instead.
+        skip.add("user")
+
+    skip_str = f"--skip={','.join(skip)}" if skip else None
 
     fmt(f"[INFO]Performing {MISE_LINK} bootstrap ...")
-    run("mise bootstrap --yes", skip)
+    run("mise bootstrap --yes", skip_str)
     fmt(f"[GOOD]{MISE_LINK} bootstrap completed successfully.")
 
 
