@@ -51,13 +51,16 @@ name = "{{ $name }}"
 {{   $sudo = "sudo" -}}
 {{ end -}}
 sudo = "{{ $sudo }}"
+{{ $productName := "" -}}
 {{ if eq $os "linux" -}}
 {{   $productFile := "/sys/devices/virtual/dmi/id/product_name" -}}
-productName = "{{ and (stat $productFile) (include $productFile | trim) -}}"
+{{   $productName = and (stat $productFile) (include $productFile | trim) | default "" -}}
 {{ else if eq $os "windows" -}}
 {{   $productKey := "HKLM:/HARDWARE/DESCRIPTION/System/BIOS SystemProductName" -}}
-productName = "{{ output "powershell" "-nop" "-c" "gpv" $productKey | trim -}}"
+{{   $productName = output "powershell" "-nop" "-c" "gpv" $productKey | trim -}}
 {{ end -}}
+isKvmGuest = {{ and (not (env "container")) ($productName | contains "Standard PC") }}
+isOracleGuest = {{ and (not (env "container")) (eq $productName "VirtualBox") }}
 {{ $manageGui := and (ne $distro "android")
                      (not (env "container"))
                      (promptBoolOnce . "manageGui" "Manage GUI applications" true) -}}

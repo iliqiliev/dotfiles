@@ -164,7 +164,8 @@ class ChezmoiData(TypedDict):
     email: str
     name: str
     sudo: Literal["", "false", "sudo"]
-    productName: str
+    isKvmGuest: bool
+    isOracleGuest: bool
     manageGui: bool
     manageGnome: bool
 

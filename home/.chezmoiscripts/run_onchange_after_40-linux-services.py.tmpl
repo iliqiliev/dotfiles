@@ -10,7 +10,6 @@
 
 from getpass import getuser
 from grp import getgrnam
-from os import environ as env
 from pathlib import Path
 from shutil import which
 from subprocess import CalledProcessError
@@ -86,7 +85,7 @@ def service_kmscon() -> bool:
 
 
 def service_virtualbox() -> bool:
-    if CHEZMOI_DATA["productName"] != "VirtualBox" or env.get("container"):
+    if not CHEZMOI_DATA["isOracleGuest"]:
         return False
 
     _systemd_service_("VirtualBox", "vboxservice.service")
