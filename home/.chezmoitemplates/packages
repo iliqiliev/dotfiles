@@ -1,15 +1,15 @@
 {{/*
 
-Prints the space-separated packages for this machine's package manager.
+Prints the packages for this machine's package manager, as a sorted JSON list.
 
 Input is the full `chezmoi` data.
 Override data values with `merge` to list the packages of a different machine.
 
 Usage:
   All packages:
-    {{ template "packages" . }}
+    {{ includeTemplate "packages" . | fromJson }}
   Packages that do not need sudo:
-    {{ template "packages" (merge (dict "sudo" "false") (.)) }}
+    {{ includeTemplate "packages" (merge (dict "sudo" "false") (.)) | fromJson }}
 
 */ -}}
 
@@ -33,4 +33,4 @@ Usage:
 {{   $finalPackages = $package | splitList " " | compact | concat $finalPackages -}}
 {{ end -}}
 
-{{ $finalPackages | sortAlpha | join " " -}}
+{{ $finalPackages | sortAlpha | toJson -}}
