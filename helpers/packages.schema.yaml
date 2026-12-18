@@ -60,33 +60,25 @@ $defs:
             - const: windows
               description: OS is Windows.
       apk:
-        description: >-
-          Package name(s) for apk (Alpine).
-          Space-separated for several packages.
+        description: The package name(s) for apk (Alpine-based).
         $ref: "#/$defs/packageNames"
       apt:
-        description: >-
-          Package name(s) for apt (Debian-based).
-          Space-separated for several packages.
+        description: The package name(s) for apt (Debian-based).
         $ref: "#/$defs/packageNames"
       dnf:
-        description: >-
-          Package name(s) for dnf (Fedora-based).
-          Space-separated for several packages.
+        description: The package name(s) for dnf (Fedora-based).
         $ref: "#/$defs/packageNames"
       pacman:
-        description: >-
-          Package name(s) for pacman (Arch).
-          Space-separated for several packages.
+        description: The package name(s) for pacman (Arch-based).
         $ref: "#/$defs/packageNames"
       scoop:
-        description: >-
-          Package name(s) for scoop (Windows).
-          Space-separated for several packages.
+        description: The package name(s) for scoop (Windows).
         $ref: "#/$defs/packageNames"
 
   packageNames:
+    description: >-
+      The package name(s), or empty to skip the package for this package manager.
+      Can also list several packages, separated by spaces.
     type: string
-    pattern: '\S' # At least one package name, not only whitespace.
-    patternErrorMessage: >-
-      An empty value is not allowed. Use `__tags__` to filter out the package instead.
+    pattern: '^(\S+( \S+)*)?$'
+    patternErrorMessage: Remove the leading, trailing or repeated spaces.

@@ -13,18 +13,24 @@ Usage:
 
 */ -}}
 
-{{ $packageManager := index .packageManagers .distro -}}
+{{ $packageManager := index .packageManagers .distro | default "" -}}
+{{ $packages := .packages -}}
+{{ if not $packageManager -}}
+{{   $packages = dict -}}
+{{ end -}}
 {{ $finalPackages := list -}}
 
-{{ range $package, $overrides := .packages -}}
+{{ range $package, $overrides := $packages -}}
 {{   $overrides = $overrides | default dict -}}
 {{   $tags := index $overrides "__tags__" -}}
 {{   $args := dict "data" $ "tags" $tags -}}
 {{   if not (includeTemplate "filterTags" $args) -}}
 {{     continue -}}
 {{   end -}}
-{{   $package = index $overrides $packageManager | default $package -}}
-{{   $finalPackages = $package | splitList " " | concat $finalPackages -}}
+{{   if hasKey $overrides $packageManager -}}
+{{     $package = index $overrides $packageManager -}}
+{{   end -}}
+{{   $finalPackages = $package | splitList " " | compact | concat $finalPackages -}}
 {{ end -}}
 
 {{ $finalPackages | sortAlpha | join " " -}}
