@@ -1,6 +1,21 @@
 [bootstrap.hooks.pre-tools]
 description = "`mise` cannot bootstrap packages on Termux - install them using `pkg`."
 run = """
+apt update
+apt full-upgrade --yes -o Dpkg::Options::=--force-confnew
+
+pkg install --yes -- \
+  bash \
+  coreutils \
+  curl \
+  file \
+  git \
+  grep \
+  less \
+  sudo \
+  tar \
+  termux-api
+
 # Add the glibc-repo, because it contains the `glibc` package.
 pkg install --yes -- glibc-repo
 
