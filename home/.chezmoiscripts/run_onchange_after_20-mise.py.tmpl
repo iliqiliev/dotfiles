@@ -59,7 +59,12 @@ def mise_self_update() -> None:
 
 def mise_bootstrap() -> None:
     """Perform full bootstrap with `mise`."""
-    if not run("mise bootstrap status --missing", check=False, out=DEVNULL).returncode:
+    if not run(
+        "mise bootstrap status --missing",
+        check=False,
+        out=DEVNULL,
+        err=DEVNULL,
+    ).returncode:
         return
 
     skip: set[str] = set()
