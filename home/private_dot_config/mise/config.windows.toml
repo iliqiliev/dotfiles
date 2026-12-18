@@ -2,3 +2,7 @@
 BAT_CONFIG_DIR = "$XDG_CONFIG_HOME/bat"
 TEALDEER_CONFIG_DIR = "$XDG_CONFIG_HOME/tealdeer"
 YAZI_CONFIG_HOME = "$XDG_CONFIG_HOME/yazi"
+
+[settings]
+system_packages.prefer = ["scoop"]
+windows_default_inline_shell_args = "powershell -NoProfile -ExecutionPolicy Bypass -Command"
