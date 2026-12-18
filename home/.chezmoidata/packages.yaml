@@ -2,6 +2,8 @@
 #
 # Use the following command to evaluate the packages:
 #   `chezmoi execute-template '{{ template "packages" . }}'`
+#
+# An empty name skips the package for that package manager.
 
 packages:
   aria2:
@@ -22,6 +24,12 @@ packages:
   file:
     # Scoop's file cannot handle Unicode filenames. Git's file is used instead.
     scoop: "git-file"
+  gcc:
+    __tags__: ["linux"]
+    apk: "build-base"
+  gcompat:
+    # Fixes tools like `chezmoi`, `fastfetch`, `lua-language-server`.
+    __tags__: ["alpine"]
   grep:
   git:
   kernel-modules-hook:
@@ -38,12 +46,16 @@ packages:
     scoop: "gsudo"
   tar:
     __tags__: ["linux"]
-  termux-api:
-    # Lets Termux access the Android clipboard. Needs the Termux:API app.
-    __tags__: ["android"]
+  tree-sitter-cli:
+    # mise's version needs `__res_init`, which `gcompat` 1.1.0 lacks.
+    # TODO: Remove this workaround after `gcompat` releases the fix.
+    # https://git.adelielinux.org/adelie/gcompat/-/issues/374
+    __tags__: ["alpine"]
   vcredist-aio:
     # Visual C++ Redistributable Runtimes are needed by many packages.
     __tags__: ["sudo", "windows"]
+  yay:
+    __tags__: ["arch"]
 
   # GUI.
   altsnap:
@@ -54,6 +66,7 @@ packages:
     __tags__: ["fedora", "gui", "personal"]
   kodi:
     __tags__: ["gui", "no-work"]
+    dnf: ""
   process-explorer:
     __tags__: ["gui", "windows"]
   qalculate-gtk:
@@ -65,6 +78,9 @@ packages:
     __tags__: ["gui", "linux"]
   zen-browser-bin:
     __tags__: ["gui", "no-work"]
+    apk: ""
+    apt: ""
+    dnf: ""
     scoop: "zen-browser"
 
   # Gnome.
@@ -76,11 +92,12 @@ packages:
     pacman: "gdm gnome-shell gnome-control-center"
   libgda:
     __tags__: ["gnome"]
+    apk: ""
     apt: "gir1.2-gda-5.0"
     dnf: "libgda-sqlite"
     pacman: "libgda6"
   mission-center:
-    __tags__: ["gnome"]
+    __tags__: ["arch", "gnome"]
     pacman: "mission-center nethogs"
 
   # Virtual machine guest.

@@ -1,14 +1,2 @@
-[bootstrap.packages]
-# Needed for `node`.
-bash = "latest"
-# Fixes tools like `chezmoi`, `fastfetch`, `lua-language-server`.
-gcompat = "latest"
-# Contains `chsh`, needed by `mise` to change the default shell.
-shadow = "latest"
-# mise's version needs `__res_init`, which `gcompat` 1.1.0 lacks.
-# TODO: Remove this workaround after `gcompat` releases the fix.
-# https://git.adelielinux.org/adelie/gcompat/-/issues/374
-tree-sitter-cli = "latest"
-
 [settings]
 disable_tools = ["tree-sitter"]

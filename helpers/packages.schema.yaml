@@ -35,8 +35,6 @@ $defs:
           oneOf:
             - const: alpine
               description: Distro is Alpine Linux.
-            - const: android
-              description: Distro is Android (Termux).
             - const: arch
               description: Distro is Arch Linux.
             - const: fedora
@@ -46,13 +44,13 @@ $defs:
             - const: gnome
               description: GNOME management is enabled (`manageGnome`).
             - const: kvm-guest
-              description: Running as a KVM guest, outside a container.
+              description: Running as a KVM guest (`isKvmGuest`).
             - const: linux
               description: OS is Linux.
             - const: no-work
               description: Not a work machine (`isWork` is false).
             - const: oracle-guest
-              description: Running as a VirtualBox guest, outside a container.
+              description: Running as a VirtualBox guest (`isOracleGuest`).
             - const: personal
               description: Personal machine (`isPersonal` is true).
             - const: sudo
