@@ -25,7 +25,6 @@ packages:
     # Scoop's file cannot handle Unicode filenames. Git's file is used instead.
     scoop: "git-file"
   gcc:
-    __tags__: ["linux"]
     apk: "build-base"
   gcompat:
     # Fixes tools like `chezmoi`, `fastfetch`, `lua-language-server`.

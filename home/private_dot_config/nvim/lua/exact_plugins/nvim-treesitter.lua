@@ -28,5 +28,10 @@ return {
          pattern = vim.tbl_keys(parsers),
       })
    end,
+   init = function()
+      if vim.fn.has("win32") == 1 and not vim.env.CC then
+         vim.env.CC = "gcc"
+      end
+   end,
    lazy = false,
 }
