@@ -1,0 +1,30 @@
+"UserLocalConfigStore"
+{
+    "system"
+    {
+        "InGameOverlayScreenshotHotKey" "KEY_NONE"
+        "InGameOverlayShortcutKey" "Ctrl\tShift\tKEY_TAB"
+    }
+    "news"
+    {
+        // Disable "Notify me about additions or changes to my games, new releases, and upcoming releases".
+        "NotifyAvailableGames" "0"
+    }
+    "Software"
+    {
+        "Valve"
+        {
+            "Steam"
+            {
+                "apps"
+                {
+                    // Counter-Strike 2.
+                    "730"
+                    {
+                        "LaunchOptions" "%command% +exec user.cfg"
+                    }
+                }
+            }
+        }
+    }
+}
