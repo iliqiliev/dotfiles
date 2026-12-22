@@ -18,19 +18,19 @@ from helpers import CHEZMOI_DATA, DEVNULL, SUDO, fmt, run, sudo_cache
 
 
 def main() -> None:
-    _systemd_service_("Kernel modules cleanup", "linux-modules-cleanup.service")
-    _systemd_service_("Sched_ext", "scx_loader.service")
+    systemd_service("Kernel modules cleanup", "linux-modules-cleanup.service")
+    systemd_service("Sched_ext", "scx_loader.service")
     service_kmscon()
     service_virtualbox()
 
 
-def _systemd_service_(
+def systemd_service(
     pretty_name: str,
     service_name: str,
     now: bool = True,
-) -> bool:
+) -> None:
     if not Path(f"/usr/lib/systemd/system/{service_name}").is_file():
-        return False
+        return
 
     now_arg = "--now" if now else None
 
@@ -39,16 +39,15 @@ def _systemd_service_(
     fmt(f"[INFO]Setting up [I]{pretty_name}[/I] service ...", end=" ")
     run(SUDO, "systemctl enable", now_arg, service_name, err=DEVNULL)
     fmt("[GOOD]OK")
-    return True
 
 
-def _openrc_service_(
+def openrc_service(
     pretty_name: str,
     service_name: str,
     runlevel: str | None = None,
-) -> bool:
+) -> None:
     if not Path(f"/etc/init.d/{service_name}").is_file():
-        return False
+        return
 
     sudo_cache()
 
@@ -56,17 +55,18 @@ def _openrc_service_(
     run(SUDO, "rc-service", service_name, "start")
     run(SUDO, "rc-update add", service_name, runlevel)
     fmt("[GOOD]OK")
-    return True
 
 
-def service_kmscon() -> bool:
-    if which(Path("/usr/bin/kmscon")) is None:
-        return False
+def service_kmscon() -> None:
+    if not Path("/usr/bin/kmscon").is_file():
+        return
 
     service_name = "kmsconvt@.service"
 
     if not Path(f"/usr/lib/systemd/system/{service_name}").is_file():
-        return False
+        return
+
+    sudo_cache()
 
     fmt("[INFO]Setting up [I]KMSCON[/I] service ...", end=" ")
 
@@ -78,37 +78,36 @@ def service_kmscon() -> bool:
         fmt("[FAIL]FAILED")
         run(SUDO, f"systemctl disable {service_name}", check=False)
         run(SUDO, "systemctl enable getty@.service", check=False)
-        return False
+        return
 
     fmt("[GOOD]OK")
-    return True
 
 
-def service_virtualbox() -> bool:
+def service_virtualbox() -> None:
     if not CHEZMOI_DATA["isOracleGuest"]:
-        return False
+        return
 
-    _systemd_service_("VirtualBox", "vboxservice.service")
-    _openrc_service_("VirtualBox", "virtualbox-guest-additions", "boot")
-    _openrc_service_("VirtualBox DRM", "virtualbox-drm-client", "default")
+    systemd_service("VirtualBox", "vboxservice.service")
+    openrc_service("VirtualBox", "virtualbox-guest-additions", "boot")
+    openrc_service("VirtualBox DRM", "virtualbox-drm-client", "default")
 
     if (user := getuser()) not in getgrnam("vboxsf").gr_mem:
+        sudo_cache()
         fmt("[INFO]Adding user to [I]vboxsf[/I] group ...", end=" ")
         run(SUDO, "usermod -aG vboxsf", user)
         fmt("[GOOD]OK")
 
     if which("VBoxClient-all") is None:
-        return True
+        return
 
     fmt("[INFO]Setting up [I]VirtualBox[/I] user services ...", end=" ")
     try:
         run("VBoxClient-all", out=DEVNULL)
     except CalledProcessError:
         fmt("[FAIL]FAILED")
-        return False
+        return
 
     fmt("[GOOD]OK")
-    return True
 
 
 if __name__ == "__main__":
