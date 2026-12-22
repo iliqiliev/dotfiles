@@ -19,6 +19,7 @@
 """Debloat Windows."""
 
 import asyncio
+import json
 from msvcrt import getwch
 from typing import TYPE_CHECKING
 
@@ -29,30 +30,12 @@ from helpers import CSI, fmt, restart_explorer
 if TYPE_CHECKING:
     from winrt.windows.applicationmodel import Package
 
-BLOAT_PACKAGES = {
-    "Clipchamp.Clipchamp",
-    "Microsoft.BingNews",
-    "Microsoft.BingSearch",
-    "Microsoft.BingWeather",
-    "Microsoft.GetHelp",
-    "Microsoft.MicrosoftSolitaireCollection",
-    "Microsoft.MicrosoftStickyNotes",
-    "Microsoft.OutlookForWindows",
-    "Microsoft.Paint",
-    "Microsoft.PowerAutomateDesktop",
-    "Microsoft.StartExperiencesApp",
-    "Microsoft.Todos",
-    "Microsoft.WidgetsPlatformRuntime",
-    "Microsoft.Windows.DevHome",
-    "Microsoft.WindowsAlarms",
-    "Microsoft.WindowsFeedbackHub",
-    "Microsoft.WindowsSoundRecorder",
-    "Microsoft.YourPhone",
-    "Microsoft.ZuneMusic",
-    "MicrosoftCorporationII.QuickAssist",
-    "MicrosoftWindows.Client.WebExperience",
-    "MSTeams",
-}
+BLOAT_PACKAGES: list[str] = json.loads(
+    """
+    # {{ .windowsBloatPackages | toJson }}
+    """,
+)
+"""Names of the app packages to remove."""
 
 
 CTRL_C = "\N{END OF TEXT}"
