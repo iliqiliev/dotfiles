@@ -10,6 +10,24 @@ return {
    -- `chezmoi` integration.
    {
       "https://github.com/dpezto/chezmoi-template.nvim",
+      init = function()
+         vim.api.nvim_create_autocmd("FileType", {
+            callback = function(event)
+               local target = vim.b[event.buf]
+
+               if not target.chezmoi_target_ft or target.chezmoi_target_lang then
+                  return
+               end
+
+               -- Run after `vim.treesitter.start()`, which disables Vim syntax.
+               vim.schedule(function()
+                  vim.bo[event.buf].syntax = target.chezmoi_target_ft
+               end)
+            end,
+            desc = "Highlight templates with Vim syntax if their target language has no treesitter parser.",
+            pattern = "gotmpl",
+         })
+      end,
       lazy = false,
       opts = {},
    },
