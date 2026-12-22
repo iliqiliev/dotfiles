@@ -20,7 +20,7 @@ return {
       }
 
       opts.clues = vim.list_extend(opts.clues or {}, clues)
-      opts.triggers = {
+      opts.triggers = vim.list_extend(opts.triggers or {}, {
          -- `gen_clues.g()`.
          { mode = { "n", "x", "o" }, keys = "g" },
          -- `gen_clues.marks()`.
@@ -44,9 +44,7 @@ return {
          -- Text objects.
          { mode = { "x", "o" }, keys = "a" },
          { mode = { "x", "o" }, keys = "i" },
-         -- `mini.surround`.
-         { mode = { "n", "x", "o" }, keys = "s" },
-      }
+      })
       opts.window = {
          delay = 500,
          config = {
