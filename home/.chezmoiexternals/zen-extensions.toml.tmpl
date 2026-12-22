@@ -5,7 +5,7 @@
 {{ $mozillaAddonsBaseURL := "https://addons.mozilla.org/firefox/downloads/latest" -}}
 {{ $extensionsPath := ".config/zen/profile/extensions" -}}
 
-{{ range $name, $info := .firefoxExtensions -}}
+{{ range $name, $info := .mozillaExtensions -}}
 
 {{   $tags := index $info "__tags__" -}}
 {{   $args := dict "data" $ "tags" $tags -}}
