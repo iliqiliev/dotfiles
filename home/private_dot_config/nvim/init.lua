@@ -25,7 +25,7 @@ vim.o.wildmode = "longest:full,full" -- Completion mode used for the `wildchar`.
 
 -- Override the default shell on Windows.
 if vim.fn.has("win32") == 1 then
-   vim.o.shell = "brush --rcfile " .. vim.fs.normalize("~/.config/bash/bashrc")
+   vim.o.shell = 'brush --rcfile "$HOME/.config/bash/bashrc"'
    vim.o.shellcmdflag = "-c"
    vim.o.shellxquote = ""
 end
