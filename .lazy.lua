@@ -50,6 +50,7 @@ return {
             },
          },
       },
+      opts_extend = { "sources.default" },
    },
    -- Show `chezmoi`-specific files and directories by default.
    {

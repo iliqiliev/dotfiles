@@ -8,6 +8,7 @@ return {
          "https://github.com/nvim-mini/mini.clue",
          optional = true,
          opts = { triggers = { { mode = { "n", "x", "o" }, keys = "s" } } },
+         opts_extend = { "triggers" },
       },
    },
 }

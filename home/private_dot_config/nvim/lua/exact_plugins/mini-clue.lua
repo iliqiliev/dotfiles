@@ -1,26 +1,31 @@
+--- Defer a `mini.clue` clue generator until clues are shown.
+---@param name string Name of the generator in `MiniClue.gen_clues`.
+---@param opts? table Options for the generator.
+local function gen_clues(name, opts)
+   return function()
+      return require("mini.clue").gen_clues[name](opts)
+   end
+end
+
 ---@type LazyPluginSpec
 return {
    "https://github.com/nvim-mini/mini.clue",
    event = "VeryLazy",
-   opts = function(_, opts)
-      local miniclue = require("mini.clue")
-
-      local clues = {
+   opts = {
+      clues = {
          -- Built-in keys.
-         miniclue.gen_clues.g(),
-         miniclue.gen_clues.marks(),
-         miniclue.gen_clues.registers(),
-         miniclue.gen_clues.square_brackets(),
-         miniclue.gen_clues.windows({ submode_resize = true }),
-         miniclue.gen_clues.z(),
+         gen_clues("g"),
+         gen_clues("marks"),
+         gen_clues("registers"),
+         gen_clues("square_brackets"),
+         gen_clues("windows", { submode_resize = true }),
+         gen_clues("z"),
          -- Built-in `Z` commands, which have no keymaps to take descriptions from.
          { mode = { "n" }, keys = "ZQ", desc = "Close window without writing" },
          { mode = { "n" }, keys = "ZR", desc = "Restart" },
          { mode = { "n" }, keys = "ZZ", desc = "Write if changed and close window" },
-      }
-
-      opts.clues = vim.list_extend(opts.clues or {}, clues)
-      opts.triggers = vim.list_extend(opts.triggers or {}, {
+      },
+      triggers = {
          -- `gen_clues.g()`.
          { mode = { "n", "x", "o" }, keys = "g" },
          -- `gen_clues.marks()`.
@@ -44,14 +49,14 @@ return {
          -- Text objects.
          { mode = { "x", "o" }, keys = "a" },
          { mode = { "x", "o" }, keys = "i" },
-      })
-      opts.window = {
+      },
+      window = {
          delay = 500,
          config = {
             width = "auto",
          },
-      }
-   end,
-   -- Let other plugins add their triggers.
-   opts_extend = { "triggers" },
+      },
+   },
+   -- Let other plugins add their clues and triggers.
+   opts_extend = { "clues", "triggers" },
 }

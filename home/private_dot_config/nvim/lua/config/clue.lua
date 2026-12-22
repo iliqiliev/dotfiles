@@ -15,11 +15,9 @@ function M.add(clues)
    local spec = {
       "https://github.com/nvim-mini/mini.clue",
       optional = true,
-      opts = function(_, opts)
-         opts.clues = vim.list_extend(opts.clues or {}, clues)
-      end,
+      opts = { clues = clues },
+      opts_extend = { "clues" },
    }
-
    -- `Lazy` expects a table.
    return { spec }
 end
