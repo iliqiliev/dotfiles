@@ -31,6 +31,9 @@ from helpers import HOME, fmt
 type Changes = dict[Path, tuple[str, str]]
 """New contents of config files, with a description, by path."""
 
+type VDF = dict[str, str | VDF]
+"""Parsed VDF data: sections hold text values or more sections."""
+
 
 STEAM_LIBRARY = HOME / "Games/Steam"
 STEAM_ROOTS = (
@@ -83,25 +86,14 @@ def steam_update_config(root: Path, library_id: str, changes: Changes) -> None:
 
     for path in localconfigs:
         contents = path.read_text()
-        parsed_vdf = vdf.loads(contents, mapper=DefaultDict)
+        parsed_vdf = vdf.loads(contents)
 
-        config = parsed_vdf["UserLocalConfigStore"]
+        steam_merge_vdf(LOCALCONFIG, parsed_vdf)
 
         # This sets the default game library.
-        config["LastInstallFolderIndex"] = library_id
+        parsed_vdf["UserLocalConfigStore"]["LastInstallFolderIndex"] = library_id
 
-        config["system"]["InGameOverlayScreenshotHotKey"] = "KEY_NONE"
-        config["system"]["InGameOverlayShortcutKey"] = "Ctrl\tShift\tKEY_TAB"
-
-        # Disable "Notify me about additions or changes to my games, new releases, and upcoming releases".
-        config["news"]["NotifyAvailableGames"] = "0"
-
-        apps = config["Software"]["Valve"]["Steam"]["apps"]
-        CS2 = "730"
-
-        apps[CS2]["LaunchOptions"] = "%command% +exec user.cfg"
-
-        if parsed_vdf == vdf.loads(contents, mapper=DefaultDict):
+        if parsed_vdf == vdf.loads(contents):
             continue
 
         account_id32 = int(path.parent.parent.name)
@@ -169,14 +161,20 @@ def steam_get_username(root: Path, account_id32: int) -> str:
     return str(account_id32)
 
 
-class DefaultDict(dict[str, "str | DefaultDict"]):
-    """A nested default dictionary."""
+def steam_merge_vdf(source: VDF, target: VDF) -> None:
+    """Copy `source` into `target`, keeping the keys only `target` has."""
+    for key, value in source.items():
+        section = target.setdefault(key, {})
 
-    def __missing__(self, key: str) -> DefaultDict:
-        """Return a new empty DefaultDict when a key is missing."""
-        empty_dict = DefaultDict()
-        self[key] = empty_dict
-        return empty_dict
+        if isinstance(value, dict) and isinstance(section, dict):
+            steam_merge_vdf(value, section)
+        else:
+            target[key] = value
+
+
+LOCALCONFIG: VDF = vdf.loads(r"""
+# {{ template "steam/localconfig.vdf" }}
+""")
 
 
 if __name__ == "__main__":
