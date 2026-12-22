@@ -208,11 +208,6 @@ return {
       notifier = {},
       picker = {
          sources = {
-            explorer = {
-               -- This disables the title.
-               -- `bufferline.nvim` sets a title on the winbar.
-               title = "",
-            },
             select = {
                win = {
                   input = {
