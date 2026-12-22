@@ -1,13 +1,19 @@
 ---@type LazyPluginSpec
 return {
    "https://github.com/nvim-treesitter/nvim-treesitter",
-   build = ":TSUpdate",
+   build = function()
+      require("nvim-treesitter").update():wait(300000)
+   end,
    cmd = { "TSUpdate", "TSInstall", "TSLog", "TSUninstall" },
    config = function()
       local parsers = require("config.languages").parsers
 
       -- Ensure the parsers of all languages are installed.
+      -- `Iter:flatten()` lacks a return type in Neovim's annotations.
+      -- TODO: Remove this workaround after `Iter:flatten()` works on all iterators.
+      -- https://github.com/neovim/neovim/issues/41327
       require("nvim-treesitter").install(
+         ---@diagnostic disable-next-line: undefined-field
          vim.iter(vim.tbl_values(parsers)):flatten():totable()
       )
 
