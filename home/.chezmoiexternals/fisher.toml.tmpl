@@ -2,11 +2,11 @@
 {{   abortEmpty -}}
 {{ end -}}
 
-{{ $fisherFuncion := ".config/fish/functions/fisher.fish" -}}
+{{ $fisherFunction := ".config/fish/functions/fisher.fish" -}}
 {{ $fisherCompletions := ".config/fish/completions/fisher.fish" -}}
 
-{{ if not (stat (joinPath .chezmoi.homeDir $fisherFuncion)) -}}
-["{{ $fisherFuncion }}"]
+{{ if not (stat (joinPath .chezmoi.homeDir $fisherFunction)) -}}
+["{{ $fisherFunction }}"]
 type = "file"
 url = "https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish"
 {{ end -}}
