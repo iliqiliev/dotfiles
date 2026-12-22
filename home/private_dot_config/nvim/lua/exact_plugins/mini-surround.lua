@@ -7,11 +7,7 @@ return {
       {
          "https://github.com/nvim-mini/mini.clue",
          optional = true,
-         opts = function(_, opts)
-            opts.triggers = vim.list_extend(opts.triggers or {}, {
-               { mode = { "n", "x", "o" }, keys = "s" },
-            })
-         end,
+         opts = { triggers = { { mode = { "n", "x", "o" }, keys = "s" } } },
       },
    },
 }

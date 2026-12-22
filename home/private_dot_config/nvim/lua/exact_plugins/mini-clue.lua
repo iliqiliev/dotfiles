@@ -52,4 +52,6 @@ return {
          },
       }
    end,
+   -- Let other plugins add their triggers.
+   opts_extend = { "triggers" },
 }

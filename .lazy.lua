@@ -56,14 +56,6 @@ return {
       "https://github.com/folke/snacks.nvim",
       optional = true,
       ---@type snacks.Config
-      opts = {
-         picker = {
-            sources = {
-               explorer = {
-                  include = { ".chezmoi*" },
-               },
-            },
-         },
-      },
+      opts = { picker = { sources = { explorer = { include = { ".chezmoi*" } } } } },
    },
 }
