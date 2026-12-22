@@ -62,7 +62,7 @@ def place_junction(path: Path, target: Path) -> None:
 
 JUNCTIONS: dict[str, str] = json.loads(
     """
-    # {{ template `junctions` . }}
+    # {{ template `helpers/junctions` . }}
     """,
 )
 """Junction paths and their targets, relative to the home directory."""

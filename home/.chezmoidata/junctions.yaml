@@ -1,5 +1,5 @@
 # Use the following command to evaluate the junctions:
-#   `chezmoi execute-template '{{ template "junctions" . }}'`
+#   `chezmoi execute-template '{{ template "helpers/junctions" . }}'`
 
 junctions:
   scoop/persist/kodi/portable_data:

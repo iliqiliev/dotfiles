@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../helpers/packages.schema.yaml
 #
 # Use the following command to evaluate the packages:
-#   `chezmoi execute-template '{{ template "packages" . }}'`
+#   `chezmoi execute-template '{{ template "helpers/packages" . }}'`
 #
 # An empty name skips the package for that package manager.
 

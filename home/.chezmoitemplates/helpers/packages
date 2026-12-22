@@ -7,9 +7,9 @@ Override data values with `merge` to list the packages of a different machine.
 
 Usage:
   All packages:
-    {{ includeTemplate "packages" . | fromJson }}
+    {{ includeTemplate "helpers/packages" . | fromJson }}
   Packages that do not need sudo:
-    {{ includeTemplate "packages" (merge (dict "sudo" "false") (.)) | fromJson }}
+    {{ includeTemplate "helpers/packages" (merge (dict "sudo" "false") (.)) | fromJson }}
 
 */ -}}
 
@@ -24,7 +24,7 @@ Usage:
 {{   $overrides = $overrides | default dict -}}
 {{   $tags := index $overrides "__tags__" -}}
 {{   $args := dict "data" $ "tags" $tags -}}
-{{   if not (includeTemplate "filterTags" $args) -}}
+{{   if not (includeTemplate "helpers/filterTags" $args) -}}
 {{     continue -}}
 {{   end -}}
 {{   if hasKey $overrides $packageManager -}}

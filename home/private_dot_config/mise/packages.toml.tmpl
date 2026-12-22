@@ -76,11 +76,11 @@ scoop update
 '''
 
 {{ $manager := index .packageManagers .distro | default "" -}}
-{{ $packages := includeTemplate "packages" . | fromJson -}}
+{{ $packages := includeTemplate "helpers/packages" . | fromJson -}}
 
 {{ if eq .os "windows" -}}
 {{/* Scoop installs as the user, so the packages that need admin get their own hook. */ -}}
-{{   $userPackages := includeTemplate "packages" (merge (dict "sudo" "false") (.)) | fromJson -}}
+{{   $userPackages := includeTemplate "helpers/packages" (merge (dict "sudo" "false") (.)) | fromJson -}}
 {{   $adminPackages := list -}}
 {{   range $packages -}}
 {{     if not (has . $userPackages) -}}

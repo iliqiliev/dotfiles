@@ -9,7 +9,7 @@
 
 {{   $tags := index $info "__tags__" -}}
 {{   $args := dict "data" $ "tags" $tags -}}
-{{   if not (includeTemplate "filterTags" $args) -}}
+{{   if not (includeTemplate "helpers/filterTags" $args) -}}
 {{     continue -}}
 {{   end -}}
 {{   $extensionFilePath := print $extensionsPath "/" $info.file -}}

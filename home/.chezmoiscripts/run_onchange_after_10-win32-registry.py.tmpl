@@ -5,7 +5,7 @@
 # {{ end -}}
 # Trigger the script if any file inside `~/.config/environment.d` changes:
 # {{ $environmentD := joinPath .chezmoi.sourceDir "private_dot_config/environment.d" -}}
-# # {{ template "hashDirectory" $environmentD }}
+# # {{ template "helpers/hashDirectory" $environmentD }}
 
 # /// script
 # requires-python = ">=3.14"
@@ -100,7 +100,7 @@ def parse_environment_d() -> list[tuple[str, str]]:
     return [(key, value.replace("/", "\\")) for key, value in env.items()]
 
 
-REGISTRY_REG: str = r"""# {{ template `registry.reg` . }}"""
+REGISTRY_REG: str = r"""# {{ template `windows/registry.reg` . }}"""
 
 if __name__ == "__main__":
     main()
