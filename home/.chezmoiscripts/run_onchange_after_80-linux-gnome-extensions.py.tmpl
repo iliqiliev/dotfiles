@@ -10,6 +10,7 @@
 
 """Install Gnome extensions."""
 
+import json
 import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -41,26 +42,12 @@ def main() -> None:
 
 EXTENSIONS_URL = "https://extensions.gnome.org/download-extension/{uuid}.shell-extension.zip?shell_version={shell_version}"
 EXTENSIONS_DIR = HOME / ".local/share/gnome-shell/extensions"
-EXTENSIONS = (
-    # Alphabetical App Grid.
-    "AlphabeticalAppGrid@stuarthayhurst",
-    # App Hider.
-    "app-hider@lynith.dev",
-    # AppIndicator and KStatusNotifierItem Support.
-    "appindicatorsupport@rgcjonas.gmail.com",
-    # Copyous.
-    "copyous@boerdereinar.dev",
-    # Disable Menu Switching.
-    "disable-menu-switching@selfmade.pl",
-    # Force Quit.
-    "fq@megh",
-    # Quick Close in Overview.
-    "middleclickclose@paolo.tranquilli.gmail.com",
-    # Panel Scroll.
-    "panelScroll@sun.wxg@gmail.com",
-    # Tiling Assistant.
-    "tiling-assistant@leleat-on-github",
+EXTENSIONS: list[str] = json.loads(
+    """
+    # {{ .gnomeExtensions | toJson }}
+    """,
 )
+"""UUIDs of the GNOME extensions to install."""
 
 
 def gnome_get_missing_extensions() -> set[str]:

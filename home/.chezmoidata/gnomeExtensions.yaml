@@ -1,0 +1,19 @@
+gnomeExtensions:
+  # Alphabetical App Grid.
+  - AlphabeticalAppGrid@stuarthayhurst
+  # App Hider.
+  - app-hider@lynith.dev
+  # AppIndicator and KStatusNotifierItem Support.
+  - appindicatorsupport@rgcjonas.gmail.com
+  # Copyous.
+  - copyous@boerdereinar.dev
+  # Disable Menu Switching.
+  - disable-menu-switching@selfmade.pl
+  # Force Quit.
+  - fq@megh
+  # Quick Close in Overview.
+  - middleclickclose@paolo.tranquilli.gmail.com
+  # Panel Scroll.
+  - panelScroll@sun.wxg@gmail.com
+  # Tiling Assistant.
+  - tiling-assistant@leleat-on-github
