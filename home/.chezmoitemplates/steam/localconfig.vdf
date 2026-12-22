@@ -18,8 +18,7 @@
             {
                 "apps"
                 {
-                    // Counter-Strike 2.
-                    "730"
+                    "730" // Counter-Strike 2.
                     {
                         "LaunchOptions" "%command% +exec user.cfg"
                     }
