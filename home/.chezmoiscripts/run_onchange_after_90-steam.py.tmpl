@@ -28,6 +28,10 @@ import vdf
 
 from helpers import HOME, fmt
 
+type Changes = dict[Path, tuple[str, str]]
+"""New contents of config files, with a description, by path."""
+
+
 STEAM_LIBRARY = HOME / "Games/Steam"
 STEAM_ROOTS = (
     HOME / ".local/share/Steam",
@@ -43,14 +47,24 @@ def main() -> None:
         fmt(f"[FAIL]{e}")
         raise SystemExit(1)
 
+    changes: Changes = {}
+
+    library_id = steam_update_library(STEAM_ROOT, changes)
+
+    steam_update_config(STEAM_ROOT, library_id, changes)
+
+    if not changes:
+        return
+
     # Steam overwrites its config files on exit, which would undo the changes.
     if steam_is_running():
         fmt("[FAIL]Close [I]Steam[/I] and run [I]chezmoi apply[/I] again.")
         raise SystemExit(1)
 
-    library_id = steam_update_library(STEAM_ROOT)
-
-    steam_update_config(STEAM_ROOT, library_id)
+    for path, (description, contents) in changes.items():
+        fmt(f"[INFO]{description} ...", end=" ")
+        path.write_text(contents)
+        fmt("[GOOD]OK")
 
 
 def steam_is_running() -> bool:
@@ -64,16 +78,12 @@ def steam_is_running() -> bool:
     return False
 
 
-def steam_update_config(root: Path, library_id: str) -> None:
-    localconfigs = set(root.glob("userdata/*/config/localconfig.vdf"))
+def steam_update_config(root: Path, library_id: str, changes: Changes) -> None:
+    localconfigs = root.glob("userdata/*/config/localconfig.vdf")
 
     for path in localconfigs:
-        account_id32 = int(path.parent.parent.name)
-        username = steam_get_username(root, account_id32)
-
-        fmt(f"[INFO]Updating [I]Steam[/I] config for [I]{username}[/I] ...", end=" ")
-
-        parsed_vdf = vdf.loads(path.read_text(), mapper=DefaultDict)
+        contents = path.read_text()
+        parsed_vdf = vdf.loads(contents, mapper=DefaultDict)
 
         config = parsed_vdf["UserLocalConfigStore"]
 
@@ -91,12 +101,19 @@ def steam_update_config(root: Path, library_id: str) -> None:
 
         apps[CS2]["LaunchOptions"] = "%command% +exec user.cfg"
 
-        path.write_text(vdf.dumps(parsed_vdf, pretty=True))
+        if parsed_vdf == vdf.loads(contents, mapper=DefaultDict):
+            continue
 
-        fmt("[GOOD]OK")
+        account_id32 = int(path.parent.parent.name)
+        username = steam_get_username(root, account_id32)
+
+        changes[path] = (
+            f"Updating [I]Steam[/I] config for [I]{username}[/I]",
+            vdf.dumps(parsed_vdf, pretty=True),
+        )
 
 
-def steam_update_library(root: Path) -> str:
+def steam_update_library(root: Path, changes: Changes) -> str:
     libraryfolders = root / "steamapps/libraryfolders.vdf"
 
     parsed_vdf = vdf.loads(libraryfolders.read_text())
@@ -112,8 +129,6 @@ def steam_update_library(root: Path) -> str:
         if Path(folder_info["path"]) == STEAM_LIBRARY:
             return folder_id
 
-    fmt("[INFO]Adding [I]Steam[/I] library ...", end=" ")
-
     library_id = str(largest_key + 1)
 
     folders[library_id] = {
@@ -121,9 +136,10 @@ def steam_update_library(root: Path) -> str:
         "label": "Games",
     }
 
-    libraryfolders.write_text(vdf.dumps(parsed_vdf, pretty=True))
-
-    fmt("[GOOD]OK")
+    changes[libraryfolders] = (
+        "Adding [I]Steam[/I] library",
+        vdf.dumps(parsed_vdf, pretty=True),
+    )
 
     return library_id
 
