@@ -38,4 +38,13 @@ require("lazy").setup({
       -- Load colorscheme when starting an installation during startup.
       colorscheme = { "adwaita" },
    },
+   performance = {
+      rtp = {
+         -- Built-in plugins from `$VIMRUNTIME/plugin/`.
+         disabled_plugins = {
+            "netrwPlugin", -- File browser, replaced by `snacks.nvim`'s explorer.
+            "rplugin", -- Remote plugins, not used.
+         },
+      },
+   },
 })

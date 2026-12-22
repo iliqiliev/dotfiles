@@ -234,7 +234,7 @@ return {
       terminal = {},
       win = {
          wo = {
-            -- Use the colorscheme's colors instead of Snacks'.
+            -- Use the colorscheme's colors instead of `snacks.nvim`'s.
             winhighlight = "Normal:Normal",
          },
       },

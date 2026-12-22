@@ -23,7 +23,7 @@ return {
             Snacks.bufdelete(n)
          end,
          right_mouse_command = function() end,
-         -- Offset the bufferline by Snacks' explorer.
+         -- Offset the bufferline by `snacks.nvim`'s explorer.
          offsets = {
             {
                filetype = "snacks_layout_box",
