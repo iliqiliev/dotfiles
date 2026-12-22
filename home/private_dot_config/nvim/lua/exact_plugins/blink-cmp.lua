@@ -20,15 +20,10 @@ return {
          window = { show_documentation = true },
       },
       sources = {
-         default = { "lazydev", "lsp", "buffer", "snippets", "path" },
-         providers = {
-            lazydev = {
-               name = "LazyDev",
-               module = "lazydev.integrations.blink",
-               score_offset = 100,
-            },
-         },
+         default = { "lsp", "buffer", "snippets", "path" },
       },
    },
+   -- Let other plugins add their sources.
+   opts_extend = { "sources.default" },
    version = "1.*",
 }

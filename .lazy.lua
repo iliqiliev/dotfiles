@@ -37,9 +37,10 @@ return {
    {
       "https://github.com/saghen/blink.cmp",
       optional = true,
-      ---@param opts blink.cmp.Config
-      opts = function(_, opts)
-         opts.sources = vim.tbl_deep_extend("force", opts.sources or {}, {
+      ---@type blink.cmp.Config
+      opts = {
+         sources = {
+            default = { "chezmoi" },
             providers = {
                chezmoi = {
                   name = "Chezmoi",
@@ -47,15 +48,8 @@ return {
                   score_offset = 100,
                },
             },
-         })
-
-         local default = opts.sources.default
-         assert(
-            type(default) == "table",
-            "blink.cmp: Config `sources.default` is not a table!"
-         )
-         table.insert(default, "chezmoi")
-      end,
+         },
+      },
    },
    -- Show `chezmoi`-specific files and directories by default.
    {
