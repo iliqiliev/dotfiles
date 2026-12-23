@@ -31,7 +31,11 @@ MISE_LINK: str = f"[I]{link('https://mise.jdx.dev/', 'mise')}[/I]"
 
 
 def main() -> None:
-    path_add(HOME / ".local/bin", HOME / "scoop/shims")
+    path_add(
+        HOME / ".local/bin",
+        HOME / "scoop/shims",
+        HOME / "scoop/apps/gsudo/current",
+    )
     mise_self_update()
     mise_bootstrap()
 
