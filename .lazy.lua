@@ -3,11 +3,6 @@
 
 ---@type LazySpec
 return {
-   -- LSP suggestions for wezterm configuration.
-   {
-      "https://github.com/DrKJeff16/wezterm-types",
-      cond = true,
-   },
    -- `chezmoi` integration.
    {
       "https://github.com/dpezto/chezmoi-template.nvim",

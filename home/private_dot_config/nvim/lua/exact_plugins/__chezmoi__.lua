@@ -4,6 +4,5 @@
 
 ---@type LazySpec
 return {
-   { "https://github.com/DrKJeff16/wezterm-types", cond = false },
    { "https://github.com/dpezto/chezmoi-template.nvim", cond = false },
 }

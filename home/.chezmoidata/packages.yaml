@@ -61,6 +61,9 @@ packages:
     __tags__: ["gui", "windows"]
   ditto:
     __tags__: ["gui", "windows"]
+  doggy:
+    # A fork of `kitty` for Windows.
+    __tags__: ["gui", "windows"]
   glibc-langpack-bg:
     __tags__: ["fedora", "gui", "personal"]
   kodi:
@@ -71,8 +74,6 @@ packages:
   qalculate-gtk:
     __tags__: ["gui"]
     scoop: "qalculate"
-  wezterm:
-    __tags__: ["gui", "windows"]
   wl-clipboard:
     __tags__: ["gui", "linux"]
   zen-browser-bin:

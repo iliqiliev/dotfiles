@@ -1,3 +1,7 @@
-{{ if or (ne .os "linux") (not .manageGui) -}}
+{{ if not .manageGui -}}
 **
+{{ end -}}
+
+{{ if eq .os "windows" -}}
+no-preference-theme.auto.conf
 {{ end -}}
