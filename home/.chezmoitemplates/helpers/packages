@@ -29,8 +29,14 @@ Usage:
 {{   end -}}
 {{   if hasKey $overrides $packageManager -}}
 {{     $package = index $overrides $packageManager -}}
+{{     if eq $package nil -}}
+{{       continue -}}
+{{     end -}}
 {{   end -}}
-{{   $finalPackages = $package | splitList " " | compact | concat $finalPackages -}}
+{{   if not (kindIs "slice" $package) -}}
+{{     $package = list $package -}}
+{{   end -}}
+{{   $finalPackages = concat $finalPackages $package -}}
 {{ end -}}
 
 {{ $finalPackages | sortAlpha | toJson -}}

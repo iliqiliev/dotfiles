@@ -2,8 +2,6 @@
 #
 # Use the following command to evaluate the packages:
 #   `chezmoi execute-template '{{ template "helpers/packages" . }}'`
-#
-# An empty name skips the package for that package manager.
 
 packages:
   aria2:
@@ -36,7 +34,7 @@ packages:
     __tags__: ["arch"]
   kmscon:
     __tags__: ["arch"]
-    pacman: "kmscon ttf-adwaitamono-nerd"
+    pacman: ["kmscon", "ttf-adwaitamono-nerd"]
   less:
   sched-ext:
     __tags__: ["arch"]
@@ -68,7 +66,7 @@ packages:
     __tags__: ["fedora", "gui", "personal"]
   kodi:
     __tags__: ["gui", "no-work"]
-    dnf: ""
+    dnf: null
   process-explorer:
     __tags__: ["gui", "windows"]
   qalculate-gtk:
@@ -78,27 +76,27 @@ packages:
     __tags__: ["gui", "linux"]
   zen-browser-bin:
     __tags__: ["gui", "no-work"]
-    apk: ""
-    apt: ""
-    dnf: ""
+    apk: null
+    apt: null
+    dnf: null
     scoop: "zen-browser"
 
   # Gnome.
   gnome:
     __tags__: ["gnome"]
-    apk: "gdm gnome-shell gnome-control-center"
-    apt: "gdm3 gnome-shell gnome-control-center"
-    dnf: "gdm gnome-shell gnome-control-center"
-    pacman: "gdm gnome-shell gnome-control-center"
+    apk: ["gdm", "gnome-shell", "gnome-control-center"]
+    apt: ["gdm3", "gnome-shell", "gnome-control-center"]
+    dnf: ["gdm", "gnome-shell", "gnome-control-center"]
+    pacman: ["gdm", "gnome-shell", "gnome-control-center"]
   libgda:
     __tags__: ["gnome"]
-    apk: ""
+    apk: null
     apt: "gir1.2-gda-5.0"
     dnf: "libgda-sqlite"
     pacman: "libgda6"
   mission-center:
     __tags__: ["arch", "gnome"]
-    pacman: "mission-center nethogs"
+    pacman: ["mission-center", "nethogs"]
 
   # Virtual machine guest.
   spice-vdagent:

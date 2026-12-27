@@ -75,8 +75,18 @@ $defs:
 
   packageNames:
     description: >-
-      The package name(s), or empty to skip the package for this package manager.
-      Can also list several packages, separated by spaces.
+      The package name, a list of several package names or `null` to skip.
+    oneOf:
+      - $ref: "#/$defs/packageName"
+      - type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: "#/$defs/packageName"
+      - type: "null"
+
+  packageName:
     type: string
-    pattern: '^(\S+( \S+)*)?$'
-    patternErrorMessage: Remove the leading, trailing or repeated spaces.
+    pattern: '^\S+$'
+    patternErrorMessage: >-
+      Must be a single package name without spaces.
