@@ -1,7 +1,7 @@
 include = ["packages.toml"]
 
 # The minimum version of `mise` required to use this config.
-min_version = "2026.11.6"
+min_version = "2026.12.21"
 
 [bootstrap.hooks.pre-user]
 description = "Installing 'fish' to use it as default shell."
@@ -32,7 +32,6 @@ bash-completion = "github:scop/bash-completion"
 bash-language-server = "npm:bash-language-server"
 blesh = "github:akinomyoga/ble.sh"
 brush = "github:reubeno/brush"
-fish = "aqua:fish-shell/fish-shell"
 fish-lsp = "npm:fish-lsp"
 kitty = "github:kovidgoyal/kitty"
 lemminx = "github:redhat-developer/vscode-xml"
@@ -54,7 +53,7 @@ dua = "latest"
 eza = "latest"
 fastfetch = "latest"
 fd = "latest"
-fish = { version = "latest", os = "unix" }  # Aliased.
+fish = { version = "latest", os = "unix" }
 fish-lsp = { version = "latest", os = "unix" }  # Aliased.
 fzf = "latest"
 gh = "latest"

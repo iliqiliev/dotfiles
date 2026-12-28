@@ -48,8 +48,10 @@ pkg install --yes -- \
 UV_PYTHON_PREFERENCE = "only-system"
 
 [tool_alias]
-# The default backend installs the glibc build, `fastfetch` also has an Android one.
-fastfetch = "github:fastfetch-cli/fastfetch"
+# The default backend installs the glibc build.
+fastfetch.backend = "github:fastfetch-cli/fastfetch"
+# The default backend excludes android.
+fish.os = ["linux", "macos", "android"]
 
 [tools.fastfetch]  # Aliased.
 version = "latest"
