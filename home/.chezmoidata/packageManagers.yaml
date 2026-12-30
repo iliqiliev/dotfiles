@@ -1,5 +1,6 @@
 packageManagers:
   alpine: apk
+  android: apt
   arch: pacman
   debian: apt
   fedora: dnf

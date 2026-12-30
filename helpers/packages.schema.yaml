@@ -35,6 +35,8 @@ $defs:
           oneOf:
             - const: alpine
               description: Distro is Alpine Linux.
+            - const: android
+              description: Distro is Android (Termux).
             - const: arch
               description: Distro is Arch Linux.
             - const: fedora
@@ -57,6 +59,10 @@ $defs:
               description: Sudo permission is available.
             - const: windows
               description: OS is Windows.
+      android:
+        description: >-
+          The package name(s) for Android (Termux), used instead of `apt`.
+        $ref: "#/$defs/packageNames"
       apk:
         description: The package name(s) for apk (Alpine-based).
         $ref: "#/$defs/packageNames"

@@ -27,11 +27,13 @@ Usage:
 {{   if not (includeTemplate "helpers/filterTags" $args) -}}
 {{     continue -}}
 {{   end -}}
-{{   if hasKey $overrides $packageManager -}}
-{{     $package = index $overrides $packageManager -}}
-{{     if eq $package nil -}}
-{{       continue -}}
+{{   range $key := list $packageManager $.distro -}}
+{{     if hasKey $overrides $key -}}
+{{       $package = index $overrides $key -}}
 {{     end -}}
+{{   end -}}
+{{   if eq $package nil -}}
+{{     continue -}}
 {{   end -}}
 {{   if not (kindIs "slice" $package) -}}
 {{     $package = list $package -}}
