@@ -1,47 +1,25 @@
-[bootstrap.hooks.pre-tools]
-description = "`mise` cannot bootstrap packages on Termux - install them using `pkg`."
-run = """
-apt update
-apt full-upgrade --yes -o Dpkg::Options::=--force-confnew
+[bootstrap.hooks.pre-packages]
+description = "Adding the 'glibc' repository."
+run = "apt update && apt install -y -- glibc-repo"
 
-pkg install --yes -- \
-  bash \
-  coreutils \
-  curl \
-  file \
-  git \
-  grep \
-  less \
-  sudo \
-  tar \
-  termux-api
-
-# Add the glibc-repo, because it contains the `glibc` package.
-pkg install --yes -- glibc-repo
-
-# Install the `glibc` package.
-pkg install --yes -- glibc
-
-# `clang` replaces `gcc` from the main config, `python` is needed by `uv`.
-pkg install --yes -- \
-  chezmoi \
-  clang \
-  difftastic \
-  eza \
-  gh \
-  git-delta \
-  lazygit \
-  lua-language-server \
-  neovim \
-  nodejs \
-  python \
-  ripgrep-all \
-  shellcheck \
-  tealdeer \
-  topgrade \
-  tree-sitter \
-  uv
-"""
+[bootstrap.packages]
+"apt:chezmoi" = "latest"
+"apt:difftastic" = "latest"
+"apt:eza" = "latest"
+"apt:gh" = "latest"
+"apt:git-delta" = "latest"
+"apt:glibc" = "latest"  # Needed by `lemminx`.
+"apt:lazygit" = "latest"
+"apt:lua-language-server" = "latest"
+"apt:neovim" = "latest"
+"apt:nodejs" = "latest"
+"apt:python" = "latest"  # Needed by `uv`.
+"apt:ripgrep-all" = "latest"
+"apt:shellcheck" = "latest"
+"apt:tealdeer" = "latest"
+"apt:topgrade" = "latest"
+"apt:tree-sitter" = "latest"
+"apt:uv" = "latest"
 
 [env]
 # This fixes `uv` trying to install broken Python versions.
