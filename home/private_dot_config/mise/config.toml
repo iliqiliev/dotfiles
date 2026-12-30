@@ -1,7 +1,7 @@
-include = ["packages.toml"]
-
 # The minimum version of `mise` required to use this config.
 min_version = "2026.12.21"
+
+include = ["packages.toml"]
 
 [bootstrap.hooks.pre-user]
 description = "Installing 'fish' to use it as default shell."
