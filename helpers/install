@@ -47,10 +47,9 @@ if [ -n "${TERMUX_VERSION:-}" ]; then
     # The `mise` release builds cannot resolve DNS either.
     # `uv` and `python` are needed to run the `chezmoi` scripts.
     pkg install --yes chezmoi mise python uv
+fi
 
-    CHEZMOI="$(command -v chezmoi)"
-
-elif ! CHEZMOI="$(command -v chezmoi)"; then
+if ! CHEZMOI="$(command -v chezmoi)"; then
     CHEZMOI="${HOME}/.local/bin/chezmoi"
     CHEZMOI_DIR="$(dirname "${CHEZMOI}")"
     CHEZMOI_URL="https://get.chezmoi.io/"
