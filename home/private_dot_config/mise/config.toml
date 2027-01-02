@@ -1,5 +1,5 @@
 # The minimum version of `mise` required to use this config.
-min_version = "2026.12.22"
+min_version = "2027.1.0"
 
 include = ["packages.toml"]
 

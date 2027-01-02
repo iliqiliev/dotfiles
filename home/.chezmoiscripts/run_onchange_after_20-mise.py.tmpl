@@ -76,10 +76,6 @@ def mise_bootstrap() -> None:
     if (CHEZMOI_DATA["os"] == "linux" and SUDO == "false") or CHEZMOI_DATA["isAtomic"]:
         skip.append("--skip=packages")
 
-    if CHEZMOI_DATA["distro"] == "android":
-        # Termux sets the login shell with the `~/.termux/shell` symlink instead.
-        skip.append("--skip=user")
-
     fmt(f"[INFO]Performing {MISE_LINK} bootstrap ...")
     run("mise bootstrap --yes", *skip)
     fmt(f"[GOOD]{MISE_LINK} bootstrap completed successfully.")
